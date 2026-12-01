@@ -101666,6 +101666,7 @@
     {
       "rank": 5,
       "name": "E26 — LightGBM L1 Seasonal-Lag (MODEL AKTIF)",
+      "is_active": true,
       "transform": "Log1p",
       "objective": "Regression_L1",
       "trees": 500,
