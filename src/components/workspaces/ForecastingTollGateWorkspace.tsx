@@ -481,7 +481,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
         <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-slate-500">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-sky-500" />
-            <strong className="text-slate-700 dark:text-slate-300 font-sans">Data Historis:</strong> 1 Jan 2024 – 15 Nov 2026 (1.050H/GT)
+            <strong className="text-slate-700 dark:text-slate-300 font-sans">Data Latih E26:</strong> 1 Des 2024 – 15 Nov 2026 (715H/GT • 5.720 observasi)
           </span>
           <span className="text-slate-300 dark:text-slate-700 hidden md:inline">•</span>
           <span className="flex items-center gap-1.5">
@@ -638,7 +638,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
               onClick={() => setShowBenchmarkTable((value) => !value)}
               className="px-2.5 py-1 rounded bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300 border border-violet-200 dark:border-violet-800 font-semibold text-xs hover:bg-violet-100 transition-colors"
             >
-              {showBenchmarkTable ? 'Tutup Tabel Model' : 'Lihat Tabel 13 Model'}
+              {showBenchmarkTable ? 'Tutup Tabel Model' : 'Lihat Tabel 6 Model'}
             </button>
           </div>
         </div>
