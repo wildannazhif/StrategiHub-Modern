@@ -19,6 +19,7 @@ interface ForecastingTollGateWorkspaceProps {
 
 type HorizonView = 'all_history' | 'history_2026' | 'forecast_only';
 type TableRange = 'nataru' | 'all';
+type DirectionFilter = 'ALL' | 'KELUAR' | 'MASUK';
 
 type AggregateHistoryPoint = Pick<TollGateHistoryPoint, 'date' | 'day' | 'value' | 'is_holiday' | 'holiday_name' | 'role'>;
 type AggregateForecastPoint = TollGateForecastPoint;
@@ -109,21 +110,44 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
   isDarkMode,
 }) => {
   const [selectedGateId, setSelectedGateId] = useState<string>('ALL');
+  const [directionFilter, setDirectionFilter] = useState<DirectionFilter>('ALL');
   const [horizonView, setHorizonView] = useState<HorizonView>('all_history');
   const [tableRange, setTableRange] = useState<TableRange>('nataru');
   const [showBenchmarkTable, setShowBenchmarkTable] = useState<boolean>(false);
   const [isComparisonMinimized, setIsComparisonMinimized] = useState<boolean>(false);
 
+  const filteredGates = useMemo(
+    () => directionFilter === 'ALL'
+      ? forecastData.gates
+      : forecastData.gates.filter((gate) => gate.direction === directionFilter),
+    [directionFilter, forecastData.gates],
+  );
   const selectedGate = useMemo(
-    () => forecastData.gates.find((gate) => String(gate.id) === selectedGateId) || null,
-    [forecastData.gates, selectedGateId],
+    () => filteredGates.find((gate) => String(gate.id) === selectedGateId) || null,
+    [filteredGates, selectedGateId],
   );
   const activeGates = useMemo(
-    () => selectedGate ? [selectedGate] : forecastData.gates,
-    [forecastData.gates, selectedGate],
+    () => selectedGate ? [selectedGate] : filteredGates,
+    [filteredGates, selectedGate],
   );
-  const scopeLabel = selectedGate ? selectedGate.name : 'Total 8 Gerbang Tol';
-  const directionLabel = selectedGate ? selectedGate.direction : 'MASUK + KELUAR';
+  const scopeLabel = selectedGate
+    ? selectedGate.name
+    : directionFilter === 'KELUAR'
+      ? 'Total 4 Gerbang Keluar'
+      : directionFilter === 'MASUK'
+        ? 'Total 4 Gerbang Masuk'
+        : 'Total 8 Gerbang Tol';
+  const directionLabel = selectedGate
+    ? selectedGate.direction
+    : directionFilter === 'ALL' ? 'MASUK + KELUAR' : directionFilter;
+
+  const handleDirectionChange = (next: DirectionFilter) => {
+    setDirectionFilter(next);
+    if (selectedGateId !== 'ALL' && next !== 'ALL') {
+      const current = forecastData.gates.find((gate) => String(gate.id) === selectedGateId);
+      if (current && current.direction !== next) setSelectedGateId('ALL');
+    }
+  };
 
   const history = useMemo(
     () => selectedGate ? selectedGate.history : aggregateHistory(activeGates),
@@ -367,12 +391,14 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
     };
   }, [forecast, forecastData.meta.nataru_end, forecastData.meta.nataru_start, isDarkMode, nataruComparison]);
 
-  const gateComparisonRows = useMemo(() => forecastData.gates.map((gate) => ({
-    ...gate,
-    nataruYoy: gate.nataru.actual_2025 > 0
-      ? ((gate.summary.nataru_total / gate.nataru.actual_2025) - 1) * 100
-      : 0,
-  })), [forecastData.gates]);
+  const gateComparisonRows = useMemo(() => forecastData.gates
+    .filter((gate) => directionFilter === 'ALL' || gate.direction === directionFilter)
+    .map((gate) => ({
+      ...gate,
+      nataruYoy: gate.nataru.actual_2025 > 0
+        ? ((gate.summary.nataru_total / gate.nataru.actual_2025) - 1) * 100
+        : 0,
+    })), [directionFilter, forecastData.gates]);
 
   const dailyRows = useMemo(() => tableRange === 'nataru'
     ? forecast.filter((point) => point.date >= forecastData.meta.nataru_start && point.date <= forecastData.meta.nataru_end)
@@ -404,11 +430,29 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
                 onChange={(event) => setSelectedGateId(event.target.value)}
                 className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-violet-500 shadow-2xs"
               >
-                <option value="ALL">Semua Gerbang (Total 8 GT)</option>
-                {forecastData.gates.map((gate) => (
+                <option value="ALL">{directionFilter === 'KELUAR' ? 'Total 4 Gerbang Keluar' : directionFilter === 'MASUK' ? 'Total 4 Gerbang Masuk' : 'Semua Gerbang (Total 8 GT)'}</option>
+                {filteredGates.map((gate) => (
                   <option key={gate.id} value={gate.id}>{gate.name} • {gate.direction}</option>
                 ))}
               </select>
+            </div>
+            <div className="flex items-center gap-1.5 text-xs">
+              <span className="text-slate-500 font-semibold uppercase text-[10px]">Arah:</span>
+              {[
+                { id: 'ALL', label: 'Semua (8 Gerbang)' },
+                { id: 'KELUAR', label: '4 Gerbang Keluar' },
+                { id: 'MASUK', label: '4 Gerbang Masuk' },
+              ].map((option) => (
+                <button
+                  key={option.id}
+                  onClick={() => handleDirectionChange(option.id as DirectionFilter)}
+                  className={`px-2.5 py-1 rounded-md font-medium border ${directionFilter === option.id
+                    ? 'bg-violet-600 text-white border-violet-600 font-semibold shadow-2xs'
+                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800'}`}
+                >
+                  {option.label}
+                </button>
+              ))}
             </div>
             <span className="px-2.5 py-1.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-600 dark:text-slate-300">
               Arah: {directionLabel}
@@ -544,7 +588,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3">
         <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <h4 className="font-bold text-slate-900 dark:text-white text-sm">Tabel Komparasi Delapan Gerbang Tol</h4>
+            <h4 className="font-bold text-slate-900 dark:text-white text-sm">Tabel Komparasi {directionFilter === 'ALL' ? 'Delapan Gerbang Tol' : directionFilter === 'KELUAR' ? 'Empat Gerbang Keluar' : 'Empat Gerbang Masuk'}</h4>
             <p className="text-xs text-slate-500 mt-0.5">Volume Posko Nataru, akurasi model, arah pergerakan, dan kualitas sensor per gerbang.</p>
           </div>
           <span className="text-xs font-mono font-bold text-violet-700 dark:text-violet-400 bg-violet-50 dark:bg-violet-950 px-2.5 py-1 rounded">21 Hari Posko</span>
@@ -637,9 +681,9 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
                   {forecastData.benchmarks.map((model) => (
-                    <tr key={model.rank} className={model.rank === 1 ? 'bg-emerald-50/80 dark:bg-emerald-950/40 font-bold border-l-4 border-l-emerald-600' : 'hover:bg-white dark:hover:bg-slate-900/50'}>
+                    <tr key={model.rank} className={model.is_active ? 'bg-emerald-50/80 dark:bg-emerald-950/40 font-bold border-l-4 border-l-emerald-600' : 'hover:bg-white dark:hover:bg-slate-900/50'}>
                       <td className="py-2 px-3 text-center">{model.rank}</td>
-                      <td className="py-2 px-3 font-sans font-semibold text-slate-900 dark:text-white">{model.rank === 1 ? '🏆 ' : ''}{model.name}</td>
+                      <td className="py-2 px-3 font-sans font-semibold text-slate-900 dark:text-white">{model.is_active ? '🏆 ' : ''}{model.name}</td>
                       <td className="py-2 px-3 text-right font-bold text-emerald-600">{formatDecimal(model.mape, 2)}%</td>
                       <td className="py-2 px-3 text-right">{formatDecimal(model.accuracy, 2)}%</td>
                       <td className="py-2 px-3 text-right">{formatNumber(model.mae)}</td>

@@ -146,6 +146,7 @@ export interface TollGateData {
 export interface TollGateBenchmark {
   rank: number;
   name: string;
+  is_active?: boolean;
   transform: string;
   objective: string;
   trees: number;
