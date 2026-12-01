@@ -95,32 +95,58 @@ const TOLL_IMPUTATION_STEPS = [
 ];
 
 const TOLL_FORECAST_FEATURES = [
-  { name: 'lag_1', type: 'Float (y_t-1)', category: 'Inersia H-1', formula: 'y.shift(1)', role: 'Jangkar level volume kendaraan hari sebelumnya (faktor paling berpengaruh; Gain: 38.813).' },
-  { name: 'lag_7', type: 'Float (y_t-7)', category: 'Siklus 7H', formula: 'y.shift(7)', role: 'Membandingkan ritme hari yang sama pada pekan sebelumnya / siklus 7 hari (Gain: 33.670).' },
-  { name: 'rolling_mean_7', type: 'Float64', category: 'Rerata 7H', formula: 'shift(1).roll(7).mean()', role: 'Baseline tren trafik 7 hari terakhir tanpa data leakage (Gain: 17.663).' },
-  { name: 'lag_14', type: 'Float (y_t-14)', category: 'Inersia 2W', formula: 'y.shift(14)', role: 'Menjaga konsistensi tren multi-mingguan pada horizon panjang (Gain: 9.381).' },
-  { name: 'day_of_week', type: 'Int [0–6]', category: 'Kalender Siklus', formula: 'dt.dayofweek', role: 'Menangkap siklus trafik Senin–Minggu / komuter vs akhir pekan (Gain: 9.230).' },
-  { name: 'lag_2', type: 'Float (y_t-2)', category: 'Momentum', formula: 'y.shift(2)', role: 'Mengukur akselerasi atau perlambatan trafik dua hari terakhir (Gain: 7.258).' },
-  { name: 'rolling_std_7', type: 'Float64', category: 'Volatilitas 7H', formula: 'shift(1).roll(7).std()', role: 'Mengukur dispersi & volatilitas trafik sebelum lonjakan operasional (Gain: 6.633).' },
-  { name: 'suhu_maks_c', type: 'Float64 (°C)', category: 'Cuaca BMKG', formula: 'Suhu maksimum (°C)', role: 'Mencerminkan kenyamanan perjalanan dan aktivitas mobilitas siang hari (Gain: 4.393).' },
-  { name: 'day', type: 'Int [1–31]', category: 'Kalender Tanggal', formula: 'dt.day', role: 'Menangkap pola dinamika tanggal awal, tengah, dan akhir bulan (Gain: 4.302).' },
-  { name: 'month', type: 'Int [1–12]', category: 'Kalender Makro', formula: 'dt.month', role: 'Mewakili musim perjalanan tahunan & liburan sekolah semesteran (Gain: 4.047).' },
-  { name: 'year_over_year_growth', type: 'Float YoY', category: 'Pertumbuhan', formula: 'yoy_pct / 100', role: 'Membawa arah tren pertumbuhan tahunan spesifik gerbang tol (Gain: 3.849).' },
-  { name: 'suhu_min_c', type: 'Float64 (°C)', category: 'Cuaca BMKG', formula: 'Suhu minimum (°C)', role: 'Variabel iklim pendukung stabilitas perjalanan malam dan dini hari (Gain: 3.844).' },
-  { name: 'curah_hujan_mm', type: 'Float64 (mm)', category: 'Cuaca BMKG', formula: 'Curah hujan harian (mm)', role: 'Menangkap penurunan laju kecepatan dan penundaan akibat cuaca ekstrem (Gain: 3.717).' },
-  { name: 'kecepatan_angin_kmh', type: 'Float64 (km/h)', category: 'Cuaca BMKG', formula: 'Kecepatan angin (km/h)', role: 'Faktor keselamatan berkendara pada ruas layang MBZ & jembatan (Gain: 3.386).' },
-  { name: 'is_holiday', type: 'Bin [0/1]', category: 'SKB 3 Menteri', formula: 'is_libur_nasional | is_cuti', role: 'Indikator komposit seluruh hari libur nasional dan cuti bersama (Gain: 1.193).' },
-  { name: 'is_libur_nasional', type: 'Bin [0/1]', category: 'SKB 3 Menteri', formula: '1 if Libur Nasional resmi', role: 'Memisahkan tanggal merah libur resmi keagamaan/nasional dari cuti bersama (Gain: 432).' },
-  { name: 'is_weekend', type: 'Bin [0/1]', category: 'Kalender Biner', formula: '1 if dow in [5,6]', role: 'Membedakan hari kerja reguler dan lonjakan perjalanan akhir pekan (Gain: 391).' },
-  { name: 'nataru_phase', type: 'Cat [0–4]', category: 'Fase Event', formula: 'Fase Posko (0–4)', role: 'Membedakan pra-posko, mudik Natal, Tahun Baru, dan arus balik (Gain: 350).' },
-  { name: 'is_wfh', type: 'Bin [0/1]', category: 'Kebijakan Kerja', formula: '1 if ada SE WFH', role: 'Menangkap fleksibilitas keberangkatan mudik lebih awal / early exodus (Gain: 273).' },
-  { name: 'is_contraflow', type: 'Bin [0/1]', category: 'Rekayasa Lalin', formula: '1 if contraflow aktif', role: 'Menandai penambahan kapasitas lajur pada ruas padat KM 36–KM 72 (Gain: 149).' },
-  { name: 'is_oneway', type: 'Bin [0/1]', category: 'Rekayasa Lalin', formula: '1 if one way aktif', role: 'Menandai pembukaan lajur penuh searah dari KM 72 s.d. KM 414 (Gain: 131).' },
-  { name: 'is_cuti_bersama', type: 'Bin [0/1]', category: 'SKB 3 Menteri', formula: '1 if Cuti Bersama', role: 'Menandai hari jembatan libur yang memicu gelombang mudik massal (Gain: 78).' },
-  { name: 'persentase_wfh', type: 'Float [0–50%]', category: 'Kebijakan Kerja', formula: 'Alokasi WFH instansi (%)', role: 'Mengukur intensitas penurunan beban komuter kerja harian di tol (Gain: 32).' },
-  { name: 'is_rekayasa_lalin', type: 'Bin [0/1]', category: 'Rekayasa Lalin', formula: '1 if contraflow/oneway', role: 'Indikator komposit manajemen rekayasa lalu lintas diskresioner Kepolisian (Gain: 28).' },
-  { name: 'is_diskon_tol', type: 'Bin [0/1]', category: 'Insentif Tarif', formula: '1 if ada diskon tarif', role: 'Menangkap pergeseran waktu perjalanan pengguna akibat insentif tarif (Gain: 28).' },
-  { name: 'diskon_tol_persen', type: 'Float [0–30%]', category: 'Insentif Tarif', formula: 'Besaran diskon tarif (%)', role: 'Mengukur elastisitas permintaan trafik terhadap besaran diskon tarif (Gain: 13).' },
+  { name: 'holiday_lead1', type: 'Bin [0/1]', category: 'Kalender Libur', formula: '1 jika besok libur', role: 'Penanda H-1 (besok libur nasional/cuti bersama) — sinyal utama mekanisme bobot H-1 x6 di E26. (Gain rata-rata: 8.486,9.)' },
+  { name: 'days_to_holiday', type: 'Int [0-365]', category: 'Kalender Libur', formula: 'hari ke libur terdekat', role: 'Jarak ke hari libur berikutnya; membawa sinyal pra-libur dan gelombang mudik. (Gain rata-rata: 6.288,5.)' },
+  { name: 'lag_1', type: 'Float log1p', category: 'Inersia H-1', formula: 'log1p(y).shift(1)', role: 'Jangkar level volume kendaraan hari sebelumnya. (Gain rata-rata: 5.850,1.)' },
+  { name: 'lag_7', type: 'Float log1p', category: 'Siklus 7H', formula: 'log1p(y).shift(7)', role: 'Ritme hari yang sama pada pekan sebelumnya. (Gain rata-rata: 3.724,1.)' },
+  { name: 'lag_14', type: 'Float log1p', category: 'Inersia 2W', formula: 'log1p(y).shift(14)', role: 'Konsistensi tren multi-mingguan pada horizon panjang. (Gain rata-rata: 3.466,3.)' },
+  { name: 'dow', type: 'Int [0-6]', category: 'Kalender Siklus', formula: 'dt.dayofweek', role: 'Siklus trafik Senin-Minggu / komuter vs akhir pekan. (Gain rata-rata: 3.448,0.)' },
+  { name: 'lag_2', type: 'Float log1p', category: 'Momentum', formula: 'log1p(y).shift(2)', role: 'Akselerasi atau perlambatan trafik dua hari terakhir. (Gain rata-rata: 2.997,9.)' },
+  { name: 'roll_median_3', type: 'Float log1p', category: 'Median 3H', formula: 'log1p(y).shift(1).roll(3).median()', role: 'Jangkar median 3 hari — anti lag-chase saat lonjakan 1 hari. (Gain rata-rata: 2.943,4.)' },
+  { name: 'roll_std_7', type: 'Float log1p', category: 'Volatilitas 7H', formula: 'log1p(y).shift(1).roll(7).std()', role: 'Dispersi dan volatilitas trafik sebelum lonjakan operasional. (Gain rata-rata: 2.890,6.)' },
+  { name: 'day', type: 'Int [1-31]', category: 'Kalender Tanggal', formula: 'dt.day', role: 'Pola dinamika tanggal awal, tengah, dan akhir bulan. (Gain rata-rata: 2.877,3.)' },
+  { name: 'lag_3', type: 'Float log1p', category: 'Inersia H-3', formula: 'log1p(y).shift(3)', role: 'Inersia volume tiga hari lalu. (Gain rata-rata: 2.820,1.)' },
+  { name: 'roll_median_7', type: 'Float log1p', category: 'Median 7H', formula: 'log1p(y).shift(1).roll(7).median()', role: 'Baseline median tren 7 hari terakhir tanpa data leakage. (Gain rata-rata: 2.534,5.)' },
+  { name: 'dayofyear', type: 'Int [1-366]', category: 'Kalender Makro', formula: 'dt.dayofyear', role: 'Posisi hari dalam tahun; menangkap musim perjalanan tahunan. (Gain rata-rata: 2.530,7.)' },
+  { name: 'lag_1_dev', type: 'Float log1p', category: 'Deviasi H-1', formula: 'lag_1 - roll_median_7', role: 'Deviasi kemarin dari median 7 hari; meredam lag_1 saat lonjakan 1 hari. (Gain rata-rata: 2.514,9.)' },
+  { name: 'curah_hujan_mm', type: 'Float64 (mm)', category: 'Cuaca BMKG', formula: 'Curah hujan harian (mm)', role: 'Penurunan laju kecepatan dan penundaan akibat cuaca ekstrem. (Gain rata-rata: 2.473,7.)' },
+  { name: 'days_since_holiday', type: 'Int [0-365]', category: 'Kalender Libur', formula: 'hari sejak libur terakhir', role: 'Jarak sejak libur terakhir; membawa sinyal pasca-libur dan arus balik. (Gain rata-rata: 2.362,8.)' },
+  { name: 'kecepatan_angin_kmh', type: 'Float64 (km/h)', category: 'Cuaca BMKG', formula: 'Kecepatan angin (km/h)', role: 'Faktor keselamatan berkendara pada ruas layang MBZ dan jembatan. (Gain rata-rata: 2.335,6.)' },
+  { name: 'roll_std_14', type: 'Float log1p', category: 'Volatilitas 14H', formula: 'log1p(y).shift(1).roll(14).std()', role: 'Volatilitas trafik dua pekan terakhir. (Gain rata-rata: 2.266,0.)' },
+  { name: 'roll_mean_14', type: 'Float log1p', category: 'Rerata 14H', formula: 'log1p(y).shift(1).roll(14).mean()', role: 'Baseline tren 14 hari terakhir tanpa data leakage. (Gain rata-rata: 2.248,8.)' },
+  { name: 'suhu_maks_c', type: 'Float64 (°C)', category: 'Cuaca BMKG', formula: 'Suhu maksimum (°C)', role: 'Kenyamanan perjalanan dan aktivitas mobilitas siang hari. (Gain rata-rata: 2.165,6.)' },
+  { name: 'roll_mean_7', type: 'Float log1p', category: 'Rerata 7H', formula: 'log1p(y).shift(1).roll(7).mean()', role: 'Baseline tren trafik 7 hari terakhir tanpa data leakage. (Gain rata-rata: 1.964,2.)' },
+  { name: 'roll_median_14', type: 'Float log1p', category: 'Median 14H', formula: 'log1p(y).shift(1).roll(14).median()', role: 'Median tren trafik dua pekan terakhir. (Gain rata-rata: 1.888,4.)' },
+  { name: 'suhu_min_c', type: 'Float64 (°C)', category: 'Cuaca BMKG', formula: 'Suhu minimum (°C)', role: 'Variabel iklim pendukung stabilitas perjalanan malam dan dini hari. (Gain rata-rata: 1.532,1.)' },
+  { name: 'holiday_lead2', type: 'Bin [0/1]', category: 'Kalender Libur', formula: '1 jika lusa libur', role: 'Penanda H-2 (lusa libur nasional/cuti bersama). (Gain rata-rata: 1.311,6.)' },
+  { name: 'is_long_weekend', type: 'Bin [0/1]', category: 'Kalender Libur', formula: '1 jika long weekend', role: 'Menandai akhir pekan panjang yang memicu gelombang mudik. (Gain rata-rata: 1.089,9.)' },
+  { name: 'lebaran_phase', type: 'Cat [0-4]', category: 'Fase Event', formula: 'Fase Posko Lebaran (0-4)', role: 'Membedakan pra-Lebaran, mudik, dan arus balik Lebaran. (Gain rata-rata: 994,8.)' },
+  { name: 'lag_1_ratio', type: 'Float', category: 'Rasio H-1', formula: 'exp(lag_1)/exp(roll_median_7)', role: 'Rasio kemarin terhadap median 7 hari; detektor lonjakan. (Gain rata-rata: 833,8.)' },
+  { name: 'is_libur_nasional', type: 'Bin [0/1]', category: 'SKB 3 Menteri', formula: '1 if Libur Nasional resmi', role: 'Memisahkan tanggal merah libur resmi keagamaan/nasional dari cuti bersama. (Gain rata-rata: 739,7.)' },
+  { name: 'days_to_lebaran', type: 'Int [0-365]', category: 'Kalender Libur', formula: 'hari ke Lebaran', role: 'Jarak ke Lebaran; membawa sinyal musim mudik Lebaran. (Gain rata-rata: 660,8.)' },
+  { name: 'days_to_nataru', type: 'Int [0-365]', category: 'Kalender Libur', formula: 'hari ke Nataru', role: 'Jarak ke periode Posko Nataru. (Gain rata-rata: 410,5.)' },
+  { name: 'is_contraflow', type: 'Bin [0/1]', category: 'Rekayasa Lalin', formula: '1 if contraflow aktif', role: 'Penambahan kapasitas lajur pada ruas padat KM 36-KM 72. (Gain rata-rata: 296,9.)' },
+  { name: 'month', type: 'Int [1-12]', category: 'Kalender Makro', formula: 'dt.month', role: 'Musim perjalanan tahunan dan liburan sekolah semesteran. (Gain rata-rata: 270,5.)' },
+  { name: 'nataru_phase', type: 'Cat [0-4]', category: 'Fase Event', formula: 'Fase Posko (0-4)', role: 'Membedakan pra-posko, mudik Natal, Tahun Baru, dan arus balik. (Gain rata-rata: 148,0.)' },
+  { name: 'is_weekend', type: 'Bin [0/1]', category: 'Kalender Biner', formula: '1 if dow in [5,6]', role: 'Membedakan hari kerja reguler dan lonjakan perjalanan akhir pekan. (Gain rata-rata: 140,7.)' },
+  { name: 'is_wfh', type: 'Bin [0/1]', category: 'Kebijakan Kerja', formula: '1 if ada SE WFH', role: 'Fleksibilitas keberangkatan mudik lebih awal / early exodus. (Gain rata-rata: 116,9.)' },
+  { name: 'holiday_lag1', type: 'Bin [0/1]', category: 'Kalender Libur', formula: '1 jika kemarin libur', role: 'Penanda H+1 (kemarin libur nasional/cuti bersama). (Gain rata-rata: 93,6.)' },
+  { name: 'is_wfh_jumat', type: 'Bin [0/1]', category: 'Kebijakan Kerja', formula: '1 if WFH hari Jumat', role: 'WFH khusus hari Jumat; memicu keberangkatan mudik lebih awal. (Gain rata-rata: 40,3.)' },
+  { name: 'is_rekayasa_lalin', type: 'Bin [0/1]', category: 'Rekayasa Lalin', formula: '1 if contraflow/oneway', role: 'Indikator komposit manajemen rekayasa lalu lintas diskresioner Kepolisian. (Gain rata-rata: 28,0.)' },
+  { name: 'persentase_wfh', type: 'Float [0-50%]', category: 'Kebijakan Kerja', formula: 'Alokasi WFH instansi (%)', role: 'Intensitas penurunan beban komuter kerja harian di tol. (Gain rata-rata: 17,6.)' },
+  { name: 'is_spike_yesterday', type: 'Bin [0/1]', category: 'Detektor Lonjakan', formula: '1 if lag_1_ratio > 1.5', role: 'Penanda lonjakan kemarin di atas 1,5x median 7 hari. (Gain rata-rata: 3,2.)' },
+  { name: 'is_diskon_tol', type: 'Bin [0/1]', category: 'Insentif Tarif', formula: '1 if ada diskon tarif', role: 'Pergeseran waktu perjalanan pengguna akibat insentif tarif. (Gain rata-rata: 2,7.)' },
+  { name: 'diskon_tol_persen', type: 'Float [0-30%]', category: 'Insentif Tarif', formula: 'Besaran diskon tarif (%)', role: 'Elastisitas permintaan trafik terhadap besaran diskon tarif. (Gain rata-rata: 0,0 — tidak pernah dipilih sebagai split; sinyalnya sudah dibawa fitur jarak/penanda libur.)' },
+  { name: 'is_oneway', type: 'Bin [0/1]', category: 'Rekayasa Lalin', formula: '1 if one way aktif', role: 'Pembukaan lajur penuh searah dari KM 72 s.d. KM 414. (Gain rata-rata: 0,0 — tidak pernah dipilih sebagai split; sinyalnya sudah dibawa fitur jarak/penanda libur.)' },
+  { name: 'is_cuti_bersama', type: 'Bin [0/1]', category: 'SKB 3 Menteri', formula: '1 if Cuti Bersama', role: 'Hari jembatan libur yang memicu gelombang mudik massal. (Gain rata-rata: 0,0 — tidak pernah dipilih sebagai split; sinyalnya sudah dibawa fitur jarak/penanda libur.)' },
+  { name: 'oneway_partner', type: 'Bin [0/1]', category: 'Rekayasa Lalin', formula: '1 if one-way di gerbang pasangan', role: 'One-way aktif pada gerbang pasangan arah berlawanan. (Gain rata-rata: 0,0 — tidak pernah dipilih sebagai split; sinyalnya sudah dibawa fitur jarak/penanda libur.)' },
+  { name: 'libur_x_weekend', type: 'Bin [0/1]', category: 'Interaksi', formula: 'is_libur_nasional x is_weekend', role: 'Libur nasional yang jatuh di akhir pekan. (Gain rata-rata: 0,0 — tidak pernah dipilih sebagai split; sinyalnya sudah dibawa fitur jarak/penanda libur.)' },
+  { name: 'diskon_x_libur', type: 'Bin [0/1]', category: 'Interaksi', formula: 'is_diskon_tol x is_libur_nasional', role: 'Diskon tarif yang bertepatan dengan libur nasional. (Gain rata-rata: 0,0 — tidak pernah dipilih sebagai split; sinyalnya sudah dibawa fitur jarak/penanda libur.)' },
+  { name: 'contraflow_x_libur', type: 'Bin [0/1]', category: 'Interaksi', formula: 'is_contraflow x is_libur_nasional', role: 'Contraflow yang bertepatan dengan libur nasional. (Gain rata-rata: 0,0 — tidak pernah dipilih sebagai split; sinyalnya sudah dibawa fitur jarak/penanda libur.)' },
+  { name: 'oneway_x_libur', type: 'Bin [0/1]', category: 'Interaksi', formula: 'is_oneway x is_libur_nasional', role: 'One-way yang bertepatan dengan libur nasional. (Gain rata-rata: 0,0 — tidak pernah dipilih sebagai split; sinyalnya sudah dibawa fitur jarak/penanda libur.)' },
+  { name: 'wfh_x_nataru', type: 'Bin [0/1]', category: 'Interaksi', formula: 'is_wfh x (nataru_phase > 0)', role: 'WFH selama periode Posko Nataru. (Gain rata-rata: 0,0 — tidak pernah dipilih sebagai split; sinyalnya sudah dibawa fitur jarak/penanda libur.)' },
+  { name: 'diskon_x_nataru', type: 'Bin [0/1]', category: 'Interaksi', formula: 'is_diskon_tol x (nataru_phase > 0)', role: 'Diskon tarif selama periode Posko Nataru. (Gain rata-rata: 0,0 — tidak pernah dipilih sebagai split; sinyalnya sudah dibawa fitur jarak/penanda libur.)' },
+  { name: 'libur_x_nataru', type: 'Bin [0/1]', category: 'Interaksi', formula: 'is_libur_nasional x (nataru_phase > 0)', role: 'Libur nasional selama periode Posko Nataru. (Gain rata-rata: 0,0 — tidak pernah dipilih sebagai split; sinyalnya sudah dibawa fitur jarak/penanda libur.)' },
 ];
 
 export const GlossaryWorkspace: React.FC = () => {
@@ -671,8 +697,8 @@ export const GlossaryWorkspace: React.FC = () => {
               </div>
               <div className="p-3 rounded-lg bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800">
                 <div className="text-[10px] uppercase tracking-wider text-violet-700 dark:text-violet-400 font-bold">Model Terpilih</div>
-                <div className="text-xl font-black font-mono text-violet-700 dark:text-violet-300 mt-1">9,31%</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">MAPE Top-3 Tuned Ensemble (26 Fitur)</div>
+                <div className="text-xl font-black font-mono text-violet-700 dark:text-violet-300 mt-1">10,07%</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">MAPE E26 (52 Fitur F1)</div>
               </div>
             </div>
 
@@ -727,9 +753,9 @@ export const GlossaryWorkspace: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                 <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider flex items-center gap-2">
                   <Layers className="w-4 h-4 text-violet-600 dark:text-violet-400" />
-                  Matriks 26 Fitur Forecasting Gerbang Tol (Urutan Berdasarkan Tingkat Pengaruh)
+                  Matriks 52 Fitur Forecasting Gerbang Tol (Urutan Berdasarkan Tingkat Pengaruh)
                 </h4>
-                <span className="text-[10px] font-mono text-slate-400">Target: log1p(volume kendaraan) • Diurutkan berdasarkan Feature Importance Gain (Top-3 Tuned Ensemble LightGBM)</span>
+                <span className="text-[10px] font-mono text-slate-400">Target: log1p(volume kendaraan) • Gain = rata-rata total split-gain LightGBM atas 8 model gerbang E26 (refit s.d. 15 Nov 2026; F1, bobot H-1 ×6). Gain 0 = fitur tidak pernah dipilih sebagai split.</span>
               </div>
               <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
                 <table className="w-full text-left text-xs">
@@ -768,15 +794,22 @@ export const GlossaryWorkspace: React.FC = () => {
               <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                 <strong className="text-slate-900 dark:text-white text-xs block mb-1">Partisi Out-of-Time</strong>
                 <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Training: 1 Jan 2024–16 Des 2025 (5.728 observasi). Testing murni: 17 Des 2025–6 Jan 2026 (168 observasi / 21 hari × 8 GT). Proyeksi operasional: 16 Nov 2026–10 Feb 2027 (696 observasi).
+                  Model uji: latih 1 Des 2024–16 Des 2025 (3.048 observasi). Testing murni: 17 Des 2025–6 Jan 2026 (168 observasi / 21 hari × 8 GT). Model forecast: refit s.d. 15 Nov 2026 (5.720 observasi). Proyeksi operasional: 16 Nov 2026–6 Jan 2027 (416 observasi / 52 hari × 8 GT).
                 </p>
               </div>
               <div className="p-3 rounded-lg bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900">
                 <strong className="text-emerald-900 dark:text-emerald-200 text-xs block mb-1">Kontrol Zero Leakage</strong>
                 <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Fitur lag dan rolling hanya memakai nilai sebelum hari target. Model tidak melihat periode testing saat training; MAPE 9,31% (Akurasi 90,69% • MAE 3.804 kend/hari) dihitung terhadap 168 observasi sensor asli Posko Nataru dengan penguatan 26 fitur komprehensif.
+                  Fitur lag dan rolling hanya memakai nilai sebelum hari target. Model tidak melihat periode testing saat training; MAPE 10,07% (Akurasi 89,93% • MAE 4.149 kend/hari • RMSE 5.660 • R² pooled 0,722) dihitung terhadap 168 observasi sensor asli Posko Nataru dengan 52 fitur F1. Catatan: angka 9,31% model lama adalah metrik TEST (bukan full-fit) — sudah divalidasi ulang (tuning/validation_931).
                 </p>
               </div>
+            </div>
+
+            <div className="p-3.5 rounded-lg bg-amber-50/70 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800">
+              <strong className="text-amber-900 dark:text-amber-200 text-xs block mb-1">⚠️ Catatan Penting — Periode Bahu 16 Nov–16 Des 2026</strong>
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                E26 hanya dipakai untuk 21 hari Nataru (17 Des 2026–6 Jan 2027: 6.920.521 kendaraan, −2,04% YoY). Deret bahu 16 Nov–16 Des mentah (10.244.585) ketinggian di CK1, KH1, dan Cikupa 1 karena jangkar aktual 2025 sudah kedaluwarsa — ada level break sejak Jan 2026 (CK1/KH1 turun 45–49% dari level Nov 2025) yang tidak tertangkap jangkar tahun lalu; koreksi level kasar bahu ≈ 8.720.504. Untuk periode bahu gunakan baseline, E26 hanya untuk Nataru.
+              </p>
             </div>
           </div>
         </div>
