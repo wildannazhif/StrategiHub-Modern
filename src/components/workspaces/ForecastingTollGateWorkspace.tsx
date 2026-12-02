@@ -82,6 +82,54 @@ function aggregateForecast(gates: TollGateData[]): AggregateForecastPoint[] {
   return Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
 }
 
+function computeTestingMetrics(gates: TollGateData[]) {
+  const points = gates.flatMap((gate) => gate.testing);
+  const n = points.length;
+  if (n === 0) {
+    return { mape: 0, accuracy: 0, mae: 0, rmse: 0, r2: 0, n: 0, daysPerGate: 0 };
+  }
+
+  let sumAbsErr = 0;
+  let sumSqErr = 0;
+  let sumApe = 0;
+  let apeCount = 0;
+  let sumActual = 0;
+
+  points.forEach((pt) => {
+    const err = pt.predicted - pt.actual;
+    const absErr = Math.abs(err);
+    sumAbsErr += absErr;
+    sumSqErr += err * err;
+    sumActual += pt.actual;
+    if (pt.actual > 0) {
+      sumApe += (absErr / pt.actual) * 100;
+      apeCount += 1;
+    }
+  });
+
+  const meanActual = sumActual / n;
+  const ssTot = points.reduce((sum, pt) => {
+    const diff = pt.actual - meanActual;
+    return sum + diff * diff;
+  }, 0);
+
+  const mape = apeCount > 0 ? sumApe / apeCount : 0;
+  const accuracy = Math.max(0, 100 - mape);
+  const mae = Math.round(sumAbsErr / n);
+  const rmse = Math.round(Math.sqrt(sumSqErr / n));
+  const r2 = ssTot > 0 ? 1 - sumSqErr / ssTot : 0;
+
+  return {
+    mape: Number(mape.toFixed(2)),
+    accuracy: Number(accuracy.toFixed(2)),
+    mae,
+    rmse,
+    r2: Number(r2.toFixed(4)),
+    n,
+    daysPerGate: gates.length > 0 ? Math.round(n / gates.length) : 0,
+  };
+}
+
 function aggregateNataruComparison(gates: TollGateData[]): TollGateNataruComparisonPoint[] {
   const template = gates[0]?.nataru_daily_comparison || [];
   return template.map((point, index) => {
@@ -162,12 +210,33 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
     [activeGates, selectedGate],
   );
 
-  const performance = selectedGate?.performance || {
-    mape: forecastData.meta.mape,
-    accuracy: forecastData.meta.accuracy,
-    status: 'OPTIMAL (MAPE 10-15%)',
-    note: 'Model E26 (F1 52 fitur, seasonal-lag, bobot H-1 ×6) untuk agregat delapan gerbang tol.',
-  };
+  const performance = useMemo(() => {
+    const m = computeTestingMetrics(activeGates);
+    if (selectedGate) {
+      return {
+        mape: selectedGate.performance.mape,
+        accuracy: selectedGate.performance.accuracy,
+        mae: selectedGate.performance.mae ?? m.mae,
+        rmse: selectedGate.performance.rmse ?? m.rmse,
+        r2: selectedGate.performance.r2 ?? m.r2,
+        n: m.n,
+        daysPerGate: m.daysPerGate,
+        status: selectedGate.performance.status,
+        note: selectedGate.performance.note,
+      };
+    }
+    return {
+      mape: m.mape,
+      accuracy: m.accuracy,
+      mae: m.mae,
+      rmse: m.rmse,
+      r2: m.r2,
+      n: m.n,
+      daysPerGate: m.daysPerGate,
+      status: m.mape <= 10 ? 'BAIK (MAPE <= 10%)' : 'OPTIMAL (MAPE 10-15%)',
+      note: `Evaluasi E26 untuk ${scopeLabel} (${m.n} observasi uji ${m.daysPerGate}H).`,
+    };
+  }, [activeGates, scopeLabel, selectedGate]);
 
   const audit = useMemo(() => {
     const totalDays = activeGates.reduce((sum, gate) => sum + gate.audit.total_days, 0);
@@ -260,7 +329,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
         splitLine: { lineStyle: { color: gridColor, type: 'dashed' } },
       },
       dataZoom: [
-        { type: 'inside', start: horizonView === 'all_history' ? 72 : 0, end: 100 },
+        { type: 'inside', start: 0, end: 100 },
         { type: 'slider', height: 18, bottom: 12, borderColor: gridColor, textStyle: { color: labelColor } },
       ],
       series: [
@@ -461,7 +530,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
 
           <div className="flex flex-wrap items-center rounded-lg p-0.5 bg-violet-50/80 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800/80 text-xs">
             {[
-              { id: 'all_history', label: 'Data 2024–2026 + Proyeksi' },
+              { id: 'all_history', label: '1 Des 2024 – 15 Nov 2026 + Proyeksi' },
               { id: 'history_2026', label: '2026 + Proyeksi' },
               { id: 'forecast_only', label: 'Proyeksi Saja (52H)' },
             ].map((option) => (
@@ -603,6 +672,8 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
                 <th className="py-2.5 text-right">Proyeksi 2026/27</th>
                 <th className="py-2.5 text-center">YoY</th>
                 <th className="py-2.5 text-center">MAPE</th>
+                <th className="py-2.5 text-center">MAE</th>
+                <th className="py-2.5 text-center">R²</th>
                 <th className="py-2.5 text-center">Data Asli</th>
               </tr>
             </thead>
@@ -618,6 +689,8 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
                   <td className="py-2.5 text-right font-bold text-violet-700 dark:text-violet-400">{formatNumber(gate.summary.nataru_total)}</td>
                   <td className="py-2.5 text-center font-bold"><span className={gate.nataruYoy >= 0 ? 'text-emerald-600' : 'text-rose-600'}>{formatPercent(gate.nataruYoy)}</span></td>
                   <td className="py-2.5 text-center font-bold text-amber-600">{formatDecimal(gate.performance.mape, 2)}%</td>
+                  <td className="py-2.5 text-center text-slate-700 dark:text-slate-200">{formatNumber(gate.performance.mae)}</td>
+                  <td className={`py-2.5 text-center font-semibold ${(gate.performance.r2 ?? 0) < 0 ? 'text-rose-600' : 'text-indigo-600 dark:text-indigo-400'}`}>{formatDecimal(gate.performance.r2, 4)}</td>
                   <td className="py-2.5 text-center text-slate-600 dark:text-slate-300">{formatDecimal(gate.audit.original_sensor_pct, 2)}%</td>
                 </tr>
               ))}
@@ -645,21 +718,24 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
 
         <p className="text-[11px] text-slate-500 font-mono leading-relaxed">
           <strong className="text-violet-600 dark:text-violet-400 font-sans">Partisi & Fitur:</strong>{' '}
-          Data latih model uji 1 Des 2024 – 16 Des 2025 (3.048 observasi) • Data uji 17 Des 2025 – 6 Jan 2026 ({formatNumber(forecastData.meta.testing_rows)} observasi) • Model forecast: refit s.d. 15 Nov 2026 ({formatNumber(forecastData.meta.training_rows)} observasi) • 52 fitur F1 (kalender, lag & rolling, fase libur, interaksi kebijakan, cuaca BMKG) + bobot sampel H-1 ×6. Imputasi bertingkat tier-1 s.d tier-4 dengan integritas 86% data riil sensor.
+          Data latih model uji 1 Des 2024 – 16 Des 2025 (3.048 observasi) • Data uji 17 Des 2025 – 6 Jan 2026 ({formatNumber(forecastData.meta.testing_rows)} observasi) • Model forecast: refit s.d. 15 Nov 2026 ({formatNumber(forecastData.meta.training_rows)} observasi) • 52 fitur F1 (kalender, lag & rolling, fase libur, interaksi kebijakan, cuaca BMKG) + bobot sampel H-1 ×6. Imputasi bertingkat tier-1 s.d tier-4 dengan integritas {formatDecimal(forecastData.meta.original_sensor_pct, 2)}% data riil sensor.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="p-3 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
-            <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 block">MAPE (Mean Absolute % Error)</span>
+            <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 block">MAPE ({scopeLabel})</span>
             <div className="text-2xl font-black font-mono text-emerald-700 dark:text-emerald-400 mt-1">{formatDecimal(performance.mape, 2)}%</div>
+            <span className="text-[10px] text-slate-500 mt-0.5 block">Akurasi {formatDecimal(performance.accuracy, 2)}% ({performance.n} observasi uji {performance.daysPerGate}H)</span>
           </div>
           <div className="p-3 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
-            <span className="text-[11px] font-bold text-indigo-800 dark:text-indigo-300 block">R² Score (Kualitas Fit Nasional)</span>
-            <div className="text-2xl font-black font-mono text-indigo-700 dark:text-indigo-400 mt-1">{formatDecimal(forecastData.meta.r2, 4)}</div>
+            <span className="text-[11px] font-bold text-indigo-800 dark:text-indigo-300 block">R² Score ({scopeLabel})</span>
+            <div className={`text-2xl font-black font-mono mt-1 ${performance.r2 < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-700 dark:text-indigo-400'}`}>{formatDecimal(performance.r2, 4)}</div>
+            <span className="text-[10px] text-slate-500 mt-0.5 block">Evaluasi E26 out-of-time (RMSE {formatNumber(performance.rmse)})</span>
           </div>
           <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-            <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block">MAE & Tingkat Akurasi</span>
-            <div className="text-2xl font-black font-mono text-slate-900 dark:text-white mt-1">{formatNumber(forecastData.meta.mae)} <span className="text-xs font-normal text-slate-500">kend/hari ({formatDecimal(performance.accuracy, 2)}%)</span></div>
+            <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block">MAE & Tingkat Akurasi ({scopeLabel})</span>
+            <div className="text-2xl font-black font-mono text-slate-900 dark:text-white mt-1">{formatNumber(performance.mae)} <span className="text-xs font-normal text-slate-500">kend/hari ({formatDecimal(performance.accuracy, 2)}%)</span></div>
+            <span className="text-[10px] text-slate-500 mt-0.5 block">{performance.note}</span>
           </div>
         </div>
 

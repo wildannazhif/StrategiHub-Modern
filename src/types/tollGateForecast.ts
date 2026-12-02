@@ -7,6 +7,7 @@ export interface TollGateForecastMeta {
   mape: number;
   accuracy: number;
   mae: number;
+  rmse?: number;
   r2: number;
   historical_start: string;
   historical_end: string;
@@ -43,6 +44,9 @@ export interface TollGateForecastMeta {
 export interface TollGatePerformance {
   mape: number;
   accuracy: number;
+  mae?: number;
+  rmse?: number;
+  r2?: number;
   status: string;
   note: string;
 }
@@ -158,6 +162,7 @@ export interface TollGateBenchmark {
   mape: number;
   accuracy: number;
   mae: number;
+  rmse?: number;
   r2: number;
   note: string;
 }
