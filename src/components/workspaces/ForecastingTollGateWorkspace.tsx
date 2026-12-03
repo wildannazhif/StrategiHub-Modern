@@ -484,7 +484,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
               <h3 className="font-bold text-slate-900 dark:text-white text-base">Proyeksi Gerbang Tol 2027</h3>
             </div>
             <p className="text-xs text-slate-500 mt-1">
-              Model E26 (LightGBM L1, 52 fitur, seasonal-lag, bobot H-1 ×6) untuk proyeksi volume kendaraan harian delapan gerbang tol 16 November 2026 – 6 Januari 2027.
+              Model E26 tanpa-Lebaran (LightGBM L1, 50 fitur, seasonal-lag, bobot H-1 ×6) untuk proyeksi volume kendaraan harian delapan gerbang tol 16 November 2026 – 6 Januari 2027.
             </p>
           </div>
         </div>
@@ -718,7 +718,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
 
         <p className="text-[11px] text-slate-500 font-mono leading-relaxed">
           <strong className="text-violet-600 dark:text-violet-400 font-sans">Partisi & Fitur:</strong>{' '}
-          Data latih model uji 1 Des 2024 – 16 Des 2025 (3.048 observasi) • Data uji 17 Des 2025 – 6 Jan 2026 ({formatNumber(forecastData.meta.testing_rows)} observasi) • Model forecast: refit s.d. 15 Nov 2026 ({formatNumber(forecastData.meta.training_rows)} observasi) • 52 fitur F1 (kalender, lag & rolling, fase libur, interaksi kebijakan, cuaca BMKG) + bobot sampel H-1 ×6. Imputasi bertingkat tier-1 s.d tier-4 dengan integritas {formatDecimal(forecastData.meta.original_sensor_pct, 2)}% data riil sensor.
+          Data latih model uji 1 Des 2024 – 16 Des 2025 (3.048 observasi) • Data uji 17 Des 2025 – 6 Jan 2026 ({formatNumber(forecastData.meta.testing_rows)} observasi) • Model forecast: refit s.d. 15 Nov 2026 ({formatNumber(forecastData.meta.training_rows)} observasi) • 50 fitur F1 (kalender, lag & rolling, fase libur, interaksi kebijakan, cuaca BMKG) + bobot sampel H-1 ×6. Imputasi bertingkat tier-1 s.d tier-4 dengan integritas {formatDecimal(forecastData.meta.original_sensor_pct, 2)}% data riil sensor.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

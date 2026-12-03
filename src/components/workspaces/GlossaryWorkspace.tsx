@@ -120,10 +120,8 @@ const TOLL_FORECAST_FEATURES = [
   { name: 'suhu_min_c', type: 'Float64 (°C)', category: 'Cuaca BMKG', formula: 'Suhu minimum (°C)', role: 'Variabel iklim pendukung stabilitas perjalanan malam dan dini hari. (Gain rata-rata: 1.532,1.)' },
   { name: 'holiday_lead2', type: 'Bin [0/1]', category: 'Kalender Libur', formula: '1 jika lusa libur', role: 'Penanda H-2 (lusa libur nasional/cuti bersama). (Gain rata-rata: 1.311,6.)' },
   { name: 'is_long_weekend', type: 'Bin [0/1]', category: 'Kalender Libur', formula: '1 jika long weekend', role: 'Menandai akhir pekan panjang yang memicu gelombang mudik. (Gain rata-rata: 1.089,9.)' },
-  { name: 'lebaran_phase', type: 'Cat [0-4]', category: 'Fase Event', formula: 'Fase Posko Lebaran (0-4)', role: 'Membedakan pra-Lebaran, mudik, dan arus balik Lebaran. (Gain rata-rata: 994,8.)' },
   { name: 'lag_1_ratio', type: 'Float', category: 'Rasio H-1', formula: 'exp(lag_1)/exp(roll_median_7)', role: 'Rasio kemarin terhadap median 7 hari; detektor lonjakan. (Gain rata-rata: 833,8.)' },
   { name: 'is_libur_nasional', type: 'Bin [0/1]', category: 'SKB 3 Menteri', formula: '1 if Libur Nasional resmi', role: 'Memisahkan tanggal merah libur resmi keagamaan/nasional dari cuti bersama. (Gain rata-rata: 739,7.)' },
-  { name: 'days_to_lebaran', type: 'Int [0-365]', category: 'Kalender Libur', formula: 'hari ke Lebaran', role: 'Jarak ke Lebaran; membawa sinyal musim mudik Lebaran. (Gain rata-rata: 660,8.)' },
   { name: 'days_to_nataru', type: 'Int [0-365]', category: 'Kalender Libur', formula: 'hari ke Nataru', role: 'Jarak ke periode Posko Nataru. (Gain rata-rata: 410,5.)' },
   { name: 'is_contraflow', type: 'Bin [0/1]', category: 'Rekayasa Lalin', formula: '1 if contraflow aktif', role: 'Penambahan kapasitas lajur pada ruas padat KM 36-KM 72. (Gain rata-rata: 296,9.)' },
   { name: 'month', type: 'Int [1-12]', category: 'Kalender Makro', formula: 'dt.month', role: 'Musim perjalanan tahunan dan liburan sekolah semesteran. (Gain rata-rata: 270,5.)' },
@@ -697,8 +695,8 @@ export const GlossaryWorkspace: React.FC = () => {
               </div>
               <div className="p-3 rounded-lg bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800">
                 <div className="text-[10px] uppercase tracking-wider text-violet-700 dark:text-violet-400 font-bold">Model Terpilih</div>
-                <div className="text-xl font-black font-mono text-violet-700 dark:text-violet-300 mt-1">10,07%</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">MAPE E26 (52 Fitur F1)</div>
+                <div className="text-xl font-black font-mono text-violet-700 dark:text-violet-300 mt-1">9,90%</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">MAPE E26 tanpa-Lebaran (50 Fitur F1)</div>
               </div>
             </div>
 
@@ -753,9 +751,9 @@ export const GlossaryWorkspace: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                 <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider flex items-center gap-2">
                   <Layers className="w-4 h-4 text-violet-600 dark:text-violet-400" />
-                  Matriks 52 Fitur Forecasting Gerbang Tol (Urutan Berdasarkan Tingkat Pengaruh)
+                  Matriks 50 Fitur Forecasting Gerbang Tol (Urutan Berdasarkan Tingkat Pengaruh)
                 </h4>
-                <span className="text-[10px] font-mono text-slate-400">Target: log1p(volume kendaraan) • Gain = rata-rata total split-gain LightGBM atas 8 model gerbang E26 (refit s.d. 15 Nov 2026; F1, bobot H-1 ×6). Gain 0 = fitur tidak pernah dipilih sebagai split.</span>
+                <span className="text-[10px] font-mono text-slate-400">Target: log1p(volume kendaraan) • Gain = rata-rata total split-gain LightGBM atas 8 model gerbang E26 tanpa-Lebaran (refit s.d. 15 Nov 2026; F1, bobot H-1 ×6). Gain 0 = fitur tidak pernah dipilih sebagai split.</span>
               </div>
               <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
                 <table className="w-full text-left text-xs">
@@ -800,7 +798,7 @@ export const GlossaryWorkspace: React.FC = () => {
               <div className="p-3 rounded-lg bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900">
                 <strong className="text-emerald-900 dark:text-emerald-200 text-xs block mb-1">Kontrol Zero Leakage</strong>
                 <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Fitur lag dan rolling hanya memakai nilai sebelum hari target. Model tidak melihat periode testing saat training; MAPE 10,07% (Akurasi 89,93% • MAE 4.149 kend/hari • RMSE 5.660 • R² pooled 0,722) dihitung terhadap 168 observasi sensor asli Posko Nataru dengan 52 fitur F1. Catatan: angka 9,31% model lama adalah metrik TEST (bukan full-fit) — sudah divalidasi ulang (tuning/validation_931).
+                  Fitur lag dan rolling hanya memakai nilai sebelum hari target. Model tidak melihat periode testing saat training; MAPE 9,90% (Akurasi 90,10% • MAE 4.061 kend/hari • RMSE 5.730 • R² pooled 0,715) dihitung terhadap 168 observasi sensor asli Posko Nataru dengan 50 fitur F1. Catatan: angka 9,31% model lama adalah metrik TEST (bukan full-fit) — sudah divalidasi ulang (tuning/validation_931).
                 </p>
               </div>
             </div>
@@ -808,7 +806,7 @@ export const GlossaryWorkspace: React.FC = () => {
             <div className="p-3.5 rounded-lg bg-amber-50/70 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800">
               <strong className="text-amber-900 dark:text-amber-200 text-xs block mb-1">⚠️ Catatan Penting — Periode Bahu 16 Nov–16 Des 2026</strong>
               <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                E26 hanya dipakai untuk 21 hari Nataru (17 Des 2026–6 Jan 2027: 6.920.521 kendaraan, −2,04% YoY). Deret bahu 16 Nov–16 Des mentah (10.244.585) ketinggian di CK1, KH1, dan Cikupa 1 karena jangkar aktual 2025 sudah kedaluwarsa — ada level break sejak Jan 2026 (CK1/KH1 turun 45–49% dari level Nov 2025) yang tidak tertangkap jangkar tahun lalu; koreksi level kasar bahu ≈ 8.720.504. Untuk periode bahu gunakan baseline, E26 hanya untuk Nataru.
+                E26 tanpa-Lebaran hanya dipakai untuk 21 hari Nataru (17 Des 2026–6 Jan 2027: 6.924.007 kendaraan, −1,99% YoY). Deret bahu 16 Nov–16 Des mentah (10.271.950) ketinggian di CK1, KH1, dan Cikupa 1 karena jangkar aktual 2025 sudah kedaluwarsa — ada level break sejak Jan 2026 (CK1/KH1 turun 45–49% dari level Nov 2025) yang tidak tertangkap jangkar tahun lalu; koreksi level kasar bahu ≈ 8.720.504. Untuk periode bahu gunakan baseline, E26 tanpa-Lebaran hanya untuk Nataru.
               </p>
             </div>
           </div>

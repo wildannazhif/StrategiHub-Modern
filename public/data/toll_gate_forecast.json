@@ -1,14 +1,14 @@
 {
   "meta": {
-    "source_file": "E26: tuning/replication/results/E26.json (uji) + tuning/dashboard/replication_e26_full.json (forecast 52 hari)",
-    "model_name": "E26 — LightGBM L1 Seasonal-Lag (52 Fitur, Bobot H-1 x6)",
+    "source_file": "E26 tanpa-Lebaran: tuning/replication/results/E26_nolebaran.json (uji) + tuning/replication/e26_nolebaran_full.json (forecast 52 hari)",
+    "model_name": "E26 tanpa-Lebaran — LightGBM L1 Seasonal-Lag (50 Fitur, Bobot H-1 x6)",
     "model_family": "LightGBM",
     "target_transform": "Log1p",
     "objective": "Regression (L1)",
-    "mape": 10.07,
-    "accuracy": 89.93,
-    "mae": 4149,
-    "r2": 0.722,
+    "mape": 9.9,
+    "accuracy": 90.1,
+    "mae": 4061,
+    "r2": 0.715,
     "historical_start": "2024-12-01",
     "historical_end": "2026-11-15",
     "historical_days": 715,
@@ -29,17 +29,17 @@
     "forecast_end": "2027-01-06",
     "forecast_days": 52,
     "forecast_rows": 416,
-    "forecast_total": 17165106,
-    "forecast_average_all_gates": 41262,
+    "forecast_total": 17195957,
+    "forecast_average_all_gates": 41336,
     "nataru_start": "2026-12-17",
     "nataru_end": "2027-01-06",
     "nataru_days": 21,
     "nataru_actual_2024": 6690608,
     "nataru_actual_2025": 7064491,
-    "nataru_forecast_2026_2027": 6920521,
-    "nataru_yoy_pct": -2.04,
+    "nataru_forecast_2026_2027": 6924007,
+    "nataru_yoy_pct": -1.99,
     "capacity_buffer_recommendation_pct": 15,
-    "rmse": 5660
+    "rmse": 5730
   },
   "gates": [
     {
@@ -47,13 +47,13 @@
       "name": "GT Cikampek Utama 1",
       "direction": "KELUAR",
       "performance": {
-        "mape": 13.1,
-        "accuracy": 86.9,
+        "mape": 12.29,
+        "accuracy": 87.71,
         "status": "OPTIMAL (MAPE 10-15%)",
-        "note": "Akurasi 86.90% — model E26 (F1 52 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 5357,
-        "rmse": 8177,
-        "r2": 0.2758
+        "note": "Akurasi 87.71% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
+        "mae": 5000,
+        "rmse": 7952,
+        "r2": 0.3152
       },
       "audit": {
         "total_days": 715,
@@ -74,14 +74,14 @@
         "ensemble_prediction": 809065,
         "ensemble_mape": 13.1,
         "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 791157
+        "forecast_2026_2027": 788634
       },
       "summary": {
-        "forecast_total": 2138927,
-        "forecast_average": 41133,
+        "forecast_total": 2134073,
+        "forecast_average": 41040,
         "peak_date": "2026-11-30",
-        "peak_value": 57168,
-        "nataru_total": 791157
+        "peak_value": 56600,
+        "nataru_total": 788634
       },
       "history": [
         {
@@ -7954,7 +7954,7 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 26501,
+          "value": 27016,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -7965,7 +7965,7 @@
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 41907,
+          "value": 41614,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -7976,7 +7976,7 @@
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 49831,
+          "value": 44125,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -7987,7 +7987,7 @@
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 47287,
+          "value": 44925,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -7998,7 +7998,7 @@
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 50955,
+          "value": 49982,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8009,7 +8009,7 @@
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 53263,
+          "value": 51584,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8020,7 +8020,7 @@
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 47753,
+          "value": 46375,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8031,7 +8031,7 @@
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 55362,
+          "value": 55220,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8042,7 +8042,7 @@
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 49676,
+          "value": 50564,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8053,7 +8053,7 @@
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 49946,
+          "value": 49273,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8064,7 +8064,7 @@
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 52102,
+          "value": 51461,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8075,7 +8075,7 @@
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 51721,
+          "value": 51327,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8086,7 +8086,7 @@
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 33225,
+          "value": 33974,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8097,7 +8097,7 @@
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 49405,
+          "value": 50919,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8108,7 +8108,7 @@
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 57168,
+          "value": 56600,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8119,7 +8119,7 @@
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 49268,
+          "value": 49869,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8130,7 +8130,7 @@
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 49436,
+          "value": 48771,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8141,7 +8141,7 @@
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 46492,
+          "value": 47703,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8152,7 +8152,7 @@
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 49506,
+          "value": 50484,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8163,7 +8163,7 @@
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 50287,
+          "value": 53671,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8174,7 +8174,7 @@
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 44534,
+          "value": 47687,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8185,7 +8185,7 @@
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 30612,
+          "value": 32144,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8196,7 +8196,7 @@
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 34526,
+          "value": 34661,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8207,7 +8207,7 @@
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 24396,
+          "value": 25144,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8218,7 +8218,7 @@
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 27241,
+          "value": 26140,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8229,7 +8229,7 @@
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 29195,
+          "value": 29515,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8240,7 +8240,7 @@
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 45693,
+          "value": 46748,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8251,7 +8251,7 @@
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 40677,
+          "value": 41020,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8262,7 +8262,7 @@
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 30433,
+          "value": 31148,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8273,7 +8273,7 @@
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 30457,
+          "value": 29407,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8284,7 +8284,7 @@
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 48915,
+          "value": 46368,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -8295,7 +8295,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 46898,
+          "value": 48181,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -8306,7 +8306,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 44234,
+          "value": 43993,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -8317,7 +8317,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 37393,
+          "value": 37671,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -8328,7 +8328,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 32301,
+          "value": 32968,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -8339,7 +8339,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 41472,
+          "value": 40598,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -8350,7 +8350,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 40364,
+          "value": 40987,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -8361,7 +8361,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 45640,
+          "value": 43637,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -8372,7 +8372,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 54985,
+          "value": 55419,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -8383,7 +8383,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 41323,
+          "value": 41860,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -8394,7 +8394,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 41302,
+          "value": 41796,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -8405,7 +8405,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 40709,
+          "value": 40472,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -8416,7 +8416,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 42110,
+          "value": 43511,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -8427,7 +8427,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 33869,
+          "value": 34667,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -8438,7 +8438,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 34440,
+          "value": 34173,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -8449,7 +8449,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 33782,
+          "value": 33408,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -8460,7 +8460,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 32662,
+          "value": 32263,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -8471,7 +8471,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 29537,
+          "value": 28297,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -8482,7 +8482,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 29242,
+          "value": 27631,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -8493,7 +8493,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 31642,
+          "value": 31534,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -8504,7 +8504,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 28470,
+          "value": 27794,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -8515,7 +8515,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 28782,
+          "value": 27774,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -8530,189 +8530,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 61296,
-          "predicted": 49719,
-          "absolute_error": 11577,
-          "ape": 18.89
+          "predicted": 49687,
+          "absolute_error": 11609,
+          "ape": 18.94
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 32802,
-          "predicted": 56811,
-          "absolute_error": 24009,
-          "ape": 73.19
+          "predicted": 56440,
+          "absolute_error": 23638,
+          "ape": 72.06
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 38286,
-          "predicted": 47593,
-          "absolute_error": 9307,
-          "ape": 24.31
+          "predicted": 48914,
+          "absolute_error": 10628,
+          "ape": 27.76
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 43940,
-          "predicted": 42400,
-          "absolute_error": 1540,
-          "ape": 3.5
+          "predicted": 42767,
+          "absolute_error": 1173,
+          "ape": 2.67
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 36897,
-          "predicted": 41961,
-          "absolute_error": 5064,
-          "ape": 13.72
+          "predicted": 40368,
+          "absolute_error": 3471,
+          "ape": 9.41
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 37120,
-          "predicted": 36890,
-          "absolute_error": 230,
-          "ape": 0.62
+          "predicted": 40390,
+          "absolute_error": 3270,
+          "ape": 8.81
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 40489,
-          "predicted": 37078,
-          "absolute_error": 3411,
-          "ape": 8.42
+          "predicted": 40827,
+          "absolute_error": 338,
+          "ape": 0.83
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 61023,
-          "predicted": 41039,
-          "absolute_error": 19984,
-          "ape": 32.75
+          "predicted": 41878,
+          "absolute_error": 19145,
+          "ape": 31.37
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 57556,
-          "predicted": 51258,
-          "absolute_error": 6298,
-          "ape": 10.94
+          "predicted": 50791,
+          "absolute_error": 6765,
+          "ape": 11.75
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 43064,
-          "predicted": 49378,
-          "absolute_error": 6314,
-          "ape": 14.66
+          "predicted": 46366,
+          "absolute_error": 3302,
+          "ape": 7.67
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 40904,
-          "predicted": 42879,
-          "absolute_error": 1975,
-          "ape": 4.83
+          "predicted": 40541,
+          "absolute_error": 363,
+          "ape": 0.89
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 35216,
-          "predicted": 39159,
-          "absolute_error": 3943,
-          "ape": 11.2
+          "predicted": 37626,
+          "absolute_error": 2410,
+          "ape": 6.84
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 33924,
-          "predicted": 34083,
-          "absolute_error": 159,
-          "ape": 0.47
+          "predicted": 34821,
+          "absolute_error": 897,
+          "ape": 2.64
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 35711,
-          "predicted": 31866,
-          "absolute_error": 3845,
-          "ape": 10.77
+          "predicted": 33296,
+          "absolute_error": 2415,
+          "ape": 6.76
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 33469,
-          "predicted": 33822,
-          "absolute_error": 353,
-          "ape": 1.05
+          "predicted": 33567,
+          "absolute_error": 98,
+          "ape": 0.29
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 31523,
-          "predicted": 33502,
-          "absolute_error": 1979,
-          "ape": 6.28
+          "predicted": 32246,
+          "absolute_error": 723,
+          "ape": 2.29
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 30880,
-          "predicted": 27266,
-          "absolute_error": 3614,
-          "ape": 11.7
+          "predicted": 27105,
+          "absolute_error": 3775,
+          "ape": 12.22
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 33242,
-          "predicted": 27591,
-          "absolute_error": 5651,
-          "ape": 17.0
+          "predicted": 27069,
+          "absolute_error": 6173,
+          "ape": 18.57
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 30608,
-          "predicted": 28694,
-          "absolute_error": 1914,
-          "ape": 6.25
+          "predicted": 29216,
+          "absolute_error": 1392,
+          "ape": 4.55
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 29198,
-          "predicted": 27984,
-          "absolute_error": 1214,
-          "ape": 4.16
+          "predicted": 26913,
+          "absolute_error": 2285,
+          "ape": 7.83
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 28209,
-          "predicted": 28092,
-          "absolute_error": 117,
-          "ape": 0.41
+          "predicted": 27086,
+          "absolute_error": 1123,
+          "ape": 3.98
         }
       ],
       "nataru_daily_comparison": [
@@ -9059,13 +9059,13 @@
       "name": "GT Cikampek Utama 2",
       "direction": "MASUK",
       "performance": {
-        "mape": 10.89,
-        "accuracy": 89.11,
+        "mape": 10.66,
+        "accuracy": 89.34,
         "status": "OPTIMAL (MAPE 10-15%)",
-        "note": "Akurasi 89.11% — model E26 (F1 52 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 3884,
-        "rmse": 5612,
-        "r2": 0.5564
+        "note": "Akurasi 89.34% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
+        "mae": 3910,
+        "rmse": 6066,
+        "r2": 0.4816
       },
       "audit": {
         "total_days": 715,
@@ -9086,14 +9086,14 @@
         "ensemble_prediction": 678351,
         "ensemble_mape": 10.89,
         "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 655147
+        "forecast_2026_2027": 645648
       },
       "summary": {
-        "forecast_total": 1455811,
-        "forecast_average": 27996,
-        "peak_date": "2027-01-03",
-        "peak_value": 46855,
-        "nataru_total": 655147
+        "forecast_total": 1451536,
+        "forecast_average": 27914,
+        "peak_date": "2027-01-05",
+        "peak_value": 42926,
+        "nataru_total": 645648
       },
       "history": [
         {
@@ -16966,7 +16966,7 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 27046,
+          "value": 27227,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -16977,7 +16977,7 @@
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 24536,
+          "value": 25612,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -16988,7 +16988,7 @@
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 25356,
+          "value": 25078,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -16999,7 +16999,7 @@
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 24741,
+          "value": 24502,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17010,7 +17010,7 @@
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 24804,
+          "value": 25782,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17021,7 +17021,7 @@
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 27172,
+          "value": 27659,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17032,7 +17032,7 @@
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 33598,
+          "value": 34576,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17043,7 +17043,7 @@
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 27745,
+          "value": 27436,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17054,7 +17054,7 @@
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 24481,
+          "value": 25094,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17065,7 +17065,7 @@
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 25039,
+          "value": 24783,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17076,7 +17076,7 @@
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 25614,
+          "value": 25313,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17087,7 +17087,7 @@
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 25172,
+          "value": 25025,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17098,7 +17098,7 @@
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 26541,
+          "value": 25722,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17109,7 +17109,7 @@
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 29269,
+          "value": 28501,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17120,7 +17120,7 @@
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 27144,
+          "value": 27184,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17131,7 +17131,7 @@
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 25707,
+          "value": 25653,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17142,7 +17142,7 @@
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 23320,
+          "value": 22945,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17153,7 +17153,7 @@
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 22266,
+          "value": 22743,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17164,7 +17164,7 @@
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 22753,
+          "value": 23721,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17175,7 +17175,7 @@
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 25128,
+          "value": 25685,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17186,7 +17186,7 @@
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 25900,
+          "value": 28426,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17197,7 +17197,7 @@
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 28212,
+          "value": 25717,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17208,7 +17208,7 @@
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 23020,
+          "value": 22312,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17219,7 +17219,7 @@
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 23905,
+          "value": 23648,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17230,7 +17230,7 @@
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 23571,
+          "value": 23464,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17241,7 +17241,7 @@
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 26248,
+          "value": 26451,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17252,7 +17252,7 @@
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 28730,
+          "value": 27822,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17263,7 +17263,7 @@
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 25036,
+          "value": 28292,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17274,7 +17274,7 @@
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 25330,
+          "value": 25475,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17285,7 +17285,7 @@
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 26825,
+          "value": 26386,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17296,7 +17296,7 @@
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 26455,
+          "value": 27654,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -17307,7 +17307,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 26799,
+          "value": 25990,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -17318,7 +17318,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 28827,
+          "value": 29926,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -17329,7 +17329,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 31852,
+          "value": 31365,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -17340,7 +17340,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 30683,
+          "value": 31179,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -17351,7 +17351,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 26525,
+          "value": 26184,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -17362,7 +17362,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 28366,
+          "value": 28655,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -17373,7 +17373,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 24080,
+          "value": 23406,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -17384,7 +17384,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 28475,
+          "value": 29282,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -17395,7 +17395,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 30215,
+          "value": 27803,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -17406,7 +17406,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 30107,
+          "value": 29615,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -17417,7 +17417,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 36560,
+          "value": 36054,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -17428,7 +17428,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 29481,
+          "value": 28562,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -17439,7 +17439,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 31731,
+          "value": 30557,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -17450,7 +17450,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 29743,
+          "value": 29966,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -17461,7 +17461,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 25475,
+          "value": 26622,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -17472,7 +17472,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 27331,
+          "value": 26515,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -17483,7 +17483,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 35325,
+          "value": 32614,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -17494,7 +17494,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 46855,
+          "value": 39819,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -17505,7 +17505,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 38028,
+          "value": 36622,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -17516,7 +17516,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 39144,
+          "value": 42926,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -17527,7 +17527,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 29545,
+          "value": 31986,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -17542,188 +17542,188 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 28450,
-          "predicted": 24122,
-          "absolute_error": 4328,
-          "ape": 15.21
+          "predicted": 23726,
+          "absolute_error": 4724,
+          "ape": 16.6
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 29279,
-          "predicted": 27843,
-          "absolute_error": 1436,
-          "ape": 4.9
+          "predicted": 28447,
+          "absolute_error": 832,
+          "ape": 2.84
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 31299,
-          "predicted": 30560,
-          "absolute_error": 739,
-          "ape": 2.36
+          "predicted": 33029,
+          "absolute_error": 1730,
+          "ape": 5.53
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 29190,
-          "predicted": 28971,
-          "absolute_error": 219,
-          "ape": 0.75
+          "predicted": 30763,
+          "absolute_error": 1573,
+          "ape": 5.39
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 33130,
-          "predicted": 34446,
-          "absolute_error": 1316,
-          "ape": 3.97
+          "predicted": 32178,
+          "absolute_error": 952,
+          "ape": 2.87
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 27195,
-          "predicted": 30521,
-          "absolute_error": 3326,
-          "ape": 12.23
+          "predicted": 30416,
+          "absolute_error": 3221,
+          "ape": 11.84
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 25517,
-          "predicted": 28883,
-          "absolute_error": 3366,
-          "ape": 13.19
+          "predicted": 26708,
+          "absolute_error": 1191,
+          "ape": 4.67
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 27490,
-          "predicted": 23716,
-          "absolute_error": 3774,
-          "ape": 13.73
+          "predicted": 25797,
+          "absolute_error": 1693,
+          "ape": 6.16
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 26055,
-          "predicted": 30823,
-          "absolute_error": 4768,
-          "ape": 18.3
+          "predicted": 29620,
+          "absolute_error": 3565,
+          "ape": 13.68
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 28603,
-          "predicted": 31423,
-          "absolute_error": 2820,
-          "ape": 9.86
+          "predicted": 33888,
+          "absolute_error": 5285,
+          "ape": 18.48
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 36301,
-          "predicted": 30779,
-          "absolute_error": 5522,
-          "ape": 15.21
+          "predicted": 31298,
+          "absolute_error": 5003,
+          "ape": 13.78
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 55677,
-          "predicted": 37573,
-          "absolute_error": 18104,
-          "ape": 32.52
+          "predicted": 33772,
+          "absolute_error": 21905,
+          "ape": 39.34
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 34478,
-          "predicted": 34901,
-          "absolute_error": 423,
-          "ape": 1.23
+          "predicted": 34161,
+          "absolute_error": 317,
+          "ape": 0.92
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 30939,
-          "predicted": 32053,
-          "absolute_error": 1114,
-          "ape": 3.6
+          "predicted": 31792,
+          "absolute_error": 853,
+          "ape": 2.76
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 24721,
-          "predicted": 30372,
-          "absolute_error": 5651,
-          "ape": 22.86
+          "predicted": 30138,
+          "absolute_error": 5417,
+          "ape": 21.91
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 33990,
-          "predicted": 30098,
-          "absolute_error": 3892,
-          "ape": 11.45
+          "predicted": 29102,
+          "absolute_error": 4888,
+          "ape": 14.38
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 37624,
-          "predicted": 36257,
-          "absolute_error": 1367,
-          "ape": 3.63
+          "predicted": 35211,
+          "absolute_error": 2413,
+          "ape": 6.41
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 47841,
-          "predicted": 36304,
-          "absolute_error": 11537,
-          "ape": 24.12
+          "predicted": 37577,
+          "absolute_error": 10264,
+          "ape": 21.45
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 53067,
-          "predicted": 49816,
-          "absolute_error": 3251,
-          "ape": 6.13
+          "predicted": 49739,
+          "absolute_error": 3328,
+          "ape": 6.27
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 34997,
-          "predicted": 39292,
-          "absolute_error": 4295,
-          "ape": 12.27
+          "predicted": 37622,
+          "absolute_error": 2625,
+          "ape": 7.5
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 29924,
-          "predicted": 29599,
-          "absolute_error": 325,
+          "predicted": 29597,
+          "absolute_error": 327,
           "ape": 1.09
         }
       ],
@@ -18071,13 +18071,13 @@
       "name": "GT Kalihurip Utama 1",
       "direction": "KELUAR",
       "performance": {
-        "mape": 13.47,
-        "accuracy": 86.53,
+        "mape": 14.71,
+        "accuracy": 85.29,
         "status": "OPTIMAL (MAPE 10-15%)",
-        "note": "Akurasi 86.53% — model E26 (F1 52 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 5190,
-        "rmse": 7798,
-        "r2": -0.2287
+        "note": "Akurasi 85.29% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
+        "mae": 5697,
+        "rmse": 8350,
+        "r2": -0.4088
       },
       "audit": {
         "total_days": 715,
@@ -18098,14 +18098,14 @@
         "ensemble_prediction": 881924,
         "ensemble_mape": 13.47,
         "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 831636
+        "forecast_2026_2027": 832959
       },
       "summary": {
-        "forecast_total": 2462571,
-        "forecast_average": 47357,
+        "forecast_total": 2494328,
+        "forecast_average": 47968,
         "peak_date": "2026-12-05",
-        "peak_value": 73691,
-        "nataru_total": 831636
+        "peak_value": 73677,
+        "nataru_total": 832959
       },
       "history": [
         {
@@ -25978,7 +25978,7 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 28757,
+          "value": 28759,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -25989,7 +25989,7 @@
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 43875,
+          "value": 45262,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26000,7 +26000,7 @@
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 49998,
+          "value": 50913,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26011,7 +26011,7 @@
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 42081,
+          "value": 44102,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26022,7 +26022,7 @@
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 46924,
+          "value": 47855,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26033,7 +26033,7 @@
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 49036,
+          "value": 49573,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26044,7 +26044,7 @@
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 45419,
+          "value": 48376,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26055,7 +26055,7 @@
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 53908,
+          "value": 55550,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26066,7 +26066,7 @@
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 51071,
+          "value": 53504,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26077,7 +26077,7 @@
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 49786,
+          "value": 51270,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26088,7 +26088,7 @@
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 50226,
+          "value": 52069,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26099,7 +26099,7 @@
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 55011,
+          "value": 58201,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26110,7 +26110,7 @@
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 68562,
+          "value": 72868,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26121,7 +26121,7 @@
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 70525,
+          "value": 72586,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26132,7 +26132,7 @@
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 60961,
+          "value": 60721,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26143,7 +26143,7 @@
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 55139,
+          "value": 54391,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26154,7 +26154,7 @@
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 54283,
+          "value": 54148,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26165,7 +26165,7 @@
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 54931,
+          "value": 54241,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26176,7 +26176,7 @@
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 56856,
+          "value": 55512,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26187,7 +26187,7 @@
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 73691,
+          "value": 73677,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26198,7 +26198,7 @@
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 69231,
+          "value": 70453,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26209,7 +26209,7 @@
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 53789,
+          "value": 53647,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26220,7 +26220,7 @@
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 43189,
+          "value": 40572,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26231,7 +26231,7 @@
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 41768,
+          "value": 43245,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26242,7 +26242,7 @@
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 41272,
+          "value": 39395,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26253,7 +26253,7 @@
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 47149,
+          "value": 49479,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26264,7 +26264,7 @@
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 49365,
+          "value": 47548,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26275,7 +26275,7 @@
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 62279,
+          "value": 68037,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26286,7 +26286,7 @@
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 55210,
+          "value": 57167,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26297,7 +26297,7 @@
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 52224,
+          "value": 53833,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26308,7 +26308,7 @@
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 54419,
+          "value": 54415,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -26319,7 +26319,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 51478,
+          "value": 51657,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -26330,7 +26330,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 51590,
+          "value": 52441,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -26341,7 +26341,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 43366,
+          "value": 41757,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -26352,7 +26352,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 41925,
+          "value": 42106,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -26363,7 +26363,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 38990,
+          "value": 41119,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -26374,7 +26374,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 36585,
+          "value": 37109,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -26385,7 +26385,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 38031,
+          "value": 39121,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -26396,7 +26396,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 47151,
+          "value": 46171,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -26407,7 +26407,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 46328,
+          "value": 43934,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -26418,7 +26418,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 42589,
+          "value": 42903,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -26429,7 +26429,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 39706,
+          "value": 39563,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -26440,7 +26440,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 37353,
+          "value": 37610,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -26451,7 +26451,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 34173,
+          "value": 34393,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -26462,7 +26462,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 36565,
+          "value": 36280,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -26473,7 +26473,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 37180,
+          "value": 37376,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -26484,7 +26484,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 38419,
+          "value": 38638,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -26495,7 +26495,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 37153,
+          "value": 36543,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -26506,7 +26506,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 35106,
+          "value": 36528,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -26517,7 +26517,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 36194,
+          "value": 36435,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -26528,7 +26528,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 31862,
+          "value": 31518,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -26539,7 +26539,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 29892,
+          "value": 29757,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -26554,189 +26554,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 62372,
-          "predicted": 49560,
-          "absolute_error": 12812,
-          "ape": 20.54
+          "predicted": 50068,
+          "absolute_error": 12304,
+          "ape": 19.73
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 32846,
-          "predicted": 53125,
-          "absolute_error": 20279,
-          "ape": 61.74
+          "predicted": 54638,
+          "absolute_error": 21792,
+          "ape": 66.35
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 40872,
-          "predicted": 51495,
-          "absolute_error": 10623,
-          "ape": 25.99
+          "predicted": 53388,
+          "absolute_error": 12516,
+          "ape": 30.62
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 44901,
-          "predicted": 55323,
-          "absolute_error": 10422,
-          "ape": 23.21
+          "predicted": 58093,
+          "absolute_error": 13192,
+          "ape": 29.38
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 34888,
-          "predicted": 48279,
-          "absolute_error": 13391,
-          "ape": 38.38
+          "predicted": 47542,
+          "absolute_error": 12654,
+          "ape": 36.27
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 34944,
-          "predicted": 44909,
-          "absolute_error": 9965,
-          "ape": 28.52
+          "predicted": 46774,
+          "absolute_error": 11830,
+          "ape": 33.85
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 35455,
-          "predicted": 37766,
-          "absolute_error": 2311,
-          "ape": 6.52
+          "predicted": 36619,
+          "absolute_error": 1164,
+          "ape": 3.28
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 45644,
-          "predicted": 44147,
-          "absolute_error": 1497,
-          "ape": 3.28
+          "predicted": 43045,
+          "absolute_error": 2599,
+          "ape": 5.69
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 46270,
-          "predicted": 46401,
-          "absolute_error": 131,
-          "ape": 0.28
+          "predicted": 43918,
+          "absolute_error": 2352,
+          "ape": 5.08
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 42271,
-          "predicted": 44739,
-          "absolute_error": 2468,
-          "ape": 5.84
+          "predicted": 45072,
+          "absolute_error": 2801,
+          "ape": 6.63
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 40483,
-          "predicted": 52951,
-          "absolute_error": 12468,
-          "ape": 30.8
+          "predicted": 53186,
+          "absolute_error": 12703,
+          "ape": 31.38
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 34772,
-          "predicted": 35059,
-          "absolute_error": 287,
-          "ape": 0.83
+          "predicted": 33795,
+          "absolute_error": 977,
+          "ape": 2.81
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 35203,
-          "predicted": 35173,
-          "absolute_error": 30,
-          "ape": 0.09
+          "predicted": 33427,
+          "absolute_error": 1776,
+          "ape": 5.05
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 36806,
-          "predicted": 36015,
-          "absolute_error": 791,
-          "ape": 2.15
+          "predicted": 35404,
+          "absolute_error": 1402,
+          "ape": 3.81
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 35994,
-          "predicted": 40392,
-          "absolute_error": 4398,
-          "ape": 12.22
+          "predicted": 38378,
+          "absolute_error": 2384,
+          "ape": 6.62
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 35043,
-          "predicted": 35300,
-          "absolute_error": 257,
-          "ape": 0.73
+          "predicted": 34944,
+          "absolute_error": 99,
+          "ape": 0.28
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 37125,
-          "predicted": 36294,
-          "absolute_error": 831,
-          "ape": 2.24
+          "predicted": 36168,
+          "absolute_error": 957,
+          "ape": 2.58
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 38400,
-          "predicted": 38763,
-          "absolute_error": 363,
-          "ape": 0.95
+          "predicted": 39771,
+          "absolute_error": 1371,
+          "ape": 3.57
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 33616,
-          "predicted": 32357,
-          "absolute_error": 1259,
-          "ape": 3.75
+          "predicted": 32745,
+          "absolute_error": 871,
+          "ape": 2.59
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 30493,
-          "predicted": 32397,
-          "absolute_error": 1904,
-          "ape": 6.24
+          "predicted": 31570,
+          "absolute_error": 1077,
+          "ape": 3.53
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 28974,
-          "predicted": 31481,
-          "absolute_error": 2507,
-          "ape": 8.65
+          "predicted": 31786,
+          "absolute_error": 2812,
+          "ape": 9.71
         }
       ],
       "nataru_daily_comparison": [
@@ -27083,13 +27083,13 @@
       "name": "GT Kalihurip Utama 2",
       "direction": "MASUK",
       "performance": {
-        "mape": 11.12,
-        "accuracy": 88.88,
+        "mape": 10.54,
+        "accuracy": 89.46,
         "status": "OPTIMAL (MAPE 10-15%)",
-        "note": "Akurasi 88.88% — model E26 (F1 52 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 4105,
-        "rmse": 4505,
-        "r2": 0.5296
+        "note": "Akurasi 89.46% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
+        "mae": 3908,
+        "rmse": 4446,
+        "r2": 0.5419
       },
       "audit": {
         "total_days": 715,
@@ -27110,14 +27110,14 @@
         "ensemble_prediction": 710104,
         "ensemble_mape": 11.12,
         "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 761724
+        "forecast_2026_2027": 778708
       },
       "summary": {
-        "forecast_total": 1653278,
-        "forecast_average": 31794,
+        "forecast_total": 1668608,
+        "forecast_average": 32089,
         "peak_date": "2027-01-02",
-        "peak_value": 45210,
-        "nataru_total": 761724
+        "peak_value": 48152,
+        "nataru_total": 778708
       },
       "history": [
         {
@@ -34990,7 +34990,7 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 31246,
+          "value": 31073,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35001,7 +35001,7 @@
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 29894,
+          "value": 30814,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35012,7 +35012,7 @@
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 26923,
+          "value": 26503,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35023,7 +35023,7 @@
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 27314,
+          "value": 27283,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35034,7 +35034,7 @@
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 27985,
+          "value": 28355,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35045,7 +35045,7 @@
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 30657,
+          "value": 30609,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35056,7 +35056,7 @@
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 35062,
+          "value": 36408,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35067,7 +35067,7 @@
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 29792,
+          "value": 30520,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35078,7 +35078,7 @@
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 30063,
+          "value": 29980,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35089,7 +35089,7 @@
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 27144,
+          "value": 27427,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35100,7 +35100,7 @@
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 27802,
+          "value": 27895,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35111,7 +35111,7 @@
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 30085,
+          "value": 30660,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35122,7 +35122,7 @@
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 31068,
+          "value": 31653,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35133,7 +35133,7 @@
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 40954,
+          "value": 40623,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35144,7 +35144,7 @@
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 30458,
+          "value": 30895,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35155,7 +35155,7 @@
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 29730,
+          "value": 29757,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35166,7 +35166,7 @@
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 27224,
+          "value": 27376,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35177,7 +35177,7 @@
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 27287,
+          "value": 27103,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35188,7 +35188,7 @@
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 28995,
+          "value": 29263,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35199,7 +35199,7 @@
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 27646,
+          "value": 27146,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35210,7 +35210,7 @@
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 33615,
+          "value": 33654,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35221,7 +35221,7 @@
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 28941,
+          "value": 28963,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35232,7 +35232,7 @@
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 24449,
+          "value": 24206,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35243,7 +35243,7 @@
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 24483,
+          "value": 23786,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35254,7 +35254,7 @@
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 23703,
+          "value": 22586,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35265,7 +35265,7 @@
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 24622,
+          "value": 23720,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35276,7 +35276,7 @@
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 25740,
+          "value": 24345,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35287,7 +35287,7 @@
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 26847,
+          "value": 25547,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35298,7 +35298,7 @@
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 25763,
+          "value": 25977,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35309,7 +35309,7 @@
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 29410,
+          "value": 28425,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35320,7 +35320,7 @@
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 26652,
+          "value": 27348,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -35331,7 +35331,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 28763,
+          "value": 29093,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -35342,7 +35342,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 32190,
+          "value": 33400,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -35353,7 +35353,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 37867,
+          "value": 36923,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -35364,7 +35364,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 41285,
+          "value": 42107,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -35375,7 +35375,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 33886,
+          "value": 34336,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -35386,7 +35386,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 34262,
+          "value": 36457,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -35397,7 +35397,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 34088,
+          "value": 33468,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -35408,7 +35408,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 39377,
+          "value": 39987,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -35419,7 +35419,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 35200,
+          "value": 34018,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -35430,7 +35430,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 40742,
+          "value": 42092,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -35441,7 +35441,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 43284,
+          "value": 46380,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -35452,7 +35452,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 36234,
+          "value": 34537,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -35463,7 +35463,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 34772,
+          "value": 34632,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -35474,7 +35474,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 33312,
+          "value": 33510,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -35485,7 +35485,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 26791,
+          "value": 26609,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -35496,7 +35496,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 30560,
+          "value": 31874,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -35507,7 +35507,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 45210,
+          "value": 48152,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -35518,7 +35518,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 44200,
+          "value": 46362,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -35529,7 +35529,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 33922,
+          "value": 33471,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -35540,7 +35540,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 43786,
+          "value": 47396,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -35551,7 +35551,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 31993,
+          "value": 33904,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -35566,189 +35566,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 30711,
-          "predicted": 24509,
-          "absolute_error": 6202,
-          "ape": 20.19
+          "predicted": 24812,
+          "absolute_error": 5899,
+          "ape": 19.21
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 31596,
-          "predicted": 28869,
-          "absolute_error": 2727,
-          "ape": 8.63
+          "predicted": 28605,
+          "absolute_error": 2991,
+          "ape": 9.47
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 33722,
-          "predicted": 29640,
-          "absolute_error": 4082,
-          "ape": 12.1
+          "predicted": 29369,
+          "absolute_error": 4353,
+          "ape": 12.91
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 36061,
-          "predicted": 34505,
-          "absolute_error": 1556,
-          "ape": 4.31
+          "predicted": 34119,
+          "absolute_error": 1942,
+          "ape": 5.39
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 45310,
-          "predicted": 42311,
-          "absolute_error": 2999,
-          "ape": 6.62
+          "predicted": 42324,
+          "absolute_error": 2986,
+          "ape": 6.59
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 36265,
-          "predicted": 29499,
-          "absolute_error": 6766,
-          "ape": 18.66
+          "predicted": 29742,
+          "absolute_error": 6523,
+          "ape": 17.99
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 34739,
-          "predicted": 29245,
-          "absolute_error": 5494,
-          "ape": 15.82
+          "predicted": 28227,
+          "absolute_error": 6512,
+          "ape": 18.75
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 34824,
-          "predicted": 31765,
-          "absolute_error": 3059,
-          "ape": 8.78
+          "predicted": 31901,
+          "absolute_error": 2923,
+          "ape": 8.39
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 32048,
-          "predicted": 34980,
-          "absolute_error": 2932,
-          "ape": 9.15
+          "predicted": 32898,
+          "absolute_error": 850,
+          "ape": 2.65
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 36333,
-          "predicted": 34510,
-          "absolute_error": 1823,
-          "ape": 5.02
+          "predicted": 34168,
+          "absolute_error": 2165,
+          "ape": 5.96
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 42534,
-          "predicted": 37328,
-          "absolute_error": 5206,
-          "ape": 12.24
+          "predicted": 38334,
+          "absolute_error": 4200,
+          "ape": 9.87
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 52824,
-          "predicted": 46251,
-          "absolute_error": 6573,
-          "ape": 12.44
+          "predicted": 44948,
+          "absolute_error": 7876,
+          "ape": 14.91
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 38271,
-          "predicted": 31325,
-          "absolute_error": 6946,
-          "ape": 18.15
+          "predicted": 31146,
+          "absolute_error": 7125,
+          "ape": 18.62
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 34346,
-          "predicted": 29566,
-          "absolute_error": 4780,
-          "ape": 13.92
+          "predicted": 30648,
+          "absolute_error": 3698,
+          "ape": 10.77
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 26104,
-          "predicted": 30170,
-          "absolute_error": 4066,
-          "ape": 15.58
+          "predicted": 29595,
+          "absolute_error": 3491,
+          "ape": 13.37
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 37311,
-          "predicted": 30473,
-          "absolute_error": 6838,
-          "ape": 18.33
+          "predicted": 30118,
+          "absolute_error": 7193,
+          "ape": 19.28
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 38892,
-          "predicted": 35904,
-          "absolute_error": 2988,
-          "ape": 7.68
+          "predicted": 35944,
+          "absolute_error": 2948,
+          "ape": 7.58
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 44205,
-          "predicted": 40551,
-          "absolute_error": 3654,
-          "ape": 8.27
+          "predicted": 42431,
+          "absolute_error": 1774,
+          "ape": 4.01
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 51392,
-          "predicted": 46430,
-          "absolute_error": 4962,
-          "ape": 9.66
+          "predicted": 47130,
+          "absolute_error": 4262,
+          "ape": 8.29
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 34621,
-          "predicted": 33654,
-          "absolute_error": 967,
-          "ape": 2.79
+          "predicted": 33572,
+          "absolute_error": 1049,
+          "ape": 3.03
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 30213,
-          "predicted": 28619,
-          "absolute_error": 1594,
-          "ape": 5.28
+          "predicted": 28899,
+          "absolute_error": 1314,
+          "ape": 4.35
         }
       ],
       "nataru_daily_comparison": [
@@ -36095,13 +36095,13 @@
       "name": "GT Ciawi 1",
       "direction": "KELUAR",
       "performance": {
-        "mape": 9.6,
-        "accuracy": 90.4,
+        "mape": 9.51,
+        "accuracy": 90.49,
         "status": "SANGAT AKURAT (MAPE < 10%)",
-        "note": "Akurasi 90.40% — model E26 (F1 52 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 3809,
-        "rmse": 4454,
-        "r2": -0.0842
+        "note": "Akurasi 90.49% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
+        "mae": 3779,
+        "rmse": 4334,
+        "r2": -0.0266
       },
       "audit": {
         "total_days": 715,
@@ -36122,14 +36122,14 @@
         "ensemble_prediction": 736869,
         "ensemble_mape": 9.6,
         "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 794528
+        "forecast_2026_2027": 790183
       },
       "summary": {
-        "forecast_total": 1884131,
-        "forecast_average": 36233,
+        "forecast_total": 1880626,
+        "forecast_average": 36166,
         "peak_date": "2026-11-28",
-        "peak_value": 44723,
-        "nataru_total": 794528
+        "peak_value": 43970,
+        "nataru_total": 790183
       },
       "history": [
         {
@@ -44002,7 +44002,7 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 32218,
+          "value": 32890,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44013,7 +44013,7 @@
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 32161,
+          "value": 32405,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44024,7 +44024,7 @@
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 33719,
+          "value": 34133,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44035,7 +44035,7 @@
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 34103,
+          "value": 33542,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44046,7 +44046,7 @@
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 37896,
+          "value": 37473,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44057,7 +44057,7 @@
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 44022,
+          "value": 43056,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44068,7 +44068,7 @@
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 31938,
+          "value": 32512,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44079,7 +44079,7 @@
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 36013,
+          "value": 33222,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44090,7 +44090,7 @@
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 33591,
+          "value": 33522,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44101,7 +44101,7 @@
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 33493,
+          "value": 34193,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44112,7 +44112,7 @@
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 34605,
+          "value": 34791,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44123,7 +44123,7 @@
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 37697,
+          "value": 37310,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44134,7 +44134,7 @@
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 44723,
+          "value": 43970,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44145,7 +44145,7 @@
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 38548,
+          "value": 38117,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44156,7 +44156,7 @@
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 34316,
+          "value": 33550,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44167,7 +44167,7 @@
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 32466,
+          "value": 32228,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44178,7 +44178,7 @@
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 31532,
+          "value": 32013,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44189,7 +44189,7 @@
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 33361,
+          "value": 34990,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44200,7 +44200,7 @@
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 34890,
+          "value": 35020,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44211,7 +44211,7 @@
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 38678,
+          "value": 39954,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44222,7 +44222,7 @@
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 39612,
+          "value": 39151,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44233,7 +44233,7 @@
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 33199,
+          "value": 32464,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44244,7 +44244,7 @@
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 32192,
+          "value": 32832,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44255,7 +44255,7 @@
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 33812,
+          "value": 33636,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44266,7 +44266,7 @@
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 32088,
+          "value": 33213,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44277,7 +44277,7 @@
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 35400,
+          "value": 35552,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44288,7 +44288,7 @@
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 39871,
+          "value": 39446,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44299,7 +44299,7 @@
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 34127,
+          "value": 34794,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44310,7 +44310,7 @@
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 31985,
+          "value": 32557,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44321,7 +44321,7 @@
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 34163,
+          "value": 34544,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44332,7 +44332,7 @@
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 33184,
+          "value": 33363,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -44343,7 +44343,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 35169,
+          "value": 35210,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -44354,7 +44354,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 37543,
+          "value": 35307,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -44365,7 +44365,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 41162,
+          "value": 40909,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -44376,7 +44376,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 34875,
+          "value": 35125,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -44387,7 +44387,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 36433,
+          "value": 35599,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -44398,7 +44398,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 36912,
+          "value": 37329,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -44409,7 +44409,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 39358,
+          "value": 37320,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -44420,7 +44420,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 41013,
+          "value": 41183,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -44431,7 +44431,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 41101,
+          "value": 41706,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -44442,7 +44442,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 42890,
+          "value": 43891,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -44453,7 +44453,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 40127,
+          "value": 39616,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -44464,7 +44464,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 36111,
+          "value": 35885,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -44475,7 +44475,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 36987,
+          "value": 37094,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -44486,7 +44486,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 38290,
+          "value": 37106,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -44497,7 +44497,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 37932,
+          "value": 37529,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -44508,7 +44508,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 36838,
+          "value": 35890,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -44519,7 +44519,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 39134,
+          "value": 39150,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -44530,7 +44530,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 37981,
+          "value": 38926,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -44541,7 +44541,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 37980,
+          "value": 38115,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -44552,7 +44552,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 32891,
+          "value": 33200,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -44563,7 +44563,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 33801,
+          "value": 34093,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -44578,189 +44578,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 35188,
-          "predicted": 32822,
-          "absolute_error": 2366,
-          "ape": 6.72
+          "predicted": 32744,
+          "absolute_error": 2444,
+          "ape": 6.95
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 37364,
-          "predicted": 31316,
-          "absolute_error": 6048,
-          "ape": 16.19
+          "predicted": 31048,
+          "absolute_error": 6316,
+          "ape": 16.9
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 41931,
-          "predicted": 36618,
-          "absolute_error": 5313,
-          "ape": 12.67
+          "predicted": 36454,
+          "absolute_error": 5477,
+          "ape": 13.06
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 47640,
-          "predicted": 39713,
-          "absolute_error": 7927,
-          "ape": 16.64
+          "predicted": 40334,
+          "absolute_error": 7306,
+          "ape": 15.34
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 32400,
-          "predicted": 32079,
-          "absolute_error": 321,
-          "ape": 0.99
+          "predicted": 31630,
+          "absolute_error": 770,
+          "ape": 2.38
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 38387,
-          "predicted": 32749,
-          "absolute_error": 5638,
-          "ape": 14.69
+          "predicted": 33534,
+          "absolute_error": 4853,
+          "ape": 12.64
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 37884,
-          "predicted": 34003,
-          "absolute_error": 3881,
-          "ape": 10.24
+          "predicted": 33722,
+          "absolute_error": 4162,
+          "ape": 10.99
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 42282,
-          "predicted": 35867,
-          "absolute_error": 6415,
-          "ape": 15.17
+          "predicted": 36458,
+          "absolute_error": 5824,
+          "ape": 13.77
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 40185,
-          "predicted": 38752,
-          "absolute_error": 1433,
-          "ape": 3.57
+          "predicted": 38203,
+          "absolute_error": 1982,
+          "ape": 4.93
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 43113,
-          "predicted": 35369,
-          "absolute_error": 7744,
-          "ape": 17.96
+          "predicted": 35831,
+          "absolute_error": 7282,
+          "ape": 16.89
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 43241,
-          "predicted": 40096,
-          "absolute_error": 3145,
-          "ape": 7.27
+          "predicted": 39907,
+          "absolute_error": 3334,
+          "ape": 7.71
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 33840,
-          "predicted": 31351,
-          "absolute_error": 2489,
-          "ape": 7.36
+          "predicted": 31060,
+          "absolute_error": 2780,
+          "ape": 8.22
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 37823,
-          "predicted": 33787,
-          "absolute_error": 4036,
-          "ape": 10.67
+          "predicted": 33216,
+          "absolute_error": 4607,
+          "ape": 12.18
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 41473,
-          "predicted": 33595,
-          "absolute_error": 7878,
-          "ape": 19.0
+          "predicted": 34421,
+          "absolute_error": 7052,
+          "ape": 17.0
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 37189,
-          "predicted": 35238,
-          "absolute_error": 1951,
-          "ape": 5.25
+          "predicted": 35512,
+          "absolute_error": 1677,
+          "ape": 4.51
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 32709,
-          "predicted": 35158,
-          "absolute_error": 2449,
-          "ape": 7.49
+          "predicted": 34638,
+          "absolute_error": 1929,
+          "ape": 5.9
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 38754,
-          "predicted": 37246,
-          "absolute_error": 1508,
-          "ape": 3.89
+          "predicted": 35862,
+          "absolute_error": 2892,
+          "ape": 7.46
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 43074,
-          "predicted": 39037,
-          "absolute_error": 4037,
-          "ape": 9.37
+          "predicted": 38496,
+          "absolute_error": 4578,
+          "ape": 10.63
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 32798,
-          "predicted": 31667,
-          "absolute_error": 1131,
-          "ape": 3.45
+          "predicted": 33282,
+          "absolute_error": 484,
+          "ape": 1.48
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 32518,
-          "predicted": 34611,
-          "absolute_error": 2093,
-          "ape": 6.44
+          "predicted": 33834,
+          "absolute_error": 1316,
+          "ape": 4.05
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 33615,
-          "predicted": 35796,
-          "absolute_error": 2181,
-          "ape": 6.49
+          "predicted": 35912,
+          "absolute_error": 2297,
+          "ape": 6.83
         }
       ],
       "nataru_daily_comparison": [
@@ -45107,13 +45107,13 @@
       "name": "GT Ciawi 2",
       "direction": "MASUK",
       "performance": {
-        "mape": 8.83,
-        "accuracy": 91.17,
+        "mape": 8.6,
+        "accuracy": 91.4,
         "status": "SANGAT AKURAT (MAPE < 10%)",
-        "note": "Akurasi 91.17% — model E26 (F1 52 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 3423,
-        "rmse": 3993,
-        "r2": 0.3406
+        "note": "Akurasi 91.40% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
+        "mae": 3275,
+        "rmse": 3819,
+        "r2": 0.3968
       },
       "audit": {
         "total_days": 715,
@@ -45134,14 +45134,14 @@
         "ensemble_prediction": 756561,
         "ensemble_mape": 8.83,
         "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 788842
+        "forecast_2026_2027": 792321
       },
       "summary": {
-        "forecast_total": 1832574,
-        "forecast_average": 35242,
+        "forecast_total": 1830380,
+        "forecast_average": 35200,
         "peak_date": "2026-12-27",
-        "peak_value": 46886,
-        "nataru_total": 788842
+        "peak_value": 46795,
+        "nataru_total": 792321
       },
       "history": [
         {
@@ -53014,7 +53014,7 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 33273,
+          "value": 33519,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53025,7 +53025,7 @@
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 32719,
+          "value": 33647,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53036,7 +53036,7 @@
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 31904,
+          "value": 31965,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53047,7 +53047,7 @@
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 31480,
+          "value": 31710,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53058,7 +53058,7 @@
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 32132,
+          "value": 31786,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53069,7 +53069,7 @@
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 37196,
+          "value": 36762,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53080,7 +53080,7 @@
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 42088,
+          "value": 40724,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53091,7 +53091,7 @@
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 33052,
+          "value": 32410,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53102,7 +53102,7 @@
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 32683,
+          "value": 32232,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53113,7 +53113,7 @@
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 32181,
+          "value": 31730,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53124,7 +53124,7 @@
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 33498,
+          "value": 33154,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53135,7 +53135,7 @@
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 34039,
+          "value": 33818,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53146,7 +53146,7 @@
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 37987,
+          "value": 37385,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53157,7 +53157,7 @@
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 43915,
+          "value": 41816,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53168,7 +53168,7 @@
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 34321,
+          "value": 33538,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53179,7 +53179,7 @@
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 32563,
+          "value": 32733,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53190,7 +53190,7 @@
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 29327,
+          "value": 29582,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53201,7 +53201,7 @@
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 30791,
+          "value": 30964,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53212,7 +53212,7 @@
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 30762,
+          "value": 30872,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53223,7 +53223,7 @@
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 33499,
+          "value": 34278,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53234,7 +53234,7 @@
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 38948,
+          "value": 37989,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53245,7 +53245,7 @@
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 31419,
+          "value": 31215,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53256,7 +53256,7 @@
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 29229,
+          "value": 29152,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53267,7 +53267,7 @@
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 32080,
+          "value": 32519,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53278,7 +53278,7 @@
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 32739,
+          "value": 32903,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53289,7 +53289,7 @@
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 33329,
+          "value": 33962,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53300,7 +53300,7 @@
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 35919,
+          "value": 35537,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53311,7 +53311,7 @@
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 35363,
+          "value": 35004,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53322,7 +53322,7 @@
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 30880,
+          "value": 30467,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53333,7 +53333,7 @@
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 33800,
+          "value": 33878,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53344,7 +53344,7 @@
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 30616,
+          "value": 30808,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -53355,7 +53355,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 32184,
+          "value": 32472,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -53366,7 +53366,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 35143,
+          "value": 34826,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -53377,7 +53377,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 38603,
+          "value": 38955,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -53388,7 +53388,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 43362,
+          "value": 41337,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -53399,7 +53399,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 33031,
+          "value": 33857,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -53410,7 +53410,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 37587,
+          "value": 38599,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -53421,7 +53421,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 35739,
+          "value": 35901,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -53432,7 +53432,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 39441,
+          "value": 40219,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -53443,7 +53443,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 37226,
+          "value": 36801,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -53454,7 +53454,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 40857,
+          "value": 40805,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -53465,7 +53465,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 46886,
+          "value": 46795,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -53476,7 +53476,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 35070,
+          "value": 35309,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -53487,7 +53487,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 37270,
+          "value": 36302,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -53498,7 +53498,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 36794,
+          "value": 36945,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -53509,7 +53509,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 28220,
+          "value": 28156,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -53520,7 +53520,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 34602,
+          "value": 33893,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -53531,7 +53531,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 42566,
+          "value": 44018,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -53542,7 +53542,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 45635,
+          "value": 46533,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -53553,7 +53553,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 34562,
+          "value": 35943,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -53564,7 +53564,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 40249,
+          "value": 40768,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -53575,7 +53575,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 33815,
+          "value": 33887,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -53590,189 +53590,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 35436,
-          "predicted": 31303,
-          "absolute_error": 4133,
-          "ape": 11.66
+          "predicted": 29823,
+          "absolute_error": 5613,
+          "ape": 15.84
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 36239,
-          "predicted": 33370,
-          "absolute_error": 2869,
-          "ape": 7.92
+          "predicted": 33731,
+          "absolute_error": 2508,
+          "ape": 6.92
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 35430,
-          "predicted": 34996,
-          "absolute_error": 434,
-          "ape": 1.22
+          "predicted": 35729,
+          "absolute_error": 299,
+          "ape": 0.84
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 39683,
-          "predicted": 37759,
-          "absolute_error": 1924,
-          "ape": 4.85
+          "predicted": 36549,
+          "absolute_error": 3134,
+          "ape": 7.9
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 44281,
-          "predicted": 43164,
-          "absolute_error": 1117,
-          "ape": 2.52
+          "predicted": 43295,
+          "absolute_error": 986,
+          "ape": 2.23
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 38087,
-          "predicted": 33769,
-          "absolute_error": 4318,
-          "ape": 11.34
+          "predicted": 34011,
+          "absolute_error": 4076,
+          "ape": 10.7
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 37405,
-          "predicted": 34385,
-          "absolute_error": 3020,
-          "ape": 8.07
+          "predicted": 33662,
+          "absolute_error": 3743,
+          "ape": 10.01
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 37299,
-          "predicted": 33640,
-          "absolute_error": 3659,
-          "ape": 9.81
+          "predicted": 34268,
+          "absolute_error": 3031,
+          "ape": 8.13
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 35669,
-          "predicted": 35456,
-          "absolute_error": 213,
-          "ape": 0.6
+          "predicted": 36604,
+          "absolute_error": 935,
+          "ape": 2.62
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 40161,
-          "predicted": 35696,
-          "absolute_error": 4465,
-          "ape": 11.12
+          "predicted": 36444,
+          "absolute_error": 3717,
+          "ape": 9.26
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 43964,
-          "predicted": 40027,
-          "absolute_error": 3937,
-          "ape": 8.96
+          "predicted": 40300,
+          "absolute_error": 3664,
+          "ape": 8.33
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 45192,
-          "predicted": 42592,
-          "absolute_error": 2600,
-          "ape": 5.75
+          "predicted": 43516,
+          "absolute_error": 1676,
+          "ape": 3.71
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 38363,
-          "predicted": 32853,
-          "absolute_error": 5510,
-          "ape": 14.36
+          "predicted": 33217,
+          "absolute_error": 5146,
+          "ape": 13.41
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 36913,
-          "predicted": 32507,
-          "absolute_error": 4406,
-          "ape": 11.94
+          "predicted": 32958,
+          "absolute_error": 3955,
+          "ape": 10.71
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 26678,
-          "predicted": 31071,
-          "absolute_error": 4393,
-          "ape": 16.47
+          "predicted": 32100,
+          "absolute_error": 5422,
+          "ape": 20.32
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 43491,
-          "predicted": 33305,
-          "absolute_error": 10186,
-          "ape": 23.42
+          "predicted": 34307,
+          "absolute_error": 9184,
+          "ape": 21.12
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 42310,
-          "predicted": 38518,
-          "absolute_error": 3792,
-          "ape": 8.96
+          "predicted": 38540,
+          "absolute_error": 3770,
+          "ape": 8.91
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 44858,
-          "predicted": 41072,
-          "absolute_error": 3786,
-          "ape": 8.44
+          "predicted": 42143,
+          "absolute_error": 2715,
+          "ape": 6.05
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 48399,
-          "predicted": 45087,
-          "absolute_error": 3312,
-          "ape": 6.84
+          "predicted": 46484,
+          "absolute_error": 1915,
+          "ape": 3.96
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 33591,
-          "predicted": 34701,
-          "absolute_error": 1110,
-          "ape": 3.3
+          "predicted": 34832,
+          "absolute_error": 1241,
+          "ape": 3.69
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 33986,
-          "predicted": 31291,
-          "absolute_error": 2695,
-          "ape": 7.93
+          "predicted": 31938,
+          "absolute_error": 2048,
+          "ape": 6.03
         }
       ],
       "nataru_daily_comparison": [
@@ -54119,13 +54119,13 @@
       "name": "GT Cikupa 1",
       "direction": "KELUAR",
       "performance": {
-        "mape": 7.22,
-        "accuracy": 92.78,
+        "mape": 7.85,
+        "accuracy": 92.15,
         "status": "SANGAT AKURAT (MAPE < 10%)",
-        "note": "Akurasi 92.78% — model E26 (F1 52 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 3612,
-        "rmse": 4361,
-        "r2": 0.3748
+        "note": "Akurasi 92.15% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
+        "mae": 3891,
+        "rmse": 4673,
+        "r2": 0.2823
       },
       "audit": {
         "total_days": 715,
@@ -54146,14 +54146,14 @@
         "ensemble_prediction": 1025237,
         "ensemble_mape": 7.22,
         "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 1058861
+        "forecast_2026_2027": 1049701
       },
       "summary": {
-        "forecast_total": 2581263,
-        "forecast_average": 49640,
-        "peak_date": "2026-12-23",
-        "peak_value": 56365,
-        "nataru_total": 1058861
+        "forecast_total": 2570966,
+        "forecast_average": 49442,
+        "peak_date": "2026-12-19",
+        "peak_value": 55728,
+        "nataru_total": 1049701
       },
       "history": [
         {
@@ -62026,7 +62026,7 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 19742,
+          "value": 19659,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62037,7 +62037,7 @@
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 41628,
+          "value": 43536,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62048,7 +62048,7 @@
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 47983,
+          "value": 45749,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62059,7 +62059,7 @@
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 48793,
+          "value": 45773,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62070,7 +62070,7 @@
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 50148,
+          "value": 48121,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62081,7 +62081,7 @@
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 50058,
+          "value": 48492,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62092,7 +62092,7 @@
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 41692,
+          "value": 41716,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62103,7 +62103,7 @@
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 49909,
+          "value": 50432,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62114,7 +62114,7 @@
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 48463,
+          "value": 50556,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62125,7 +62125,7 @@
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 50310,
+          "value": 51728,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62136,7 +62136,7 @@
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 51389,
+          "value": 52740,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62147,7 +62147,7 @@
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 52654,
+          "value": 54081,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62158,7 +62158,7 @@
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 53512,
+          "value": 54724,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62169,7 +62169,7 @@
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 50129,
+          "value": 49100,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62180,7 +62180,7 @@
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 49722,
+          "value": 49871,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62191,7 +62191,7 @@
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 51203,
+          "value": 51557,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62202,7 +62202,7 @@
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 51219,
+          "value": 50790,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62213,7 +62213,7 @@
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 51582,
+          "value": 51728,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62224,7 +62224,7 @@
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 52061,
+          "value": 52217,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62235,7 +62235,7 @@
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 53872,
+          "value": 53954,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62246,7 +62246,7 @@
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 49624,
+          "value": 49355,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62257,7 +62257,7 @@
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 49926,
+          "value": 48864,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62268,7 +62268,7 @@
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 50094,
+          "value": 50128,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62279,7 +62279,7 @@
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 49802,
+          "value": 49132,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62290,7 +62290,7 @@
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 51228,
+          "value": 50574,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62301,7 +62301,7 @@
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 53477,
+          "value": 53523,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62312,7 +62312,7 @@
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 54343,
+          "value": 54503,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62323,7 +62323,7 @@
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 49166,
+          "value": 48263,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62334,7 +62334,7 @@
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 49681,
+          "value": 49273,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62345,7 +62345,7 @@
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 49464,
+          "value": 50794,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62356,7 +62356,7 @@
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 49528,
+          "value": 50332,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -62367,7 +62367,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 54097,
+          "value": 54460,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -62378,7 +62378,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 55025,
+          "value": 55660,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -62389,7 +62389,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 55507,
+          "value": 55728,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -62400,7 +62400,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 50754,
+          "value": 49715,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -62411,7 +62411,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 51735,
+          "value": 51313,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -62422,7 +62422,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 52102,
+          "value": 53763,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -62433,7 +62433,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 56365,
+          "value": 55469,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -62444,7 +62444,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 53986,
+          "value": 53554,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -62455,7 +62455,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 45977,
+          "value": 45370,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -62466,7 +62466,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 52998,
+          "value": 52633,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -62477,7 +62477,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 50003,
+          "value": 48263,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -62488,7 +62488,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 48895,
+          "value": 49845,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -62499,7 +62499,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 53357,
+          "value": 52139,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -62510,7 +62510,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 52120,
+          "value": 52032,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -62521,7 +62521,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 49448,
+          "value": 49405,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -62532,7 +62532,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 44218,
+          "value": 42373,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -62543,7 +62543,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 45368,
+          "value": 43185,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -62554,7 +62554,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 42653,
+          "value": 42963,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -62565,7 +62565,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 49786,
+          "value": 48972,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -62576,7 +62576,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 44489,
+          "value": 44063,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -62587,7 +62587,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 49978,
+          "value": 48796,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -62602,189 +62602,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 54258,
-          "predicted": 52169,
-          "absolute_error": 2089,
-          "ape": 3.85
+          "predicted": 52747,
+          "absolute_error": 1511,
+          "ape": 2.78
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 54290,
-          "predicted": 52669,
-          "absolute_error": 1621,
-          "ape": 2.99
+          "predicted": 52550,
+          "absolute_error": 1740,
+          "ape": 3.21
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 55609,
-          "predicted": 52482,
-          "absolute_error": 3127,
-          "ape": 5.62
+          "predicted": 52379,
+          "absolute_error": 3230,
+          "ape": 5.81
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 56616,
-          "predicted": 52668,
-          "absolute_error": 3948,
-          "ape": 6.97
+          "predicted": 52973,
+          "absolute_error": 3643,
+          "ape": 6.43
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 44044,
-          "predicted": 42597,
-          "absolute_error": 1447,
-          "ape": 3.29
+          "predicted": 42581,
+          "absolute_error": 1463,
+          "ape": 3.32
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 56172,
-          "predicted": 49376,
-          "absolute_error": 6796,
-          "ape": 12.1
+          "predicted": 50771,
+          "absolute_error": 5401,
+          "ape": 9.62
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 57062,
-          "predicted": 51447,
-          "absolute_error": 5615,
-          "ape": 9.84
+          "predicted": 51033,
+          "absolute_error": 6029,
+          "ape": 10.57
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 59081,
-          "predicted": 50113,
-          "absolute_error": 8968,
-          "ape": 15.18
+          "predicted": 51079,
+          "absolute_error": 8002,
+          "ape": 13.54
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 45009,
-          "predicted": 49456,
-          "absolute_error": 4447,
-          "ape": 9.88
+          "predicted": 49708,
+          "absolute_error": 4699,
+          "ape": 10.44
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 49211,
-          "predicted": 47684,
-          "absolute_error": 1527,
-          "ape": 3.1
+          "predicted": 47883,
+          "absolute_error": 1328,
+          "ape": 2.7
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 53125,
-          "predicted": 50159,
-          "absolute_error": 2966,
-          "ape": 5.58
+          "predicted": 47742,
+          "absolute_error": 5383,
+          "ape": 10.13
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 46173,
-          "predicted": 39958,
-          "absolute_error": 6215,
-          "ape": 13.46
+          "predicted": 38211,
+          "absolute_error": 7962,
+          "ape": 17.24
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 53672,
-          "predicted": 50275,
-          "absolute_error": 3397,
-          "ape": 6.33
+          "predicted": 48846,
+          "absolute_error": 4826,
+          "ape": 8.99
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 52212,
-          "predicted": 50280,
-          "absolute_error": 1932,
-          "ape": 3.7
+          "predicted": 49941,
+          "absolute_error": 2271,
+          "ape": 4.35
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 49254,
-          "predicted": 48878,
-          "absolute_error": 376,
-          "ape": 0.76
+          "predicted": 50077,
+          "absolute_error": 823,
+          "ape": 1.67
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 37690,
-          "predicted": 46199,
-          "absolute_error": 8509,
-          "ape": 22.58
+          "predicted": 47633,
+          "absolute_error": 9943,
+          "ape": 26.38
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 43812,
-          "predicted": 48557,
-          "absolute_error": 4745,
-          "ape": 10.83
+          "predicted": 48748,
+          "absolute_error": 4936,
+          "ape": 11.27
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 50440,
-          "predicted": 48300,
-          "absolute_error": 2140,
-          "ape": 4.24
+          "predicted": 46669,
+          "absolute_error": 3771,
+          "ape": 7.48
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 42574,
-          "predicted": 42418,
-          "absolute_error": 156,
-          "ape": 0.37
+          "predicted": 42339,
+          "absolute_error": 235,
+          "ape": 0.55
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 54173,
-          "predicted": 49617,
-          "absolute_error": 4556,
-          "ape": 8.41
+          "predicted": 50370,
+          "absolute_error": 3803,
+          "ape": 7.02
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 51215,
-          "predicted": 49934,
-          "absolute_error": 1281,
-          "ape": 2.5
+          "predicted": 51931,
+          "absolute_error": 716,
+          "ape": 1.4
         }
       ],
       "nataru_daily_comparison": [
@@ -63131,13 +63131,13 @@
       "name": "GT Cikupa 2",
       "direction": "MASUK",
       "performance": {
-        "mape": 6.32,
-        "accuracy": 93.68,
+        "mape": 5.01,
+        "accuracy": 94.99,
         "status": "SANGAT AKURAT (MAPE < 10%)",
-        "note": "Akurasi 93.68% — model E26 (F1 52 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 3809,
-        "rmse": 4688,
-        "r2": 0.4628
+        "note": "Akurasi 94.99% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
+        "mae": 3032,
+        "rmse": 4236,
+        "r2": 0.5615
       },
       "audit": {
         "total_days": 715,
@@ -63158,14 +63158,14 @@
         "ensemble_prediction": 1222639,
         "ensemble_mape": 6.32,
         "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 1238626
+        "forecast_2026_2027": 1245853
       },
       "summary": {
-        "forecast_total": 3156551,
-        "forecast_average": 60703,
+        "forecast_total": 3165440,
+        "forecast_average": 60874,
         "peak_date": "2026-12-17",
-        "peak_value": 65813,
-        "nataru_total": 1238626
+        "peak_value": 65889,
+        "nataru_total": 1245853
       },
       "history": [
         {
@@ -71038,7 +71038,7 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 61435,
+          "value": 61587,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71049,7 +71049,7 @@
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 59457,
+          "value": 59823,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71060,7 +71060,7 @@
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 61257,
+          "value": 61869,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71071,7 +71071,7 @@
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 61386,
+          "value": 61387,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71082,7 +71082,7 @@
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 61849,
+          "value": 62274,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71093,7 +71093,7 @@
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 59676,
+          "value": 60338,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71104,7 +71104,7 @@
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 53205,
+          "value": 53796,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71115,7 +71115,7 @@
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 61865,
+          "value": 61986,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71126,7 +71126,7 @@
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 62724,
+          "value": 61753,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71137,7 +71137,7 @@
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 62285,
+          "value": 62248,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71148,7 +71148,7 @@
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 63822,
+          "value": 63563,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71159,7 +71159,7 @@
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 63239,
+          "value": 63389,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71170,7 +71170,7 @@
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 62362,
+          "value": 62829,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71181,7 +71181,7 @@
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 58831,
+          "value": 59862,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71192,7 +71192,7 @@
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 62791,
+          "value": 60255,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71203,7 +71203,7 @@
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 63274,
+          "value": 62807,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71214,7 +71214,7 @@
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 62455,
+          "value": 62689,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71225,7 +71225,7 @@
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 63408,
+          "value": 63824,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71236,7 +71236,7 @@
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 64303,
+          "value": 64047,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71247,7 +71247,7 @@
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 62162,
+          "value": 62445,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71258,7 +71258,7 @@
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 59931,
+          "value": 60803,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71269,7 +71269,7 @@
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 62122,
+          "value": 61516,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71280,7 +71280,7 @@
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 63120,
+          "value": 62630,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71291,7 +71291,7 @@
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 62395,
+          "value": 62343,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71302,7 +71302,7 @@
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 63869,
+          "value": 64392,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71313,7 +71313,7 @@
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 63635,
+          "value": 63437,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71324,7 +71324,7 @@
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 63018,
+          "value": 62762,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71335,7 +71335,7 @@
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 60684,
+          "value": 61549,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71346,7 +71346,7 @@
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 62276,
+          "value": 62022,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71357,7 +71357,7 @@
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 63140,
+          "value": 62859,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71368,7 +71368,7 @@
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 61949,
+          "value": 62503,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
@@ -71379,7 +71379,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 65813,
+          "value": 65889,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -71390,7 +71390,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 65045,
+          "value": 65477,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -71401,7 +71401,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 65776,
+          "value": 65334,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -71412,7 +71412,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 61338,
+          "value": 62447,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -71423,7 +71423,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 63778,
+          "value": 63232,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -71434,7 +71434,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 63680,
+          "value": 64417,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -71445,7 +71445,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 63949,
+          "value": 64973,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -71456,7 +71456,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 61154,
+          "value": 62380,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -71467,7 +71467,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 54041,
+          "value": 51796,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -71478,7 +71478,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 62758,
+          "value": 62015,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -71489,7 +71489,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 55959,
+          "value": 59070,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -71500,7 +71500,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 59531,
+          "value": 59868,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -71511,7 +71511,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 58449,
+          "value": 58289,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -71522,7 +71522,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 60489,
+          "value": 60949,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -71533,7 +71533,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 53464,
+          "value": 53284,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -71544,7 +71544,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 50766,
+          "value": 52412,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -71555,7 +71555,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 52308,
+          "value": 53941,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -71566,7 +71566,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 52802,
+          "value": 54170,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -71577,7 +71577,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 57311,
+          "value": 54793,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -71588,7 +71588,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 52972,
+          "value": 51550,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -71599,7 +71599,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 57243,
+          "value": 59567,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -71614,189 +71614,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 65872,
-          "predicted": 62868,
-          "absolute_error": 3004,
-          "ape": 4.56
+          "predicted": 64819,
+          "absolute_error": 1053,
+          "ape": 1.6
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 65631,
-          "predicted": 61000,
-          "absolute_error": 4631,
-          "ape": 7.06
+          "predicted": 62091,
+          "absolute_error": 3540,
+          "ape": 5.39
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 67571,
-          "predicted": 62640,
-          "absolute_error": 4931,
-          "ape": 7.3
+          "predicted": 64205,
+          "absolute_error": 3366,
+          "ape": 4.98
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 63073,
-          "predicted": 61173,
-          "absolute_error": 1900,
-          "ape": 3.01
+          "predicted": 62944,
+          "absolute_error": 129,
+          "ape": 0.2
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 54740,
-          "predicted": 53877,
-          "absolute_error": 863,
-          "ape": 1.58
+          "predicted": 54344,
+          "absolute_error": 396,
+          "ape": 0.72
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 68489,
-          "predicted": 63204,
-          "absolute_error": 5285,
-          "ape": 7.72
+          "predicted": 64491,
+          "absolute_error": 3998,
+          "ape": 5.84
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 66940,
-          "predicted": 63620,
-          "absolute_error": 3320,
-          "ape": 4.96
+          "predicted": 63008,
+          "absolute_error": 3932,
+          "ape": 5.87
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 68578,
-          "predicted": 56689,
-          "absolute_error": 11889,
-          "ape": 17.34
+          "predicted": 55753,
+          "absolute_error": 12825,
+          "ape": 18.7
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 52405,
-          "predicted": 51988,
-          "absolute_error": 417,
-          "ape": 0.8
+          "predicted": 53108,
+          "absolute_error": 703,
+          "ape": 1.34
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 58371,
-          "predicted": 56235,
-          "absolute_error": 2136,
-          "ape": 3.66
+          "predicted": 56859,
+          "absolute_error": 1512,
+          "ape": 2.59
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 60911,
-          "predicted": 58087,
-          "absolute_error": 2824,
-          "ape": 4.64
+          "predicted": 60234,
+          "absolute_error": 677,
+          "ape": 1.11
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 57354,
-          "predicted": 53198,
-          "absolute_error": 4156,
-          "ape": 7.25
+          "predicted": 54895,
+          "absolute_error": 2459,
+          "ape": 4.29
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 65196,
-          "predicted": 60100,
-          "absolute_error": 5096,
-          "ape": 7.82
+          "predicted": 60565,
+          "absolute_error": 4631,
+          "ape": 7.1
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 62048,
-          "predicted": 58294,
-          "absolute_error": 3754,
-          "ape": 6.05
+          "predicted": 60084,
+          "absolute_error": 1964,
+          "ape": 3.17
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 53636,
-          "predicted": 55586,
-          "absolute_error": 1950,
-          "ape": 3.64
+          "predicted": 52331,
+          "absolute_error": 1305,
+          "ape": 2.43
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 45044,
-          "predicted": 54666,
-          "absolute_error": 9622,
-          "ape": 21.36
+          "predicted": 53554,
+          "absolute_error": 8510,
+          "ape": 18.89
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 52956,
-          "predicted": 57043,
-          "absolute_error": 4087,
-          "ape": 7.72
+          "predicted": 55824,
+          "absolute_error": 2868,
+          "ape": 5.42
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 57004,
-          "predicted": 57915,
-          "absolute_error": 911,
-          "ape": 1.6
+          "predicted": 57479,
+          "absolute_error": 475,
+          "ape": 0.83
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 53072,
-          "predicted": 54252,
-          "absolute_error": 1180,
-          "ape": 2.22
+          "predicted": 53858,
+          "absolute_error": 786,
+          "ape": 1.48
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 65354,
-          "predicted": 59853,
-          "absolute_error": 5501,
-          "ape": 8.42
+          "predicted": 60228,
+          "absolute_error": 5126,
+          "ape": 7.84
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 62893,
-          "predicted": 60353,
-          "absolute_error": 2540,
-          "ape": 4.04
+          "predicted": 59480,
+          "absolute_error": 3413,
+          "ape": 5.43
         }
       ],
       "nataru_daily_comparison": [
@@ -72142,7 +72142,7 @@
   "benchmarks": [
     {
       "rank": 5,
-      "name": "E26 — LightGBM L1 Seasonal-Lag (MODEL AKTIF)",
+      "name": "E26 tanpa-Lebaran — LightGBM L1 Seasonal-Lag (MODEL AKTIF)",
       "is_active": true,
       "transform": "Log1p",
       "objective": "Regression_L1",
@@ -72152,11 +72152,11 @@
       "max_depth": 5,
       "min_child": 20,
       "regularization": "1.0",
-      "mape": 10.07,
-      "accuracy": 89.93,
-      "mae": 4149,
-      "r2": 0.722,
-      "note": "MODEL AKTIF — F1 52 fitur, seasonal-lag one-step, bobot H-1 x6, refit s.d. 15 Nov 2026. Puncak keluar Nataru 24 Des 2026; total Nataru 6.920.521 (-2,04% YoY)."
+      "mape": 9.9,
+      "accuracy": 90.1,
+      "mae": 4061,
+      "r2": 0.715,
+      "note": "MODEL AKTIF — F1 50 fitur, seasonal-lag one-step, bobot H-1 x6, refit s.d. 15 Nov 2026. Puncak keluar Nataru 24 Des 2026; total Nataru 6.924.007 (-1,99% YoY)."
     },
     {
       "rank": 6,
@@ -72631,8 +72631,6 @@
       "holiday_lag1",
       "is_long_weekend",
       "days_to_nataru",
-      "lebaran_phase",
-      "days_to_lebaran",
       "is_wfh_jumat",
       "oneway_partner",
       "libur_x_weekend",
