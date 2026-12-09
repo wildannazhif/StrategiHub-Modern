@@ -153,11 +153,13 @@ export interface TollGateBenchmark {
   is_active?: boolean;
   transform: string;
   objective: string;
-  trees: number;
+  // Hiperparameter model tunggal; opsional karena baris ensemble (Gabungan G3, Novi)
+  // tidak punya satu konfigurasi pohon — G3 adalah rata-rata tertimbang dua model induk.
+  trees?: number;
   learning_rate: string;
-  leaves: number;
-  max_depth: number;
-  min_child: number;
+  leaves?: number;
+  max_depth?: number;
+  min_child?: number;
   regularization: string;
   mape: number;
   accuracy: number;

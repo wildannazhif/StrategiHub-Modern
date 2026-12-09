@@ -148,7 +148,7 @@ function aggregateNataruComparison(gates: TollGateData[]): TollGateNataruCompari
       model_15_ape: 0,
       ensemble,
       ensemble_ape: actual2025 > 0 ? (Math.abs(ensemble - actual2025) / actual2025) * 100 : 0,
-      best_model: 'E26',
+      best_model: 'G3',
     };
   });
 }
@@ -234,7 +234,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
       n: m.n,
       daysPerGate: m.daysPerGate,
       status: m.mape <= 10 ? 'BAIK (MAPE <= 10%)' : 'OPTIMAL (MAPE 10-15%)',
-      note: `Evaluasi E26 untuk ${scopeLabel} (${m.n} observasi uji ${m.daysPerGate}H).`,
+      note: `Evaluasi Gabungan G3 untuk ${scopeLabel} (${m.n} observasi uji ${m.daysPerGate}H).`,
     };
   }, [activeGates, scopeLabel, selectedGate]);
 
@@ -484,7 +484,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
               <h3 className="font-bold text-slate-900 dark:text-white text-base">Proyeksi Gerbang Tol 2027</h3>
             </div>
             <p className="text-xs text-slate-500 mt-1">
-              Model E26 tanpa-Lebaran (LightGBM L1, 50 fitur, seasonal-lag, bobot H-1 ×6) untuk proyeksi volume kendaraan harian delapan gerbang tol 16 November 2026 – 6 Januari 2027.
+              Model Gabungan G3 — ensemble bobot inverse-MAPE per gerbang dari E26 tanpa-Lebaran (LightGBM L1, 50 fitur) dan Novi Hybrid 26F — untuk proyeksi volume kendaraan harian delapan gerbang tol 16 November 2026 – 6 Januari 2027.
             </p>
           </div>
         </div>
@@ -550,7 +550,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
         <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-slate-500">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-sky-500" />
-            <strong className="text-slate-700 dark:text-slate-300 font-sans">Data Latih E26:</strong> 1 Des 2024 – 15 Nov 2026 (715H/GT • 5.720 observasi)
+            <strong className="text-slate-700 dark:text-slate-300 font-sans">Model aktif: Gabungan G3 (E26 + Novi)</strong> • Backtest MAPE 7,80% • Data latih 1 Des 2024 – 15 Nov 2026 (715H/GT • 5.720 observasi)
           </span>
           <span className="text-slate-300 dark:text-slate-700 hidden md:inline">•</span>
           <span className="flex items-center gap-1.5">
@@ -610,7 +610,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100 dark:border-slate-800">
           <div>
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">Kurva Volume Harian & Proyeksi Gerbang Tol 2027 ({scopeLabel})</h4>
-            <p className="text-xs text-slate-500 mt-0.5">Transisi kontinu data historis bersih menuju proyeksi 52 hari model E26.</p>
+            <p className="text-xs text-slate-500 mt-0.5">Transisi kontinu data historis bersih menuju proyeksi 52 hari model Gabungan G3.</p>
           </div>
           <span className="text-xs font-mono font-bold text-violet-700 dark:text-violet-400 bg-violet-50 dark:bg-violet-950 px-2.5 py-1 rounded">Model: {forecastData.meta.model_name}</span>
         </div>
@@ -624,7 +624,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
               <BarChart3 className="w-5 h-5 text-violet-600 dark:text-violet-400" />
               <h4 className="font-bold text-slate-900 dark:text-white text-sm">Komparasi Posko Nataru: Realisasi 2024/2025, Testing 2025/2026, dan Proyeksi 2026/2027</h4>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">Perbandingan 21 hari operasional pada {scopeLabel} dengan evaluasi out-of-time model E26.</p>
+            <p className="text-xs text-slate-500 mt-0.5">Perbandingan 21 hari operasional pada {scopeLabel} dengan evaluasi backtest model Gabungan G3.</p>
           </div>
           <button
             onClick={() => setIsComparisonMinimized((value) => !value)}
@@ -706,19 +706,19 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">Spesifikasi Model & Evaluasi Akurasi Pengujian</h4>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-2.5 py-1 rounded border border-emerald-200 dark:border-emerald-800">Model Aktif: E26</span>
+            <span className="text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-2.5 py-1 rounded border border-emerald-200 dark:border-emerald-800">Model Aktif: Gabungan G3</span>
             <button
               onClick={() => setShowBenchmarkTable((value) => !value)}
               className="px-2.5 py-1 rounded bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300 border border-violet-200 dark:border-violet-800 font-semibold text-xs hover:bg-violet-100 transition-colors"
             >
-              {showBenchmarkTable ? 'Tutup Tabel Model' : 'Lihat Tabel 6 Model'}
+              {showBenchmarkTable ? 'Tutup Tabel Model' : 'Lihat Tabel 15 Model'}
             </button>
           </div>
         </div>
 
         <p className="text-[11px] text-slate-500 font-mono leading-relaxed">
           <strong className="text-violet-600 dark:text-violet-400 font-sans">Partisi & Fitur:</strong>{' '}
-          Data latih model uji 1 Des 2024 – 16 Des 2025 (3.048 observasi) • Data uji 17 Des 2025 – 6 Jan 2026 ({formatNumber(forecastData.meta.testing_rows)} observasi) • Model forecast: refit s.d. 15 Nov 2026 ({formatNumber(forecastData.meta.training_rows)} observasi) • 50 fitur F1 (kalender, lag & rolling, fase libur, interaksi kebijakan, cuaca BMKG) + bobot sampel H-1 ×6. Imputasi bertingkat tier-1 s.d tier-4 dengan integritas {formatDecimal(forecastData.meta.original_sensor_pct, 2)}% data riil sensor.
+          Backtest: uji one-step Nataru 2025 (168 observasi) • Bobot G3 difit dari backtest yang sama (in-sample) • Induk E26: latih 1 Des 2024 – 16 Des 2025 (3.048 observasi, uji) & refit s.d. 15 Nov 2026 (5.720 observasi, forecast); 50 fitur F1 + bobot sampel H-1 ×6 • Induk Novi: 26 fitur, latih s.d. 30 Nov 2026 (5.840 observasi). Imputasi bertingkat tier-1 s.d tier-4 dengan integritas {formatDecimal(forecastData.meta.original_sensor_pct, 2)}% data riil sensor.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -730,7 +730,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
           <div className="p-3 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
             <span className="text-[11px] font-bold text-indigo-800 dark:text-indigo-300 block">R² Score ({scopeLabel})</span>
             <div className={`text-2xl font-black font-mono mt-1 ${performance.r2 < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-700 dark:text-indigo-400'}`}>{formatDecimal(performance.r2, 4)}</div>
-            <span className="text-[10px] text-slate-500 mt-0.5 block">Evaluasi E26 out-of-time (RMSE {formatNumber(performance.rmse)})</span>
+            <span className="text-[10px] text-slate-500 mt-0.5 block">Evaluasi Gabungan G3 backtest (RMSE {formatNumber(performance.rmse)})</span>
           </div>
           <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
             <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block">MAE & Tingkat Akurasi ({scopeLabel})</span>
