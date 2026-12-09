@@ -1,14 +1,14 @@
 {
   "meta": {
-    "source_file": "E26 tanpa-Lebaran: tuning/replication/results/E26_nolebaran.json (uji) + tuning/replication/e26_nolebaran_full.json (forecast 52 hari)",
-    "model_name": "E26 tanpa-Lebaran — LightGBM L1 Seasonal-Lag (50 Fitur, Bobot H-1 x6)",
-    "model_family": "LightGBM",
-    "target_transform": "Log1p",
-    "objective": "Regression (L1)",
-    "mape": 9.9,
-    "accuracy": 90.1,
-    "mae": 4061,
-    "r2": 0.715,
+    "source_file": "Gabungan G3: tuning/gabungan/gabungan_forecast.json (forecast 21H) + tuning/gabungan/rules_results.json (backtest & bobot) + tuning/replication/e26_nolebaran_full.json (bahu 52H, E26)",
+    "model_name": "Gabungan G3 — Ensemble E26 + Novi (Bobot Inverse-MAPE per Gerbang)",
+    "model_family": "LightGBM Ensemble",
+    "target_transform": "Ensemble: Log1p (E26) + Log-Rasio (Novi)",
+    "objective": "Ensemble: Regression L1 (E26) + Huber/L2 (Novi)",
+    "mape": 7.8,
+    "accuracy": 92.2,
+    "mae": 3291,
+    "r2": 0.787,
     "historical_start": "2024-12-01",
     "historical_end": "2026-11-15",
     "historical_days": 715,
@@ -29,17 +29,17 @@
     "forecast_end": "2027-01-06",
     "forecast_days": 52,
     "forecast_rows": 416,
-    "forecast_total": 17195957,
-    "forecast_average_all_gates": 41336,
+    "forecast_total": 17243327,
+    "forecast_average_all_gates": 41450,
     "nataru_start": "2026-12-17",
     "nataru_end": "2027-01-06",
     "nataru_days": 21,
     "nataru_actual_2024": 6690608,
     "nataru_actual_2025": 7064491,
-    "nataru_forecast_2026_2027": 6924007,
-    "nataru_yoy_pct": -1.99,
+    "nataru_forecast_2026_2027": 6971377,
+    "nataru_yoy_pct": -1.32,
     "capacity_buffer_recommendation_pct": 15,
-    "rmse": 5730
+    "rmse": 4953
   },
   "gates": [
     {
@@ -47,13 +47,13 @@
       "name": "GT Cikampek Utama 1",
       "direction": "KELUAR",
       "performance": {
-        "mape": 12.29,
-        "accuracy": 87.71,
-        "status": "OPTIMAL (MAPE 10-15%)",
-        "note": "Akurasi 87.71% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 5000,
-        "rmse": 7952,
-        "r2": 0.3152
+        "mape": 9.63,
+        "accuracy": 90.37,
+        "status": "BAIK (MAPE <= 10%)",
+        "note": "Akurasi 90.37% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "mae": 4380,
+        "rmse": 7377,
+        "r2": 0.4105
       },
       "audit": {
         "total_days": 715,
@@ -73,15 +73,15 @@
         "model_15_mape": 28.29,
         "ensemble_prediction": 809065,
         "ensemble_mape": 13.1,
-        "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 788634
+        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "forecast_2026_2027": 778680
       },
       "summary": {
-        "forecast_total": 2134073,
-        "forecast_average": 41040,
+        "forecast_total": 2124119,
+        "forecast_average": 40848,
         "peak_date": "2026-11-30",
         "peak_value": 56600,
-        "nataru_total": 788634
+        "nataru_total": 778680
       },
       "history": [
         {
@@ -8295,7 +8295,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 48181,
+          "value": 38962,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -8306,7 +8306,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 43993,
+          "value": 40334,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -8317,7 +8317,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 37671,
+          "value": 38140,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -8328,7 +8328,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 32968,
+          "value": 34623,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -8339,7 +8339,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 40598,
+          "value": 37727,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -8350,7 +8350,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 40987,
+          "value": 38078,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -8361,7 +8361,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 43637,
+          "value": 42388,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -8372,7 +8372,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 55419,
+          "value": 51144,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -8383,7 +8383,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 41860,
+          "value": 42476,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -8394,7 +8394,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 41796,
+          "value": 40344,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -8405,7 +8405,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 40472,
+          "value": 38280,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -8416,7 +8416,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 43511,
+          "value": 40425,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -8427,7 +8427,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 34667,
+          "value": 36149,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -8438,7 +8438,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 34173,
+          "value": 36249,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -8449,7 +8449,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 33408,
+          "value": 36536,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -8460,7 +8460,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 32263,
+          "value": 35562,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -8471,7 +8471,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 28297,
+          "value": 32133,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -8482,7 +8482,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 27631,
+          "value": 29988,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -8493,7 +8493,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 31534,
+          "value": 31545,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -8504,7 +8504,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 27794,
+          "value": 29029,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -8515,7 +8515,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 27774,
+          "value": 28568,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -8530,189 +8530,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 61296,
-          "predicted": 49687,
-          "absolute_error": 11609,
-          "ape": 18.94
+          "predicted": 37618,
+          "absolute_error": 23678,
+          "ape": 38.63
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 32802,
-          "predicted": 56440,
-          "absolute_error": 23638,
-          "ape": 72.06
+          "predicted": 41942,
+          "absolute_error": 9140,
+          "ape": 27.86
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 38286,
-          "predicted": 48914,
-          "absolute_error": 10628,
-          "ape": 27.76
+          "predicted": 42036,
+          "absolute_error": 3750,
+          "ape": 9.79
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 43940,
-          "predicted": 42767,
-          "absolute_error": 1173,
-          "ape": 2.67
+          "predicted": 41060,
+          "absolute_error": 2880,
+          "ape": 6.55
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 36897,
-          "predicted": 40368,
-          "absolute_error": 3471,
-          "ape": 9.41
+          "predicted": 41025,
+          "absolute_error": 4128,
+          "ape": 11.19
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 37120,
-          "predicted": 40390,
-          "absolute_error": 3270,
-          "ape": 8.81
+          "predicted": 38764,
+          "absolute_error": 1644,
+          "ape": 4.43
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 40489,
-          "predicted": 40827,
-          "absolute_error": 338,
-          "ape": 0.83
+          "predicted": 39327,
+          "absolute_error": 1162,
+          "ape": 2.87
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 61023,
-          "predicted": 41878,
-          "absolute_error": 19145,
-          "ape": 31.37
+          "predicted": 42578,
+          "absolute_error": 18445,
+          "ape": 30.23
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 57556,
-          "predicted": 50791,
-          "absolute_error": 6765,
-          "ape": 11.75
+          "predicted": 48678,
+          "absolute_error": 8878,
+          "ape": 15.42
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 43064,
-          "predicted": 46366,
-          "absolute_error": 3302,
-          "ape": 7.67
+          "predicted": 44305,
+          "absolute_error": 1241,
+          "ape": 2.88
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 40904,
-          "predicted": 40541,
-          "absolute_error": 363,
-          "ape": 0.89
+          "predicted": 39773,
+          "absolute_error": 1131,
+          "ape": 2.77
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 35216,
-          "predicted": 37626,
-          "absolute_error": 2410,
-          "ape": 6.84
+          "predicted": 37255,
+          "absolute_error": 2039,
+          "ape": 5.79
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 33924,
-          "predicted": 34821,
-          "absolute_error": 897,
-          "ape": 2.64
+          "predicted": 34017,
+          "absolute_error": 93,
+          "ape": 0.27
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 35711,
-          "predicted": 33296,
-          "absolute_error": 2415,
-          "ape": 6.76
+          "predicted": 32611,
+          "absolute_error": 3100,
+          "ape": 8.68
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 33469,
-          "predicted": 33567,
-          "absolute_error": 98,
-          "ape": 0.29
+          "predicted": 34211,
+          "absolute_error": 742,
+          "ape": 2.22
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 31523,
-          "predicted": 32246,
-          "absolute_error": 723,
-          "ape": 2.29
+          "predicted": 32948,
+          "absolute_error": 1425,
+          "ape": 4.52
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 30880,
-          "predicted": 27105,
-          "absolute_error": 3775,
-          "ape": 12.22
+          "predicted": 30531,
+          "absolute_error": 349,
+          "ape": 1.13
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 33242,
-          "predicted": 27069,
-          "absolute_error": 6173,
-          "ape": 18.57
+          "predicted": 30775,
+          "absolute_error": 2467,
+          "ape": 7.42
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 30608,
-          "predicted": 29216,
-          "absolute_error": 1392,
-          "ape": 4.55
+          "predicted": 29030,
+          "absolute_error": 1578,
+          "ape": 5.16
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 29198,
-          "predicted": 26913,
-          "absolute_error": 2285,
-          "ape": 7.83
+          "predicted": 27139,
+          "absolute_error": 2059,
+          "ape": 7.05
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 28209,
-          "predicted": 27086,
-          "absolute_error": 1123,
-          "ape": 3.98
+          "predicted": 26160,
+          "absolute_error": 2049,
+          "ape": 7.26
         }
       ],
       "nataru_daily_comparison": [
@@ -8728,9 +8728,9 @@
           "model_16_ape": 26.94,
           "model_15": 43967,
           "model_15_ape": 28.27,
-          "ensemble": 49719,
-          "ensemble_ape": 18.89,
-          "best_model": "E26"
+          "ensemble": 37618,
+          "ensemble_ape": 38.63,
+          "best_model": "G3"
         },
         {
           "label": "H-7",
@@ -8744,9 +8744,9 @@
           "model_16_ape": 30.25,
           "model_15": 43426,
           "model_15_ape": 32.39,
-          "ensemble": 56811,
-          "ensemble_ape": 73.19,
-          "best_model": "E26"
+          "ensemble": 41942,
+          "ensemble_ape": 27.86,
+          "best_model": "G3"
         },
         {
           "label": "H-6",
@@ -8760,9 +8760,9 @@
           "model_16_ape": 33.86,
           "model_15": 48063,
           "model_15_ape": 25.54,
-          "ensemble": 47593,
-          "ensemble_ape": 24.31,
-          "best_model": "E26"
+          "ensemble": 42036,
+          "ensemble_ape": 9.79,
+          "best_model": "G3"
         },
         {
           "label": "H-5",
@@ -8776,9 +8776,9 @@
           "model_16_ape": 10.09,
           "model_15": 45030,
           "model_15_ape": 2.48,
-          "ensemble": 42400,
-          "ensemble_ape": 3.5,
-          "best_model": "E26"
+          "ensemble": 41060,
+          "ensemble_ape": 6.55,
+          "best_model": "G3"
         },
         {
           "label": "H-4",
@@ -8792,9 +8792,9 @@
           "model_16_ape": 20.25,
           "model_15": 42046,
           "model_15_ape": 13.96,
-          "ensemble": 41961,
-          "ensemble_ape": 13.72,
-          "best_model": "E26"
+          "ensemble": 41025,
+          "ensemble_ape": 11.19,
+          "best_model": "G3"
         },
         {
           "label": "H-3",
@@ -8808,9 +8808,9 @@
           "model_16_ape": 21.42,
           "model_15": 43109,
           "model_15_ape": 16.13,
-          "ensemble": 36890,
-          "ensemble_ape": 0.62,
-          "best_model": "E26"
+          "ensemble": 38764,
+          "ensemble_ape": 4.43,
+          "best_model": "G3"
         },
         {
           "label": "H-2",
@@ -8824,9 +8824,9 @@
           "model_16_ape": 23.38,
           "model_15": 42135,
           "model_15_ape": 4.07,
-          "ensemble": 37078,
-          "ensemble_ape": 8.42,
-          "best_model": "E26"
+          "ensemble": 39327,
+          "ensemble_ape": 2.87,
+          "best_model": "G3"
         },
         {
           "label": "H-1 (Puncak)",
@@ -8840,9 +8840,9 @@
           "model_16_ape": 6.42,
           "model_15": 44819,
           "model_15_ape": 26.55,
-          "ensemble": 41039,
-          "ensemble_ape": 32.75,
-          "best_model": "E26"
+          "ensemble": 42578,
+          "ensemble_ape": 30.23,
+          "best_model": "G3"
         },
         {
           "label": "Hari Natal",
@@ -8856,9 +8856,9 @@
           "model_16_ape": 12.32,
           "model_15": 43960,
           "model_15_ape": 23.62,
-          "ensemble": 51258,
-          "ensemble_ape": 10.94,
-          "best_model": "E26"
+          "ensemble": 48678,
+          "ensemble_ape": 15.42,
+          "best_model": "G3"
         },
         {
           "label": "H+1",
@@ -8872,9 +8872,9 @@
           "model_16_ape": 36.61,
           "model_15": 46976,
           "model_15_ape": 9.08,
-          "ensemble": 49378,
-          "ensemble_ape": 14.66,
-          "best_model": "E26"
+          "ensemble": 44305,
+          "ensemble_ape": 2.88,
+          "best_model": "G3"
         },
         {
           "label": "H+2",
@@ -8888,9 +8888,9 @@
           "model_16_ape": 26.36,
           "model_15": 43264,
           "model_15_ape": 5.77,
-          "ensemble": 42879,
-          "ensemble_ape": 4.83,
-          "best_model": "E26"
+          "ensemble": 39773,
+          "ensemble_ape": 2.77,
+          "best_model": "G3"
         },
         {
           "label": "H+3",
@@ -8904,9 +8904,9 @@
           "model_16_ape": 27.27,
           "model_15": 41615,
           "model_15_ape": 18.17,
-          "ensemble": 39159,
-          "ensemble_ape": 11.2,
-          "best_model": "E26"
+          "ensemble": 37255,
+          "ensemble_ape": 5.79,
+          "best_model": "G3"
         },
         {
           "label": "H+4",
@@ -8920,9 +8920,9 @@
           "model_16_ape": 14.3,
           "model_15": 40893,
           "model_15_ape": 20.54,
-          "ensemble": 34083,
-          "ensemble_ape": 0.47,
-          "best_model": "E26"
+          "ensemble": 34017,
+          "ensemble_ape": 0.27,
+          "best_model": "G3"
         },
         {
           "label": "H+5",
@@ -8936,9 +8936,9 @@
           "model_16_ape": 17.05,
           "model_15": 39822,
           "model_15_ape": 11.51,
-          "ensemble": 31866,
-          "ensemble_ape": 10.77,
-          "best_model": "E26"
+          "ensemble": 32611,
+          "ensemble_ape": 8.68,
+          "best_model": "G3"
         },
         {
           "label": "Mlm Thn Baru",
@@ -8952,9 +8952,9 @@
           "model_16_ape": 47.31,
           "model_15": 42589,
           "model_15_ape": 27.25,
-          "ensemble": 33822,
-          "ensemble_ape": 1.05,
-          "best_model": "E26"
+          "ensemble": 34211,
+          "ensemble_ape": 2.22,
+          "best_model": "G3"
         },
         {
           "label": "Tahun Baru",
@@ -8968,9 +8968,9 @@
           "model_16_ape": 53.06,
           "model_15": 51741,
           "model_15_ape": 64.14,
-          "ensemble": 33502,
-          "ensemble_ape": 6.28,
-          "best_model": "E26"
+          "ensemble": 32948,
+          "ensemble_ape": 4.52,
+          "best_model": "G3"
         },
         {
           "label": "H+8",
@@ -8984,9 +8984,9 @@
           "model_16_ape": 44.7,
           "model_15": 49440,
           "model_15_ape": 60.1,
-          "ensemble": 27266,
-          "ensemble_ape": 11.7,
-          "best_model": "E26"
+          "ensemble": 30531,
+          "ensemble_ape": 1.13,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 1",
@@ -9000,9 +9000,9 @@
           "model_16_ape": 32.92,
           "model_15": 50973,
           "model_15_ape": 53.34,
-          "ensemble": 27591,
-          "ensemble_ape": 17.0,
-          "best_model": "E26"
+          "ensemble": 30775,
+          "ensemble_ape": 7.42,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 2",
@@ -9016,9 +9016,9 @@
           "model_16_ape": 52.87,
           "model_15": 46131,
           "model_15_ape": 50.72,
-          "ensemble": 28694,
-          "ensemble_ape": 6.25,
-          "best_model": "E26"
+          "ensemble": 29030,
+          "ensemble_ape": 5.16,
+          "best_model": "G3"
         },
         {
           "label": "H+11",
@@ -9032,9 +9032,9 @@
           "model_16_ape": 41.81,
           "model_15": 43158,
           "model_15_ape": 47.81,
-          "ensemble": 27984,
-          "ensemble_ape": 4.16,
-          "best_model": "E26"
+          "ensemble": 27139,
+          "ensemble_ape": 7.05,
+          "best_model": "G3"
         },
         {
           "label": "H+12",
@@ -9048,9 +9048,9 @@
           "model_16_ape": 46.61,
           "model_15": 43078,
           "model_15_ape": 52.71,
-          "ensemble": 28092,
-          "ensemble_ape": 0.41,
-          "best_model": "E26"
+          "ensemble": 26160,
+          "ensemble_ape": 7.26,
+          "best_model": "G3"
         }
       ]
     },
@@ -9059,13 +9059,13 @@
       "name": "GT Cikampek Utama 2",
       "direction": "MASUK",
       "performance": {
-        "mape": 10.66,
-        "accuracy": 89.34,
+        "mape": 10.68,
+        "accuracy": 89.32,
         "status": "OPTIMAL (MAPE 10-15%)",
-        "note": "Akurasi 89.34% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 3910,
-        "rmse": 6066,
-        "r2": 0.4816
+        "note": "Akurasi 89.32% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "mae": 3664,
+        "rmse": 5228,
+        "r2": 0.6149
       },
       "audit": {
         "total_days": 715,
@@ -9085,15 +9085,15 @@
         "model_15_mape": 11.73,
         "ensemble_prediction": 678351,
         "ensemble_mape": 10.89,
-        "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 645648
+        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "forecast_2026_2027": 692566
       },
       "summary": {
-        "forecast_total": 1451536,
-        "forecast_average": 27914,
-        "peak_date": "2027-01-05",
-        "peak_value": 42926,
-        "nataru_total": 645648
+        "forecast_total": 1498454,
+        "forecast_average": 28816,
+        "peak_date": "2027-01-03",
+        "peak_value": 43673,
+        "nataru_total": 692566
       },
       "history": [
         {
@@ -17307,7 +17307,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 25990,
+          "value": 26721,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -17318,7 +17318,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 29926,
+          "value": 29771,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -17329,7 +17329,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 31365,
+          "value": 31615,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -17340,7 +17340,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 31179,
+          "value": 34323,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -17351,7 +17351,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 26184,
+          "value": 28231,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -17362,7 +17362,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 28655,
+          "value": 28608,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -17373,7 +17373,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 23406,
+          "value": 25765,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -17384,7 +17384,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 29282,
+          "value": 33413,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -17395,7 +17395,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 27803,
+          "value": 33033,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -17406,7 +17406,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 29615,
+          "value": 34662,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -17417,7 +17417,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 36054,
+          "value": 40737,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -17428,7 +17428,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 28562,
+          "value": 31968,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -17439,7 +17439,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 30557,
+          "value": 31550,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -17450,7 +17450,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 29966,
+          "value": 30836,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -17461,7 +17461,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 26622,
+          "value": 27795,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -17472,7 +17472,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 26515,
+          "value": 31088,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -17483,7 +17483,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 32614,
+          "value": 37361,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -17494,7 +17494,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 39819,
+          "value": 43673,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -17505,7 +17505,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 36622,
+          "value": 37136,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -17516,7 +17516,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 42926,
+          "value": 41290,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -17527,7 +17527,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 31986,
+          "value": 32990,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -17542,189 +17542,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 28450,
-          "predicted": 23726,
-          "absolute_error": 4724,
-          "ape": 16.6
+          "predicted": 24919,
+          "absolute_error": 3531,
+          "ape": 12.41
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 29279,
-          "predicted": 28447,
-          "absolute_error": 832,
-          "ape": 2.84
+          "predicted": 28735,
+          "absolute_error": 544,
+          "ape": 1.86
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 31299,
-          "predicted": 33029,
-          "absolute_error": 1730,
-          "ape": 5.53
+          "predicted": 32176,
+          "absolute_error": 877,
+          "ape": 2.8
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 29190,
-          "predicted": 30763,
-          "absolute_error": 1573,
-          "ape": 5.39
+          "predicted": 31250,
+          "absolute_error": 2060,
+          "ape": 7.06
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 33130,
-          "predicted": 32178,
-          "absolute_error": 952,
-          "ape": 2.87
+          "predicted": 37937,
+          "absolute_error": 4807,
+          "ape": 14.51
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 27195,
-          "predicted": 30416,
-          "absolute_error": 3221,
-          "ape": 11.84
+          "predicted": 31379,
+          "absolute_error": 4184,
+          "ape": 15.39
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 25517,
-          "predicted": 26708,
-          "absolute_error": 1191,
-          "ape": 4.67
+          "predicted": 28813,
+          "absolute_error": 3296,
+          "ape": 12.92
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 27490,
-          "predicted": 25797,
-          "absolute_error": 1693,
-          "ape": 6.16
+          "predicted": 29414,
+          "absolute_error": 1924,
+          "ape": 7.0
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 26055,
-          "predicted": 29620,
-          "absolute_error": 3565,
-          "ape": 13.68
+          "predicted": 31262,
+          "absolute_error": 5207,
+          "ape": 19.98
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 28603,
-          "predicted": 33888,
-          "absolute_error": 5285,
-          "ape": 18.48
+          "predicted": 37901,
+          "absolute_error": 9298,
+          "ape": 32.51
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 36301,
-          "predicted": 31298,
-          "absolute_error": 5003,
-          "ape": 13.78
+          "predicted": 35709,
+          "absolute_error": 592,
+          "ape": 1.63
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 55677,
-          "predicted": 33772,
-          "absolute_error": 21905,
-          "ape": 39.34
+          "predicted": 39483,
+          "absolute_error": 16194,
+          "ape": 29.09
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 34478,
-          "predicted": 34161,
-          "absolute_error": 317,
-          "ape": 0.92
+          "predicted": 36067,
+          "absolute_error": 1589,
+          "ape": 4.61
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 30939,
-          "predicted": 31792,
-          "absolute_error": 853,
-          "ape": 2.76
+          "predicted": 32588,
+          "absolute_error": 1649,
+          "ape": 5.33
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 24721,
-          "predicted": 30138,
-          "absolute_error": 5417,
-          "ape": 21.91
+          "predicted": 30188,
+          "absolute_error": 5467,
+          "ape": 22.11
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 33990,
-          "predicted": 29102,
-          "absolute_error": 4888,
-          "ape": 14.38
+          "predicted": 32261,
+          "absolute_error": 1729,
+          "ape": 5.09
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 37624,
-          "predicted": 35211,
-          "absolute_error": 2413,
-          "ape": 6.41
+          "predicted": 37239,
+          "absolute_error": 385,
+          "ape": 1.02
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 47841,
-          "predicted": 37577,
-          "absolute_error": 10264,
-          "ape": 21.45
+          "predicted": 39403,
+          "absolute_error": 8438,
+          "ape": 17.64
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 53067,
-          "predicted": 49739,
-          "absolute_error": 3328,
-          "ape": 6.27
+          "predicted": 49329,
+          "absolute_error": 3738,
+          "ape": 7.04
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 34997,
-          "predicted": 37622,
-          "absolute_error": 2625,
-          "ape": 7.5
+          "predicted": 36207,
+          "absolute_error": 1210,
+          "ape": 3.46
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 29924,
-          "predicted": 29597,
-          "absolute_error": 327,
-          "ape": 1.09
+          "predicted": 30151,
+          "absolute_error": 227,
+          "ape": 0.76
         }
       ],
       "nataru_daily_comparison": [
@@ -17740,9 +17740,9 @@
           "model_16_ape": 4.37,
           "model_15": 25717,
           "model_15_ape": 9.61,
-          "ensemble": 24122,
-          "ensemble_ape": 15.21,
-          "best_model": "E26"
+          "ensemble": 24919,
+          "ensemble_ape": 12.41,
+          "best_model": "G3"
         },
         {
           "label": "H-7",
@@ -17756,9 +17756,9 @@
           "model_16_ape": 15.61,
           "model_15": 25467,
           "model_15_ape": 13.02,
-          "ensemble": 27843,
-          "ensemble_ape": 4.9,
-          "best_model": "E26"
+          "ensemble": 28735,
+          "ensemble_ape": 1.86,
+          "best_model": "G3"
         },
         {
           "label": "H-6",
@@ -17772,9 +17772,9 @@
           "model_16_ape": 3.99,
           "model_15": 28057,
           "model_15_ape": 10.36,
-          "ensemble": 30560,
-          "ensemble_ape": 2.36,
-          "best_model": "E26"
+          "ensemble": 32176,
+          "ensemble_ape": 2.8,
+          "best_model": "G3"
         },
         {
           "label": "H-5",
@@ -17788,9 +17788,9 @@
           "model_16_ape": 2.09,
           "model_15": 28006,
           "model_15_ape": 4.06,
-          "ensemble": 28971,
-          "ensemble_ape": 0.75,
-          "best_model": "E26"
+          "ensemble": 31250,
+          "ensemble_ape": 7.06,
+          "best_model": "G3"
         },
         {
           "label": "H-4",
@@ -17804,9 +17804,9 @@
           "model_16_ape": 1.86,
           "model_15": 33701,
           "model_15_ape": 1.72,
-          "ensemble": 34446,
-          "ensemble_ape": 3.97,
-          "best_model": "E26"
+          "ensemble": 37937,
+          "ensemble_ape": 14.51,
+          "best_model": "G3"
         },
         {
           "label": "H-3",
@@ -17820,9 +17820,9 @@
           "model_16_ape": 0.38,
           "model_15": 27821,
           "model_15_ape": 2.3,
-          "ensemble": 30521,
-          "ensemble_ape": 12.23,
-          "best_model": "E26"
+          "ensemble": 31379,
+          "ensemble_ape": 15.39,
+          "best_model": "G3"
         },
         {
           "label": "H-2",
@@ -17836,9 +17836,9 @@
           "model_16_ape": 0.2,
           "model_15": 25000,
           "model_15_ape": 2.03,
-          "ensemble": 28883,
-          "ensemble_ape": 13.19,
-          "best_model": "E26"
+          "ensemble": 28813,
+          "ensemble_ape": 12.92,
+          "best_model": "G3"
         },
         {
           "label": "H-1 (Puncak)",
@@ -17852,9 +17852,9 @@
           "model_16_ape": 0.88,
           "model_15": 26477,
           "model_15_ape": 3.68,
-          "ensemble": 23716,
-          "ensemble_ape": 13.73,
-          "best_model": "E26"
+          "ensemble": 29414,
+          "ensemble_ape": 7.0,
+          "best_model": "G3"
         },
         {
           "label": "Hari Natal",
@@ -17868,9 +17868,9 @@
           "model_16_ape": 15.9,
           "model_15": 29011,
           "model_15_ape": 11.35,
-          "ensemble": 30823,
-          "ensemble_ape": 18.3,
-          "best_model": "E26"
+          "ensemble": 31262,
+          "ensemble_ape": 19.98,
+          "best_model": "G3"
         },
         {
           "label": "H+1",
@@ -17884,9 +17884,9 @@
           "model_16_ape": 13.58,
           "model_15": 29320,
           "model_15_ape": 2.51,
-          "ensemble": 31423,
-          "ensemble_ape": 9.86,
-          "best_model": "E26"
+          "ensemble": 37901,
+          "ensemble_ape": 32.51,
+          "best_model": "G3"
         },
         {
           "label": "H+2",
@@ -17900,9 +17900,9 @@
           "model_16_ape": 9.38,
           "model_15": 29516,
           "model_15_ape": 18.69,
-          "ensemble": 30779,
-          "ensemble_ape": 15.21,
-          "best_model": "E26"
+          "ensemble": 35709,
+          "ensemble_ape": 1.63,
+          "best_model": "G3"
         },
         {
           "label": "H+3",
@@ -17916,9 +17916,9 @@
           "model_16_ape": 24.08,
           "model_15": 34459,
           "model_15_ape": 38.11,
-          "ensemble": 37573,
-          "ensemble_ape": 32.52,
-          "best_model": "E26"
+          "ensemble": 39483,
+          "ensemble_ape": 29.09,
+          "best_model": "G3"
         },
         {
           "label": "H+4",
@@ -17932,9 +17932,9 @@
           "model_16_ape": 20.83,
           "model_15": 29437,
           "model_15_ape": 14.62,
-          "ensemble": 34901,
-          "ensemble_ape": 1.23,
-          "best_model": "E26"
+          "ensemble": 36067,
+          "ensemble_ape": 4.61,
+          "best_model": "G3"
         },
         {
           "label": "H+5",
@@ -17948,9 +17948,9 @@
           "model_16_ape": 16.7,
           "model_15": 26930,
           "model_15_ape": 12.96,
-          "ensemble": 32053,
-          "ensemble_ape": 3.6,
-          "best_model": "E26"
+          "ensemble": 32588,
+          "ensemble_ape": 5.33,
+          "best_model": "G3"
         },
         {
           "label": "Mlm Thn Baru",
@@ -17964,9 +17964,9 @@
           "model_16_ape": 11.56,
           "model_15": 27677,
           "model_15_ape": 11.96,
-          "ensemble": 30372,
-          "ensemble_ape": 22.86,
-          "best_model": "E26"
+          "ensemble": 30188,
+          "ensemble_ape": 22.11,
+          "best_model": "G3"
         },
         {
           "label": "Tahun Baru",
@@ -17980,9 +17980,9 @@
           "model_16_ape": 9.21,
           "model_15": 36090,
           "model_15_ape": 6.18,
-          "ensemble": 30098,
-          "ensemble_ape": 11.45,
-          "best_model": "E26"
+          "ensemble": 32261,
+          "ensemble_ape": 5.09,
+          "best_model": "G3"
         },
         {
           "label": "H+8",
@@ -17996,9 +17996,9 @@
           "model_16_ape": 2.94,
           "model_15": 33231,
           "model_15_ape": 11.68,
-          "ensemble": 36257,
-          "ensemble_ape": 3.63,
-          "best_model": "E26"
+          "ensemble": 37239,
+          "ensemble_ape": 1.02,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 1",
@@ -18012,9 +18012,9 @@
           "model_16_ape": 15.66,
           "model_15": 33980,
           "model_15_ape": 28.97,
-          "ensemble": 36304,
-          "ensemble_ape": 24.12,
-          "best_model": "E26"
+          "ensemble": 39403,
+          "ensemble_ape": 17.64,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 2",
@@ -18028,9 +18028,9 @@
           "model_16_ape": 24.04,
           "model_15": 37675,
           "model_15_ape": 29.0,
-          "ensemble": 49816,
-          "ensemble_ape": 6.13,
-          "best_model": "E26"
+          "ensemble": 49329,
+          "ensemble_ape": 7.04,
+          "best_model": "G3"
         },
         {
           "label": "H+11",
@@ -18044,9 +18044,9 @@
           "model_16_ape": 3.42,
           "model_15": 30988,
           "model_15_ape": 11.46,
-          "ensemble": 39292,
-          "ensemble_ape": 12.27,
-          "best_model": "E26"
+          "ensemble": 36207,
+          "ensemble_ape": 3.46,
+          "best_model": "G3"
         },
         {
           "label": "H+12",
@@ -18060,9 +18060,9 @@
           "model_16_ape": 10.87,
           "model_15": 29272,
           "model_15_ape": 2.18,
-          "ensemble": 29599,
-          "ensemble_ape": 1.09,
-          "best_model": "E26"
+          "ensemble": 30151,
+          "ensemble_ape": 0.76,
+          "best_model": "G3"
         }
       ]
     },
@@ -18071,13 +18071,13 @@
       "name": "GT Kalihurip Utama 1",
       "direction": "KELUAR",
       "performance": {
-        "mape": 14.71,
-        "accuracy": 85.29,
-        "status": "OPTIMAL (MAPE 10-15%)",
-        "note": "Akurasi 85.29% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 5697,
-        "rmse": 8350,
-        "r2": -0.4088
+        "mape": 8.68,
+        "accuracy": 91.32,
+        "status": "BAIK (MAPE <= 10%)",
+        "note": "Akurasi 91.32% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "mae": 3817,
+        "rmse": 6818,
+        "r2": 0.0608
       },
       "audit": {
         "total_days": 715,
@@ -18097,15 +18097,15 @@
         "model_15_mape": 33.09,
         "ensemble_prediction": 881924,
         "ensemble_mape": 13.47,
-        "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 832959
+        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "forecast_2026_2027": 793930
       },
       "summary": {
-        "forecast_total": 2494328,
-        "forecast_average": 47968,
+        "forecast_total": 2455299,
+        "forecast_average": 47217,
         "peak_date": "2026-12-05",
         "peak_value": 73677,
-        "nataru_total": 832959
+        "nataru_total": 793930
       },
       "history": [
         {
@@ -26319,7 +26319,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 51657,
+          "value": 40011,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -26330,7 +26330,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 52441,
+          "value": 45096,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -26341,7 +26341,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 41757,
+          "value": 42704,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -26352,7 +26352,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 42106,
+          "value": 36968,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -26363,7 +26363,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 41119,
+          "value": 36541,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -26374,7 +26374,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 37109,
+          "value": 35392,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -26385,7 +26385,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 39121,
+          "value": 39145,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -26396,7 +26396,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 46171,
+          "value": 43348,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -26407,7 +26407,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 43934,
+          "value": 42870,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -26418,7 +26418,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 42903,
+          "value": 42378,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -26429,7 +26429,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 39563,
+          "value": 36449,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -26440,7 +26440,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 37610,
+          "value": 36507,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -26451,7 +26451,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 34393,
+          "value": 35432,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -26462,7 +26462,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 36280,
+          "value": 36483,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -26473,7 +26473,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 37376,
+          "value": 37356,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -26484,7 +26484,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 38638,
+          "value": 39002,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -26495,7 +26495,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 36543,
+          "value": 39120,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -26506,7 +26506,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 36528,
+          "value": 34206,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -26517,7 +26517,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 36435,
+          "value": 34622,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -26528,7 +26528,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 31518,
+          "value": 30754,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -26539,7 +26539,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 29757,
+          "value": 29546,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -26554,189 +26554,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 62372,
-          "predicted": 50068,
-          "absolute_error": 12304,
-          "ape": 19.73
+          "predicted": 35580,
+          "absolute_error": 26792,
+          "ape": 42.96
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 32846,
-          "predicted": 54638,
-          "absolute_error": 21792,
-          "ape": 66.35
+          "predicted": 40282,
+          "absolute_error": 7436,
+          "ape": 22.64
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 40872,
-          "predicted": 53388,
-          "absolute_error": 12516,
-          "ape": 30.62
+          "predicted": 45017,
+          "absolute_error": 4145,
+          "ape": 10.14
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 44901,
-          "predicted": 58093,
-          "absolute_error": 13192,
-          "ape": 29.38
+          "predicted": 47317,
+          "absolute_error": 2416,
+          "ape": 5.38
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 34888,
-          "predicted": 47542,
-          "absolute_error": 12654,
-          "ape": 36.27
+          "predicted": 38447,
+          "absolute_error": 3559,
+          "ape": 10.2
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 34944,
-          "predicted": 46774,
-          "absolute_error": 11830,
-          "ape": 33.85
+          "predicted": 38368,
+          "absolute_error": 3424,
+          "ape": 9.8
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 35455,
-          "predicted": 36619,
-          "absolute_error": 1164,
-          "ape": 3.28
+          "predicted": 34919,
+          "absolute_error": 536,
+          "ape": 1.51
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 45644,
-          "predicted": 43045,
-          "absolute_error": 2599,
-          "ape": 5.69
+          "predicted": 38155,
+          "absolute_error": 7489,
+          "ape": 16.41
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 46270,
-          "predicted": 43918,
-          "absolute_error": 2352,
-          "ape": 5.08
+          "predicted": 40129,
+          "absolute_error": 6141,
+          "ape": 13.27
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 42271,
-          "predicted": 45072,
-          "absolute_error": 2801,
-          "ape": 6.63
+          "predicted": 42870,
+          "absolute_error": 599,
+          "ape": 1.42
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 40483,
-          "predicted": 53186,
-          "absolute_error": 12703,
-          "ape": 31.38
+          "predicted": 47208,
+          "absolute_error": 6725,
+          "ape": 16.61
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 34772,
-          "predicted": 33795,
-          "absolute_error": 977,
-          "ape": 2.81
+          "predicted": 34017,
+          "absolute_error": 755,
+          "ape": 2.17
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 35203,
-          "predicted": 33427,
-          "absolute_error": 1776,
-          "ape": 5.05
+          "predicted": 34821,
+          "absolute_error": 382,
+          "ape": 1.09
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 36806,
-          "predicted": 35404,
-          "absolute_error": 1402,
-          "ape": 3.81
+          "predicted": 34919,
+          "absolute_error": 1887,
+          "ape": 5.13
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 35994,
-          "predicted": 38378,
-          "absolute_error": 2384,
-          "ape": 6.62
+          "predicted": 36193,
+          "absolute_error": 199,
+          "ape": 0.55
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 35043,
-          "predicted": 34944,
-          "absolute_error": 99,
-          "ape": 0.28
+          "predicted": 35244,
+          "absolute_error": 201,
+          "ape": 0.57
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 37125,
-          "predicted": 36168,
-          "absolute_error": 957,
-          "ape": 2.58
+          "predicted": 38269,
+          "absolute_error": 1144,
+          "ape": 3.08
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 38400,
-          "predicted": 39771,
-          "absolute_error": 1371,
-          "ape": 3.57
+          "predicted": 40198,
+          "absolute_error": 1798,
+          "ape": 4.68
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 33616,
-          "predicted": 32745,
-          "absolute_error": 871,
-          "ape": 2.59
+          "predicted": 32134,
+          "absolute_error": 1482,
+          "ape": 4.41
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 30493,
-          "predicted": 31570,
-          "absolute_error": 1077,
-          "ape": 3.53
+          "predicted": 31667,
+          "absolute_error": 1174,
+          "ape": 3.85
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 28974,
-          "predicted": 31786,
-          "absolute_error": 2812,
-          "ape": 9.71
+          "predicted": 30849,
+          "absolute_error": 1875,
+          "ape": 6.47
         }
       ],
       "nataru_daily_comparison": [
@@ -26752,9 +26752,9 @@
           "model_16_ape": 24.92,
           "model_15": 44232,
           "model_15_ape": 29.08,
-          "ensemble": 49560,
-          "ensemble_ape": 20.54,
-          "best_model": "E26"
+          "ensemble": 35580,
+          "ensemble_ape": 42.96,
+          "best_model": "G3"
         },
         {
           "label": "H-7",
@@ -26768,9 +26768,9 @@
           "model_16_ape": 33.47,
           "model_15": 44207,
           "model_15_ape": 34.59,
-          "ensemble": 53125,
-          "ensemble_ape": 61.74,
-          "best_model": "E26"
+          "ensemble": 40282,
+          "ensemble_ape": 22.64,
+          "best_model": "G3"
         },
         {
           "label": "H-6",
@@ -26784,9 +26784,9 @@
           "model_16_ape": 69.07,
           "model_15": 60872,
           "model_15_ape": 48.93,
-          "ensemble": 51495,
-          "ensemble_ape": 25.99,
-          "best_model": "E26"
+          "ensemble": 45017,
+          "ensemble_ape": 10.14,
+          "best_model": "G3"
         },
         {
           "label": "H-5",
@@ -26800,9 +26800,9 @@
           "model_16_ape": 52.84,
           "model_15": 63863,
           "model_15_ape": 42.23,
-          "ensemble": 55323,
-          "ensemble_ape": 23.21,
-          "best_model": "E26"
+          "ensemble": 47317,
+          "ensemble_ape": 5.38,
+          "best_model": "G3"
         },
         {
           "label": "H-4",
@@ -26816,9 +26816,9 @@
           "model_16_ape": 25.03,
           "model_15": 43650,
           "model_15_ape": 25.11,
-          "ensemble": 48279,
-          "ensemble_ape": 38.38,
-          "best_model": "E26"
+          "ensemble": 38447,
+          "ensemble_ape": 10.2,
+          "best_model": "G3"
         },
         {
           "label": "H-3",
@@ -26832,9 +26832,9 @@
           "model_16_ape": 28.25,
           "model_15": 45341,
           "model_15_ape": 29.75,
-          "ensemble": 44909,
-          "ensemble_ape": 28.52,
-          "best_model": "E26"
+          "ensemble": 38368,
+          "ensemble_ape": 9.8,
+          "best_model": "G3"
         },
         {
           "label": "H-2",
@@ -26848,9 +26848,9 @@
           "model_16_ape": 35.96,
           "model_15": 42699,
           "model_15_ape": 20.43,
-          "ensemble": 37766,
-          "ensemble_ape": 6.52,
-          "best_model": "E26"
+          "ensemble": 34919,
+          "ensemble_ape": 1.51,
+          "best_model": "G3"
         },
         {
           "label": "H-1 (Puncak)",
@@ -26864,9 +26864,9 @@
           "model_16_ape": 19.39,
           "model_15": 45410,
           "model_15_ape": 0.51,
-          "ensemble": 44147,
-          "ensemble_ape": 3.28,
-          "best_model": "E26"
+          "ensemble": 38155,
+          "ensemble_ape": 16.41,
+          "best_model": "G3"
         },
         {
           "label": "Hari Natal",
@@ -26880,9 +26880,9 @@
           "model_16_ape": 16.21,
           "model_15": 47099,
           "model_15_ape": 1.79,
-          "ensemble": 46401,
-          "ensemble_ape": 0.28,
-          "best_model": "E26"
+          "ensemble": 40129,
+          "ensemble_ape": 13.27,
+          "best_model": "G3"
         },
         {
           "label": "H+1",
@@ -26896,9 +26896,9 @@
           "model_16_ape": 83.56,
           "model_15": 59685,
           "model_15_ape": 41.2,
-          "ensemble": 44739,
-          "ensemble_ape": 5.84,
-          "best_model": "E26"
+          "ensemble": 42870,
+          "ensemble_ape": 1.42,
+          "best_model": "G3"
         },
         {
           "label": "H+2",
@@ -26912,9 +26912,9 @@
           "model_16_ape": 76.84,
           "model_15": 62010,
           "model_15_ape": 53.18,
-          "ensemble": 52951,
-          "ensemble_ape": 30.8,
-          "best_model": "E26"
+          "ensemble": 47208,
+          "ensemble_ape": 16.61,
+          "best_model": "G3"
         },
         {
           "label": "H+3",
@@ -26928,9 +26928,9 @@
           "model_16_ape": 36.09,
           "model_15": 43930,
           "model_15_ape": 26.34,
-          "ensemble": 35059,
-          "ensemble_ape": 0.83,
-          "best_model": "E26"
+          "ensemble": 34017,
+          "ensemble_ape": 2.17,
+          "best_model": "G3"
         },
         {
           "label": "H+4",
@@ -26944,9 +26944,9 @@
           "model_16_ape": 16.23,
           "model_15": 43097,
           "model_15_ape": 22.42,
-          "ensemble": 35173,
-          "ensemble_ape": 0.09,
-          "best_model": "E26"
+          "ensemble": 34821,
+          "ensemble_ape": 1.09,
+          "best_model": "G3"
         },
         {
           "label": "H+5",
@@ -26960,9 +26960,9 @@
           "model_16_ape": 19.98,
           "model_15": 42293,
           "model_15_ape": 14.91,
-          "ensemble": 36015,
-          "ensemble_ape": 2.15,
-          "best_model": "E26"
+          "ensemble": 34919,
+          "ensemble_ape": 5.13,
+          "best_model": "G3"
         },
         {
           "label": "Mlm Thn Baru",
@@ -26976,9 +26976,9 @@
           "model_16_ape": 31.36,
           "model_15": 42499,
           "model_15_ape": 18.07,
-          "ensemble": 40392,
-          "ensemble_ape": 12.22,
-          "best_model": "E26"
+          "ensemble": 36193,
+          "ensemble_ape": 0.55,
+          "best_model": "G3"
         },
         {
           "label": "Tahun Baru",
@@ -26992,9 +26992,9 @@
           "model_16_ape": 37.94,
           "model_15": 50073,
           "model_15_ape": 42.89,
-          "ensemble": 35300,
-          "ensemble_ape": 0.73,
-          "best_model": "E26"
+          "ensemble": 35244,
+          "ensemble_ape": 0.57,
+          "best_model": "G3"
         },
         {
           "label": "H+8",
@@ -27008,9 +27008,9 @@
           "model_16_ape": 51.3,
           "model_15": 51794,
           "model_15_ape": 39.51,
-          "ensemble": 36294,
-          "ensemble_ape": 2.24,
-          "best_model": "E26"
+          "ensemble": 38269,
+          "ensemble_ape": 3.08,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 1",
@@ -27024,9 +27024,9 @@
           "model_16_ape": 52.6,
           "model_15": 55984,
           "model_15_ape": 45.79,
-          "ensemble": 38763,
-          "ensemble_ape": 0.95,
-          "best_model": "E26"
+          "ensemble": 40198,
+          "ensemble_ape": 4.68,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 2",
@@ -27040,9 +27040,9 @@
           "model_16_ape": 37.87,
           "model_15": 51472,
           "model_15_ape": 53.12,
-          "ensemble": 32357,
-          "ensemble_ape": 3.75,
-          "best_model": "E26"
+          "ensemble": 32134,
+          "ensemble_ape": 4.41,
+          "best_model": "G3"
         },
         {
           "label": "H+11",
@@ -27056,9 +27056,9 @@
           "model_16_ape": 45.64,
           "model_15": 47224,
           "model_15_ape": 54.87,
-          "ensemble": 32397,
-          "ensemble_ape": 6.24,
-          "best_model": "E26"
+          "ensemble": 31667,
+          "ensemble_ape": 3.85,
+          "best_model": "G3"
         },
         {
           "label": "H+12",
@@ -27072,9 +27072,9 @@
           "model_16_ape": 41.42,
           "model_15": 43485,
           "model_15_ape": 50.08,
-          "ensemble": 31481,
-          "ensemble_ape": 8.65,
-          "best_model": "E26"
+          "ensemble": 30849,
+          "ensemble_ape": 6.47,
+          "best_model": "G3"
         }
       ]
     },
@@ -27083,13 +27083,13 @@
       "name": "GT Kalihurip Utama 2",
       "direction": "MASUK",
       "performance": {
-        "mape": 10.54,
-        "accuracy": 89.46,
-        "status": "OPTIMAL (MAPE 10-15%)",
-        "note": "Akurasi 89.46% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 3908,
-        "rmse": 4446,
-        "r2": 0.5419
+        "mape": 7.47,
+        "accuracy": 92.53,
+        "status": "BAIK (MAPE <= 10%)",
+        "note": "Akurasi 92.53% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "mae": 2759,
+        "rmse": 3234,
+        "r2": 0.7576
       },
       "audit": {
         "total_days": 715,
@@ -27109,15 +27109,15 @@
         "model_15_mape": 14.24,
         "ensemble_prediction": 710104,
         "ensemble_mape": 11.12,
-        "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 778708
+        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "forecast_2026_2027": 796477
       },
       "summary": {
-        "forecast_total": 1668608,
-        "forecast_average": 32089,
-        "peak_date": "2027-01-02",
-        "peak_value": 48152,
-        "nataru_total": 778708
+        "forecast_total": 1686377,
+        "forecast_average": 32430,
+        "peak_date": "2027-01-03",
+        "peak_value": 50122,
+        "nataru_total": 796477
       },
       "history": [
         {
@@ -35331,7 +35331,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 29093,
+          "value": 30126,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -35342,7 +35342,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 33400,
+          "value": 33664,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -35353,7 +35353,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 36923,
+          "value": 37292,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -35364,7 +35364,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 42107,
+          "value": 46223,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -35375,7 +35375,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 34336,
+          "value": 35915,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -35386,7 +35386,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 36457,
+          "value": 35285,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -35397,7 +35397,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 33468,
+          "value": 34408,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -35408,7 +35408,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 39987,
+          "value": 39364,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -35419,7 +35419,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 34018,
+          "value": 37016,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -35430,7 +35430,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 42092,
+          "value": 41748,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -35441,7 +35441,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 46380,
+          "value": 49080,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -35452,7 +35452,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 34537,
+          "value": 36731,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -35463,7 +35463,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 34632,
+          "value": 35097,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -35474,7 +35474,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 33510,
+          "value": 34318,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -35485,7 +35485,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 26609,
+          "value": 28889,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -35496,7 +35496,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 31874,
+          "value": 35947,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -35507,7 +35507,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 48152,
+          "value": 44092,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -35518,7 +35518,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 46362,
+          "value": 50122,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -35529,7 +35529,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 33471,
+          "value": 35367,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -35540,7 +35540,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 47396,
+          "value": 41320,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -35551,7 +35551,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 33904,
+          "value": 34473,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -35566,189 +35566,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 30711,
-          "predicted": 24812,
-          "absolute_error": 5899,
-          "ape": 19.21
+          "predicted": 27258,
+          "absolute_error": 3453,
+          "ape": 11.24
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 31596,
-          "predicted": 28605,
-          "absolute_error": 2991,
-          "ape": 9.47
+          "predicted": 29873,
+          "absolute_error": 1723,
+          "ape": 5.45
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 33722,
-          "predicted": 29369,
-          "absolute_error": 4353,
-          "ape": 12.91
+          "predicted": 31559,
+          "absolute_error": 2163,
+          "ape": 6.41
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 36061,
-          "predicted": 34119,
-          "absolute_error": 1942,
-          "ape": 5.39
+          "predicted": 35716,
+          "absolute_error": 345,
+          "ape": 0.96
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 45310,
-          "predicted": 42324,
-          "absolute_error": 2986,
-          "ape": 6.59
+          "predicted": 46017,
+          "absolute_error": 707,
+          "ape": 1.56
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 36265,
-          "predicted": 29742,
-          "absolute_error": 6523,
-          "ape": 17.99
+          "predicted": 33586,
+          "absolute_error": 2679,
+          "ape": 7.39
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 34739,
-          "predicted": 28227,
-          "absolute_error": 6512,
-          "ape": 18.75
+          "predicted": 30167,
+          "absolute_error": 4572,
+          "ape": 13.16
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 34824,
-          "predicted": 31901,
-          "absolute_error": 2923,
-          "ape": 8.39
+          "predicted": 32906,
+          "absolute_error": 1918,
+          "ape": 5.51
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 32048,
-          "predicted": 32898,
-          "absolute_error": 850,
-          "ape": 2.65
+          "predicted": 34609,
+          "absolute_error": 2561,
+          "ape": 7.99
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 36333,
-          "predicted": 34168,
-          "absolute_error": 2165,
-          "ape": 5.96
+          "predicted": 36871,
+          "absolute_error": 538,
+          "ape": 1.48
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 42534,
-          "predicted": 38334,
-          "absolute_error": 4200,
-          "ape": 9.87
+          "predicted": 38920,
+          "absolute_error": 3614,
+          "ape": 8.5
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 52824,
-          "predicted": 44948,
-          "absolute_error": 7876,
-          "ape": 14.91
+          "predicted": 47462,
+          "absolute_error": 5362,
+          "ape": 10.15
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 38271,
-          "predicted": 31146,
-          "absolute_error": 7125,
-          "ape": 18.62
+          "predicted": 34282,
+          "absolute_error": 3989,
+          "ape": 10.42
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 34346,
-          "predicted": 30648,
-          "absolute_error": 3698,
-          "ape": 10.77
+          "predicted": 31388,
+          "absolute_error": 2958,
+          "ape": 8.61
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 26104,
-          "predicted": 29595,
-          "absolute_error": 3491,
-          "ape": 13.37
+          "predicted": 30930,
+          "absolute_error": 4826,
+          "ape": 18.49
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 37311,
-          "predicted": 30118,
-          "absolute_error": 7193,
-          "ape": 19.28
+          "predicted": 32201,
+          "absolute_error": 5110,
+          "ape": 13.7
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 38892,
-          "predicted": 35944,
-          "absolute_error": 2948,
-          "ape": 7.58
+          "predicted": 35858,
+          "absolute_error": 3034,
+          "ape": 7.8
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 44205,
-          "predicted": 42431,
-          "absolute_error": 1774,
-          "ape": 4.01
+          "predicted": 39205,
+          "absolute_error": 5000,
+          "ape": 11.31
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 51392,
-          "predicted": 47130,
-          "absolute_error": 4262,
-          "ape": 8.29
+          "predicted": 48106,
+          "absolute_error": 3286,
+          "ape": 6.39
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 34621,
-          "predicted": 33572,
-          "absolute_error": 1049,
-          "ape": 3.03
+          "predicted": 34527,
+          "absolute_error": 94,
+          "ape": 0.27
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 30213,
-          "predicted": 28899,
-          "absolute_error": 1314,
-          "ape": 4.35
+          "predicted": 30209,
+          "absolute_error": 4,
+          "ape": 0.01
         }
       ],
       "nataru_daily_comparison": [
@@ -35764,9 +35764,9 @@
           "model_16_ape": 11.67,
           "model_15": 27273,
           "model_15_ape": 11.19,
-          "ensemble": 24509,
-          "ensemble_ape": 20.19,
-          "best_model": "E26"
+          "ensemble": 27258,
+          "ensemble_ape": 11.24,
+          "best_model": "G3"
         },
         {
           "label": "H-7",
@@ -35780,9 +35780,9 @@
           "model_16_ape": 18.01,
           "model_15": 27849,
           "model_15_ape": 11.86,
-          "ensemble": 28869,
-          "ensemble_ape": 8.63,
-          "best_model": "E26"
+          "ensemble": 29873,
+          "ensemble_ape": 5.45,
+          "best_model": "G3"
         },
         {
           "label": "H-6",
@@ -35796,9 +35796,9 @@
           "model_16_ape": 12.6,
           "model_15": 29228,
           "model_15_ape": 13.33,
-          "ensemble": 29640,
-          "ensemble_ape": 12.1,
-          "best_model": "E26"
+          "ensemble": 31559,
+          "ensemble_ape": 6.41,
+          "best_model": "G3"
         },
         {
           "label": "H-5",
@@ -35812,9 +35812,9 @@
           "model_16_ape": 16.13,
           "model_15": 31885,
           "model_15_ape": 11.58,
-          "ensemble": 34505,
-          "ensemble_ape": 4.31,
-          "best_model": "E26"
+          "ensemble": 35716,
+          "ensemble_ape": 0.96,
+          "best_model": "G3"
         },
         {
           "label": "H-4",
@@ -35828,9 +35828,9 @@
           "model_16_ape": 12.85,
           "model_15": 41360,
           "model_15_ape": 8.72,
-          "ensemble": 42311,
-          "ensemble_ape": 6.62,
-          "best_model": "E26"
+          "ensemble": 46017,
+          "ensemble_ape": 1.56,
+          "best_model": "G3"
         },
         {
           "label": "H-3",
@@ -35844,9 +35844,9 @@
           "model_16_ape": 15.75,
           "model_15": 30513,
           "model_15_ape": 15.86,
-          "ensemble": 29499,
-          "ensemble_ape": 18.66,
-          "best_model": "E26"
+          "ensemble": 33586,
+          "ensemble_ape": 7.39,
+          "best_model": "G3"
         },
         {
           "label": "H-2",
@@ -35860,9 +35860,9 @@
           "model_16_ape": 25.51,
           "model_15": 27734,
           "model_15_ape": 20.16,
-          "ensemble": 29245,
-          "ensemble_ape": 15.82,
-          "best_model": "E26"
+          "ensemble": 30167,
+          "ensemble_ape": 13.16,
+          "best_model": "G3"
         },
         {
           "label": "H-1 (Puncak)",
@@ -35876,9 +35876,9 @@
           "model_16_ape": 20.76,
           "model_15": 28304,
           "model_15_ape": 18.72,
-          "ensemble": 31765,
-          "ensemble_ape": 8.78,
-          "best_model": "E26"
+          "ensemble": 32906,
+          "ensemble_ape": 5.51,
+          "best_model": "G3"
         },
         {
           "label": "Hari Natal",
@@ -35892,9 +35892,9 @@
           "model_16_ape": 0.14,
           "model_15": 29967,
           "model_15_ape": 6.49,
-          "ensemble": 34980,
-          "ensemble_ape": 9.15,
-          "best_model": "E26"
+          "ensemble": 34609,
+          "ensemble_ape": 7.99,
+          "best_model": "G3"
         },
         {
           "label": "H+1",
@@ -35908,9 +35908,9 @@
           "model_16_ape": 1.76,
           "model_15": 30469,
           "model_15_ape": 16.14,
-          "ensemble": 34510,
-          "ensemble_ape": 5.02,
-          "best_model": "E26"
+          "ensemble": 36871,
+          "ensemble_ape": 1.48,
+          "best_model": "G3"
         },
         {
           "label": "H+2",
@@ -35924,9 +35924,9 @@
           "model_16_ape": 12.68,
           "model_15": 32716,
           "model_15_ape": 23.08,
-          "ensemble": 37328,
-          "ensemble_ape": 12.24,
-          "best_model": "E26"
+          "ensemble": 38920,
+          "ensemble_ape": 8.5,
+          "best_model": "G3"
         },
         {
           "label": "H+3",
@@ -35940,9 +35940,9 @@
           "model_16_ape": 14.03,
           "model_15": 42050,
           "model_15_ape": 20.4,
-          "ensemble": 46251,
-          "ensemble_ape": 12.44,
-          "best_model": "E26"
+          "ensemble": 47462,
+          "ensemble_ape": 10.15,
+          "best_model": "G3"
         },
         {
           "label": "H+4",
@@ -35956,9 +35956,9 @@
           "model_16_ape": 25.61,
           "model_15": 30468,
           "model_15_ape": 20.39,
-          "ensemble": 31325,
-          "ensemble_ape": 18.15,
-          "best_model": "E26"
+          "ensemble": 34282,
+          "ensemble_ape": 10.42,
+          "best_model": "G3"
         },
         {
           "label": "H+5",
@@ -35972,9 +35972,9 @@
           "model_16_ape": 25.18,
           "model_15": 28383,
           "model_15_ape": 17.36,
-          "ensemble": 29566,
-          "ensemble_ape": 13.92,
-          "best_model": "E26"
+          "ensemble": 31388,
+          "ensemble_ape": 8.61,
+          "best_model": "G3"
         },
         {
           "label": "Mlm Thn Baru",
@@ -35988,9 +35988,9 @@
           "model_16_ape": 0.92,
           "model_15": 28617,
           "model_15_ape": 9.63,
-          "ensemble": 30170,
-          "ensemble_ape": 15.58,
-          "best_model": "E26"
+          "ensemble": 30930,
+          "ensemble_ape": 18.49,
+          "best_model": "G3"
         },
         {
           "label": "Tahun Baru",
@@ -36004,9 +36004,9 @@
           "model_16_ape": 6.03,
           "model_15": 34370,
           "model_15_ape": 7.88,
-          "ensemble": 30473,
-          "ensemble_ape": 18.33,
-          "best_model": "E26"
+          "ensemble": 32201,
+          "ensemble_ape": 13.7,
+          "best_model": "G3"
         },
         {
           "label": "H+8",
@@ -36020,9 +36020,9 @@
           "model_16_ape": 10.96,
           "model_15": 33276,
           "model_15_ape": 14.44,
-          "ensemble": 35904,
-          "ensemble_ape": 7.68,
-          "best_model": "E26"
+          "ensemble": 35858,
+          "ensemble_ape": 7.8,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 1",
@@ -36036,9 +36036,9 @@
           "model_16_ape": 10.4,
           "model_15": 34400,
           "model_15_ape": 22.18,
-          "ensemble": 40551,
-          "ensemble_ape": 8.27,
-          "best_model": "E26"
+          "ensemble": 39205,
+          "ensemble_ape": 11.31,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 2",
@@ -36052,9 +36052,9 @@
           "model_16_ape": 19.23,
           "model_15": 41542,
           "model_15_ape": 19.17,
-          "ensemble": 46430,
-          "ensemble_ape": 9.66,
-          "best_model": "E26"
+          "ensemble": 48106,
+          "ensemble_ape": 6.39,
+          "best_model": "G3"
         },
         {
           "label": "H+11",
@@ -36068,9 +36068,9 @@
           "model_16_ape": 0.22,
           "model_15": 31125,
           "model_15_ape": 10.1,
-          "ensemble": 33654,
-          "ensemble_ape": 2.79,
-          "best_model": "E26"
+          "ensemble": 34527,
+          "ensemble_ape": 0.27,
+          "best_model": "G3"
         },
         {
           "label": "H+12",
@@ -36084,9 +36084,9 @@
           "model_16_ape": 7.03,
           "model_15": 30098,
           "model_15_ape": 0.38,
-          "ensemble": 28619,
-          "ensemble_ape": 5.28,
-          "best_model": "E26"
+          "ensemble": 30209,
+          "ensemble_ape": 0.01,
+          "best_model": "G3"
         }
       ]
     },
@@ -36095,13 +36095,13 @@
       "name": "GT Ciawi 1",
       "direction": "KELUAR",
       "performance": {
-        "mape": 9.51,
-        "accuracy": 90.49,
-        "status": "SANGAT AKURAT (MAPE < 10%)",
-        "note": "Akurasi 90.49% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 3779,
-        "rmse": 4334,
-        "r2": -0.0266
+        "mape": 6.97,
+        "accuracy": 93.03,
+        "status": "BAIK (MAPE <= 10%)",
+        "note": "Akurasi 93.03% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "mae": 2724,
+        "rmse": 3249,
+        "r2": 0.4231
       },
       "audit": {
         "total_days": 715,
@@ -36121,15 +36121,15 @@
         "model_15_mape": 7.91,
         "ensemble_prediction": 736869,
         "ensemble_mape": 9.6,
-        "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 790183
+        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "forecast_2026_2027": 804801
       },
       "summary": {
-        "forecast_total": 1880626,
-        "forecast_average": 36166,
-        "peak_date": "2026-11-28",
-        "peak_value": 43970,
-        "nataru_total": 790183
+        "forecast_total": 1895244,
+        "forecast_average": 36447,
+        "peak_date": "2026-12-19",
+        "peak_value": 47425,
+        "nataru_total": 804801
       },
       "history": [
         {
@@ -44343,7 +44343,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 35210,
+          "value": 36067,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -44354,7 +44354,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 35307,
+          "value": 39637,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -44365,7 +44365,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 40909,
+          "value": 47425,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -44376,7 +44376,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 35125,
+          "value": 35936,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -44387,7 +44387,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 35599,
+          "value": 35317,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -44398,7 +44398,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 37329,
+          "value": 36450,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -44409,7 +44409,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 37320,
+          "value": 38418,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -44420,7 +44420,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 41183,
+          "value": 40894,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -44431,7 +44431,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 41706,
+          "value": 42285,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -44442,7 +44442,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 43891,
+          "value": 46603,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -44453,7 +44453,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 39616,
+          "value": 36690,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -44464,7 +44464,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 35885,
+          "value": 36415,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -44475,7 +44475,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 37094,
+          "value": 37184,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -44486,7 +44486,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 37106,
+          "value": 37561,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -44497,7 +44497,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 37529,
+          "value": 37402,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -44508,7 +44508,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 35890,
+          "value": 37625,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -44519,7 +44519,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 39150,
+          "value": 44561,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -44530,7 +44530,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 38926,
+          "value": 35363,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -44541,7 +44541,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 38115,
+          "value": 36713,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -44552,7 +44552,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 33200,
+          "value": 32605,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -44563,7 +44563,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 34093,
+          "value": 33650,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -44578,189 +44578,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 35188,
-          "predicted": 32744,
-          "absolute_error": 2444,
-          "ape": 6.95
+          "predicted": 33722,
+          "absolute_error": 1466,
+          "ape": 4.17
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 37364,
-          "predicted": 31048,
-          "absolute_error": 6316,
-          "ape": 16.9
+          "predicted": 32944,
+          "absolute_error": 4420,
+          "ape": 11.83
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 41931,
-          "predicted": 36454,
-          "absolute_error": 5477,
-          "ape": 13.06
+          "predicted": 38834,
+          "absolute_error": 3097,
+          "ape": 7.39
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 47640,
-          "predicted": 40334,
-          "absolute_error": 7306,
-          "ape": 15.34
+          "predicted": 42388,
+          "absolute_error": 5252,
+          "ape": 11.02
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 32400,
-          "predicted": 31630,
-          "absolute_error": 770,
-          "ape": 2.38
+          "predicted": 32141,
+          "absolute_error": 259,
+          "ape": 0.8
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 38387,
-          "predicted": 33534,
-          "absolute_error": 4853,
-          "ape": 12.64
+          "predicted": 35390,
+          "absolute_error": 2997,
+          "ape": 7.81
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 37884,
-          "predicted": 33722,
-          "absolute_error": 4162,
-          "ape": 10.99
+          "predicted": 34261,
+          "absolute_error": 3623,
+          "ape": 9.56
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 42282,
-          "predicted": 36458,
-          "absolute_error": 5824,
-          "ape": 13.77
+          "predicted": 37259,
+          "absolute_error": 5023,
+          "ape": 11.88
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 40185,
-          "predicted": 38203,
-          "absolute_error": 1982,
-          "ape": 4.93
+          "predicted": 38472,
+          "absolute_error": 1713,
+          "ape": 4.26
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 43113,
-          "predicted": 35831,
-          "absolute_error": 7282,
-          "ape": 16.89
+          "predicted": 38982,
+          "absolute_error": 4131,
+          "ape": 9.58
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 43241,
-          "predicted": 39907,
-          "absolute_error": 3334,
-          "ape": 7.71
+          "predicted": 43919,
+          "absolute_error": 678,
+          "ape": 1.57
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 33840,
-          "predicted": 31060,
-          "absolute_error": 2780,
-          "ape": 8.22
+          "predicted": 32264,
+          "absolute_error": 1576,
+          "ape": 4.66
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 37823,
-          "predicted": 33216,
-          "absolute_error": 4607,
-          "ape": 12.18
+          "predicted": 34694,
+          "absolute_error": 3129,
+          "ape": 8.27
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 41473,
-          "predicted": 34421,
-          "absolute_error": 7052,
-          "ape": 17.0
+          "predicted": 34414,
+          "absolute_error": 7059,
+          "ape": 17.02
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 37189,
-          "predicted": 35512,
-          "absolute_error": 1677,
-          "ape": 4.51
+          "predicted": 33971,
+          "absolute_error": 3218,
+          "ape": 8.65
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 32709,
-          "predicted": 34638,
-          "absolute_error": 1929,
-          "ape": 5.9
+          "predicted": 35660,
+          "absolute_error": 2951,
+          "ape": 9.02
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 38754,
-          "predicted": 35862,
-          "absolute_error": 2892,
-          "ape": 7.46
+          "predicted": 39178,
+          "absolute_error": 424,
+          "ape": 1.09
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 43074,
-          "predicted": 38496,
-          "absolute_error": 4578,
-          "ape": 10.63
+          "predicted": 41503,
+          "absolute_error": 1571,
+          "ape": 3.65
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 32798,
-          "predicted": 33282,
-          "absolute_error": 484,
-          "ape": 1.48
+          "predicted": 32619,
+          "absolute_error": 179,
+          "ape": 0.55
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 32518,
-          "predicted": 33834,
-          "absolute_error": 1316,
-          "ape": 4.05
+          "predicted": 35525,
+          "absolute_error": 3007,
+          "ape": 9.25
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 33615,
-          "predicted": 35912,
-          "absolute_error": 2297,
-          "ape": 6.83
+          "predicted": 35058,
+          "absolute_error": 1443,
+          "ape": 4.29
         }
       ],
       "nataru_daily_comparison": [
@@ -44776,9 +44776,9 @@
           "model_16_ape": 10.84,
           "model_15": 33089,
           "model_15_ape": 5.97,
-          "ensemble": 32822,
-          "ensemble_ape": 6.72,
-          "best_model": "E26"
+          "ensemble": 33722,
+          "ensemble_ape": 4.17,
+          "best_model": "G3"
         },
         {
           "label": "H-7",
@@ -44792,9 +44792,9 @@
           "model_16_ape": 9.25,
           "model_15": 33620,
           "model_15_ape": 10.02,
-          "ensemble": 31316,
-          "ensemble_ape": 16.19,
-          "best_model": "E26"
+          "ensemble": 32944,
+          "ensemble_ape": 11.83,
+          "best_model": "G3"
         },
         {
           "label": "H-6",
@@ -44808,9 +44808,9 @@
           "model_16_ape": 16.33,
           "model_15": 39113,
           "model_15_ape": 6.72,
-          "ensemble": 36618,
-          "ensemble_ape": 12.67,
-          "best_model": "E26"
+          "ensemble": 38834,
+          "ensemble_ape": 7.39,
+          "best_model": "G3"
         },
         {
           "label": "H-5",
@@ -44824,9 +44824,9 @@
           "model_16_ape": 11.65,
           "model_15": 45043,
           "model_15_ape": 5.45,
-          "ensemble": 39713,
-          "ensemble_ape": 16.64,
-          "best_model": "E26"
+          "ensemble": 42388,
+          "ensemble_ape": 11.02,
+          "best_model": "G3"
         },
         {
           "label": "H-4",
@@ -44840,9 +44840,9 @@
           "model_16_ape": 10.32,
           "model_15": 31413,
           "model_15_ape": 3.05,
-          "ensemble": 32079,
-          "ensemble_ape": 0.99,
-          "best_model": "E26"
+          "ensemble": 32141,
+          "ensemble_ape": 0.8,
+          "best_model": "G3"
         },
         {
           "label": "H-3",
@@ -44856,9 +44856,9 @@
           "model_16_ape": 10.87,
           "model_15": 32345,
           "model_15_ape": 15.74,
-          "ensemble": 32749,
-          "ensemble_ape": 14.69,
-          "best_model": "E26"
+          "ensemble": 35390,
+          "ensemble_ape": 7.81,
+          "best_model": "G3"
         },
         {
           "label": "H-2",
@@ -44872,9 +44872,9 @@
           "model_16_ape": 12.69,
           "model_15": 32372,
           "model_15_ape": 14.55,
-          "ensemble": 34003,
-          "ensemble_ape": 10.24,
-          "best_model": "E26"
+          "ensemble": 34261,
+          "ensemble_ape": 9.56,
+          "best_model": "G3"
         },
         {
           "label": "H-1 (Puncak)",
@@ -44888,9 +44888,9 @@
           "model_16_ape": 23.46,
           "model_15": 33551,
           "model_15_ape": 20.65,
-          "ensemble": 35867,
-          "ensemble_ape": 15.17,
-          "best_model": "E26"
+          "ensemble": 37259,
+          "ensemble_ape": 11.88,
+          "best_model": "G3"
         },
         {
           "label": "Hari Natal",
@@ -44904,9 +44904,9 @@
           "model_16_ape": 6.64,
           "model_15": 36268,
           "model_15_ape": 9.75,
-          "ensemble": 38752,
-          "ensemble_ape": 3.57,
-          "best_model": "E26"
+          "ensemble": 38472,
+          "ensemble_ape": 4.26,
+          "best_model": "G3"
         },
         {
           "label": "H+1",
@@ -44920,9 +44920,9 @@
           "model_16_ape": 13.65,
           "model_15": 39787,
           "model_15_ape": 7.71,
-          "ensemble": 35369,
-          "ensemble_ape": 17.96,
-          "best_model": "E26"
+          "ensemble": 38982,
+          "ensemble_ape": 9.58,
+          "best_model": "G3"
         },
         {
           "label": "H+2",
@@ -44936,9 +44936,9 @@
           "model_16_ape": 0.5,
           "model_15": 43153,
           "model_15_ape": 0.2,
-          "ensemble": 40096,
-          "ensemble_ape": 7.27,
-          "best_model": "E26"
+          "ensemble": 43919,
+          "ensemble_ape": 1.57,
+          "best_model": "G3"
         },
         {
           "label": "H+3",
@@ -44952,9 +44952,9 @@
           "model_16_ape": 0.31,
           "model_15": 31657,
           "model_15_ape": 6.45,
-          "ensemble": 31351,
-          "ensemble_ape": 7.36,
-          "best_model": "E26"
+          "ensemble": 32264,
+          "ensemble_ape": 4.66,
+          "best_model": "G3"
         },
         {
           "label": "H+4",
@@ -44968,9 +44968,9 @@
           "model_16_ape": 15.95,
           "model_15": 33682,
           "model_15_ape": 10.95,
-          "ensemble": 33787,
-          "ensemble_ape": 10.67,
-          "best_model": "E26"
+          "ensemble": 34694,
+          "ensemble_ape": 8.27,
+          "best_model": "G3"
         },
         {
           "label": "H+5",
@@ -44984,9 +44984,9 @@
           "model_16_ape": 27.87,
           "model_15": 32680,
           "model_15_ape": 21.2,
-          "ensemble": 33595,
-          "ensemble_ape": 19.0,
-          "best_model": "E26"
+          "ensemble": 34414,
+          "ensemble_ape": 17.02,
+          "best_model": "G3"
         },
         {
           "label": "Mlm Thn Baru",
@@ -45000,9 +45000,9 @@
           "model_16_ape": 18.0,
           "model_15": 33372,
           "model_15_ape": 10.26,
-          "ensemble": 35238,
-          "ensemble_ape": 5.25,
-          "best_model": "E26"
+          "ensemble": 33971,
+          "ensemble_ape": 8.65,
+          "best_model": "G3"
         },
         {
           "label": "Tahun Baru",
@@ -45016,9 +45016,9 @@
           "model_16_ape": 9.66,
           "model_15": 33468,
           "model_15_ape": 2.32,
-          "ensemble": 35158,
-          "ensemble_ape": 7.49,
-          "best_model": "E26"
+          "ensemble": 35660,
+          "ensemble_ape": 9.02,
+          "best_model": "G3"
         },
         {
           "label": "H+8",
@@ -45032,9 +45032,9 @@
           "model_16_ape": 11.06,
           "model_15": 38017,
           "model_15_ape": 1.9,
-          "ensemble": 37246,
-          "ensemble_ape": 3.89,
-          "best_model": "E26"
+          "ensemble": 39178,
+          "ensemble_ape": 1.09,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 1",
@@ -45048,9 +45048,9 @@
           "model_16_ape": 1.11,
           "model_15": 43137,
           "model_15_ape": 0.15,
-          "ensemble": 39037,
-          "ensemble_ape": 9.37,
-          "best_model": "E26"
+          "ensemble": 41503,
+          "ensemble_ape": 3.65,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 2",
@@ -45064,9 +45064,9 @@
           "model_16_ape": 1.5,
           "model_15": 31482,
           "model_15_ape": 4.01,
-          "ensemble": 31667,
-          "ensemble_ape": 3.45,
-          "best_model": "E26"
+          "ensemble": 32619,
+          "ensemble_ape": 0.55,
+          "best_model": "G3"
         },
         {
           "label": "H+11",
@@ -45080,9 +45080,9 @@
           "model_16_ape": 2.22,
           "model_15": 30261,
           "model_15_ape": 6.94,
-          "ensemble": 34611,
-          "ensemble_ape": 6.44,
-          "best_model": "E26"
+          "ensemble": 35525,
+          "ensemble_ape": 9.25,
+          "best_model": "G3"
         },
         {
           "label": "H+12",
@@ -45096,9 +45096,9 @@
           "model_16_ape": 8.29,
           "model_15": 32916,
           "model_15_ape": 2.08,
-          "ensemble": 35796,
-          "ensemble_ape": 6.49,
-          "best_model": "E26"
+          "ensemble": 35058,
+          "ensemble_ape": 4.29,
+          "best_model": "G3"
         }
       ]
     },
@@ -45107,13 +45107,13 @@
       "name": "GT Ciawi 2",
       "direction": "MASUK",
       "performance": {
-        "mape": 8.6,
-        "accuracy": 91.4,
-        "status": "SANGAT AKURAT (MAPE < 10%)",
-        "note": "Akurasi 91.40% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 3275,
-        "rmse": 3819,
-        "r2": 0.3968
+        "mape": 6.69,
+        "accuracy": 93.31,
+        "status": "BAIK (MAPE <= 10%)",
+        "note": "Akurasi 93.31% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "mae": 2512,
+        "rmse": 2993,
+        "r2": 0.6295
       },
       "audit": {
         "total_days": 715,
@@ -45133,15 +45133,15 @@
         "model_15_mape": 12.43,
         "ensemble_prediction": 756561,
         "ensemble_mape": 8.83,
-        "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 792321
+        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "forecast_2026_2027": 831170
       },
       "summary": {
-        "forecast_total": 1830380,
-        "forecast_average": 35200,
-        "peak_date": "2026-12-27",
-        "peak_value": 46795,
-        "nataru_total": 792321
+        "forecast_total": 1869229,
+        "forecast_average": 35947,
+        "peak_date": "2027-01-03",
+        "peak_value": 49991,
+        "nataru_total": 831170
       },
       "history": [
         {
@@ -53355,7 +53355,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 32472,
+          "value": 35513,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -53366,7 +53366,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 34826,
+          "value": 37370,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -53377,7 +53377,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 38955,
+          "value": 41612,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -53388,7 +53388,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 41337,
+          "value": 45988,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -53399,7 +53399,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 33857,
+          "value": 36081,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -53410,7 +53410,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 38599,
+          "value": 37429,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -53421,7 +53421,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 35901,
+          "value": 37353,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -53432,7 +53432,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 40219,
+          "value": 41777,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -53443,7 +53443,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 36801,
+          "value": 38555,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -53454,7 +53454,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 40805,
+          "value": 43551,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -53465,7 +53465,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 46795,
+          "value": 48604,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -53476,7 +53476,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 35309,
+          "value": 37329,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -53487,7 +53487,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 36302,
+          "value": 37048,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -53498,7 +53498,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 36945,
+          "value": 37344,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -53509,7 +53509,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 28156,
+          "value": 31250,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -53520,7 +53520,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 33893,
+          "value": 37501,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -53531,7 +53531,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 44018,
+          "value": 45302,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -53542,7 +53542,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 46533,
+          "value": 49991,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -53553,7 +53553,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 35943,
+          "value": 37468,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -53564,7 +53564,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 40768,
+          "value": 38926,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -53575,7 +53575,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 33887,
+          "value": 35178,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -53590,189 +53590,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 35436,
-          "predicted": 29823,
-          "absolute_error": 5613,
-          "ape": 15.84
+          "predicted": 31850,
+          "absolute_error": 3586,
+          "ape": 10.12
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 36239,
-          "predicted": 33731,
-          "absolute_error": 2508,
-          "ape": 6.92
+          "predicted": 34743,
+          "absolute_error": 1496,
+          "ape": 4.13
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 35430,
-          "predicted": 35729,
-          "absolute_error": 299,
-          "ape": 0.84
+          "predicted": 36425,
+          "absolute_error": 995,
+          "ape": 2.81
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 39683,
-          "predicted": 36549,
-          "absolute_error": 3134,
-          "ape": 7.9
+          "predicted": 38714,
+          "absolute_error": 969,
+          "ape": 2.44
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 44281,
-          "predicted": 43295,
-          "absolute_error": 986,
-          "ape": 2.23
+          "predicted": 43907,
+          "absolute_error": 374,
+          "ape": 0.84
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 38087,
-          "predicted": 34011,
-          "absolute_error": 4076,
-          "ape": 10.7
+          "predicted": 35671,
+          "absolute_error": 2416,
+          "ape": 6.34
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 37405,
-          "predicted": 33662,
-          "absolute_error": 3743,
-          "ape": 10.01
+          "predicted": 34254,
+          "absolute_error": 3151,
+          "ape": 8.42
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 37299,
-          "predicted": 34268,
-          "absolute_error": 3031,
-          "ape": 8.13
+          "predicted": 35654,
+          "absolute_error": 1645,
+          "ape": 4.41
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 35669,
-          "predicted": 36604,
-          "absolute_error": 935,
-          "ape": 2.62
+          "predicted": 37386,
+          "absolute_error": 1717,
+          "ape": 4.81
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 40161,
-          "predicted": 36444,
-          "absolute_error": 3717,
-          "ape": 9.26
+          "predicted": 38583,
+          "absolute_error": 1578,
+          "ape": 3.93
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 43964,
-          "predicted": 40300,
-          "absolute_error": 3664,
-          "ape": 8.33
+          "predicted": 41461,
+          "absolute_error": 2503,
+          "ape": 5.69
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 45192,
-          "predicted": 43516,
-          "absolute_error": 1676,
-          "ape": 3.71
+          "predicted": 43622,
+          "absolute_error": 1570,
+          "ape": 3.47
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 38363,
-          "predicted": 33217,
-          "absolute_error": 5146,
-          "ape": 13.41
+          "predicted": 35274,
+          "absolute_error": 3089,
+          "ape": 8.05
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 36913,
-          "predicted": 32958,
-          "absolute_error": 3955,
-          "ape": 10.71
+          "predicted": 33863,
+          "absolute_error": 3050,
+          "ape": 8.26
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 26678,
-          "predicted": 32100,
-          "absolute_error": 5422,
-          "ape": 20.32
+          "predicted": 32781,
+          "absolute_error": 6103,
+          "ape": 22.88
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 43491,
-          "predicted": 34307,
-          "absolute_error": 9184,
-          "ape": 21.12
+          "predicted": 36406,
+          "absolute_error": 7085,
+          "ape": 16.29
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 42310,
-          "predicted": 38540,
-          "absolute_error": 3770,
-          "ape": 8.91
+          "predicted": 38200,
+          "absolute_error": 4110,
+          "ape": 9.71
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 44858,
-          "predicted": 42143,
-          "absolute_error": 2715,
-          "ape": 6.05
+          "predicted": 41989,
+          "absolute_error": 2869,
+          "ape": 6.4
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 48399,
-          "predicted": 46484,
-          "absolute_error": 1915,
-          "ape": 3.96
+          "predicted": 46472,
+          "absolute_error": 1927,
+          "ape": 3.98
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 33591,
-          "predicted": 34832,
-          "absolute_error": 1241,
-          "ape": 3.69
+          "predicted": 35046,
+          "absolute_error": 1455,
+          "ape": 4.33
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 33986,
-          "predicted": 31938,
-          "absolute_error": 2048,
-          "ape": 6.03
+          "predicted": 32931,
+          "absolute_error": 1055,
+          "ape": 3.1
         }
       ],
       "nataru_daily_comparison": [
@@ -53788,9 +53788,9 @@
           "model_16_ape": 13.56,
           "model_15": 30911,
           "model_15_ape": 12.77,
-          "ensemble": 31303,
-          "ensemble_ape": 11.66,
-          "best_model": "E26"
+          "ensemble": 31850,
+          "ensemble_ape": 10.12,
+          "best_model": "G3"
         },
         {
           "label": "H-7",
@@ -53804,9 +53804,9 @@
           "model_16_ape": 15.34,
           "model_15": 31898,
           "model_15_ape": 11.98,
-          "ensemble": 33370,
-          "ensemble_ape": 7.92,
-          "best_model": "E26"
+          "ensemble": 34743,
+          "ensemble_ape": 4.13,
+          "best_model": "G3"
         },
         {
           "label": "H-6",
@@ -53820,9 +53820,9 @@
           "model_16_ape": 9.62,
           "model_15": 32728,
           "model_15_ape": 7.63,
-          "ensemble": 34996,
-          "ensemble_ape": 1.22,
-          "best_model": "E26"
+          "ensemble": 36425,
+          "ensemble_ape": 2.81,
+          "best_model": "G3"
         },
         {
           "label": "H-5",
@@ -53836,9 +53836,9 @@
           "model_16_ape": 13.3,
           "model_15": 36173,
           "model_15_ape": 8.85,
-          "ensemble": 37759,
-          "ensemble_ape": 4.85,
-          "best_model": "E26"
+          "ensemble": 38714,
+          "ensemble_ape": 2.44,
+          "best_model": "G3"
         },
         {
           "label": "H-4",
@@ -53852,9 +53852,9 @@
           "model_16_ape": 15.26,
           "model_15": 42601,
           "model_15_ape": 3.79,
-          "ensemble": 43164,
-          "ensemble_ape": 2.52,
-          "best_model": "E26"
+          "ensemble": 43907,
+          "ensemble_ape": 0.84,
+          "best_model": "G3"
         },
         {
           "label": "H-3",
@@ -53868,9 +53868,9 @@
           "model_16_ape": 16.22,
           "model_15": 32108,
           "model_15_ape": 15.7,
-          "ensemble": 33769,
-          "ensemble_ape": 11.34,
-          "best_model": "E26"
+          "ensemble": 35671,
+          "ensemble_ape": 6.34,
+          "best_model": "G3"
         },
         {
           "label": "H-2",
@@ -53884,9 +53884,9 @@
           "model_16_ape": 20.25,
           "model_15": 30949,
           "model_15_ape": 17.26,
-          "ensemble": 34385,
-          "ensemble_ape": 8.07,
-          "best_model": "E26"
+          "ensemble": 34254,
+          "ensemble_ape": 8.42,
+          "best_model": "G3"
         },
         {
           "label": "H-1 (Puncak)",
@@ -53900,9 +53900,9 @@
           "model_16_ape": 19.22,
           "model_15": 32138,
           "model_15_ape": 13.84,
-          "ensemble": 33640,
-          "ensemble_ape": 9.81,
-          "best_model": "E26"
+          "ensemble": 35654,
+          "ensemble_ape": 4.41,
+          "best_model": "G3"
         },
         {
           "label": "Hari Natal",
@@ -53916,9 +53916,9 @@
           "model_16_ape": 0.36,
           "model_15": 33735,
           "model_15_ape": 5.42,
-          "ensemble": 35456,
-          "ensemble_ape": 0.6,
-          "best_model": "E26"
+          "ensemble": 37386,
+          "ensemble_ape": 4.81,
+          "best_model": "G3"
         },
         {
           "label": "H+1",
@@ -53932,9 +53932,9 @@
           "model_16_ape": 9.63,
           "model_15": 33999,
           "model_15_ape": 15.34,
-          "ensemble": 35696,
-          "ensemble_ape": 11.12,
-          "best_model": "E26"
+          "ensemble": 38583,
+          "ensemble_ape": 3.93,
+          "best_model": "G3"
         },
         {
           "label": "H+2",
@@ -53948,9 +53948,9 @@
           "model_16_ape": 11.77,
           "model_15": 36403,
           "model_15_ape": 17.2,
-          "ensemble": 40027,
-          "ensemble_ape": 8.96,
-          "best_model": "E26"
+          "ensemble": 41461,
+          "ensemble_ape": 5.69,
+          "best_model": "G3"
         },
         {
           "label": "H+3",
@@ -53964,9 +53964,9 @@
           "model_16_ape": 11.83,
           "model_15": 42831,
           "model_15_ape": 5.22,
-          "ensemble": 42592,
-          "ensemble_ape": 5.75,
-          "best_model": "E26"
+          "ensemble": 43622,
+          "ensemble_ape": 3.47,
+          "best_model": "G3"
         },
         {
           "label": "H+4",
@@ -53980,9 +53980,9 @@
           "model_16_ape": 24.94,
           "model_15": 31490,
           "model_15_ape": 17.92,
-          "ensemble": 32853,
-          "ensemble_ape": 14.36,
-          "best_model": "E26"
+          "ensemble": 35274,
+          "ensemble_ape": 8.05,
+          "best_model": "G3"
         },
         {
           "label": "H+5",
@@ -53996,9 +53996,9 @@
           "model_16_ape": 21.76,
           "model_15": 30990,
           "model_15_ape": 16.05,
-          "ensemble": 32507,
-          "ensemble_ape": 11.94,
-          "best_model": "E26"
+          "ensemble": 33863,
+          "ensemble_ape": 8.26,
+          "best_model": "G3"
         },
         {
           "label": "Mlm Thn Baru",
@@ -54012,9 +54012,9 @@
           "model_16_ape": 13.55,
           "model_15": 31691,
           "model_15_ape": 18.79,
-          "ensemble": 31071,
-          "ensemble_ape": 16.47,
-          "best_model": "E26"
+          "ensemble": 32781,
+          "ensemble_ape": 22.88,
+          "best_model": "G3"
         },
         {
           "label": "Tahun Baru",
@@ -54028,9 +54028,9 @@
           "model_16_ape": 19.02,
           "model_15": 35641,
           "model_15_ape": 18.05,
-          "ensemble": 33305,
-          "ensemble_ape": 23.42,
-          "best_model": "E26"
+          "ensemble": 36406,
+          "ensemble_ape": 16.29,
+          "best_model": "G3"
         },
         {
           "label": "H+8",
@@ -54044,9 +54044,9 @@
           "model_16_ape": 15.24,
           "model_15": 34865,
           "model_15_ape": 17.6,
-          "ensemble": 38518,
-          "ensemble_ape": 8.96,
-          "best_model": "E26"
+          "ensemble": 38200,
+          "ensemble_ape": 9.71,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 1",
@@ -54060,9 +54060,9 @@
           "model_16_ape": 15.57,
           "model_15": 36921,
           "model_15_ape": 17.69,
-          "ensemble": 41072,
-          "ensemble_ape": 8.44,
-          "best_model": "E26"
+          "ensemble": 41989,
+          "ensemble_ape": 6.4,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 2",
@@ -54076,9 +54076,9 @@
           "model_16_ape": 11.0,
           "model_15": 44635,
           "model_15_ape": 7.78,
-          "ensemble": 45087,
-          "ensemble_ape": 6.84,
-          "best_model": "E26"
+          "ensemble": 46472,
+          "ensemble_ape": 3.98,
+          "best_model": "G3"
         },
         {
           "label": "H+11",
@@ -54092,9 +54092,9 @@
           "model_16_ape": 5.34,
           "model_15": 31690,
           "model_15_ape": 5.66,
-          "ensemble": 34701,
-          "ensemble_ape": 3.3,
-          "best_model": "E26"
+          "ensemble": 35046,
+          "ensemble_ape": 4.33,
+          "best_model": "G3"
         },
         {
           "label": "H+12",
@@ -54108,9 +54108,9 @@
           "model_16_ape": 5.34,
           "model_15": 31798,
           "model_15_ape": 6.44,
-          "ensemble": 31291,
-          "ensemble_ape": 7.93,
-          "best_model": "E26"
+          "ensemble": 32931,
+          "ensemble_ape": 3.1,
+          "best_model": "G3"
         }
       ]
     },
@@ -54119,13 +54119,13 @@
       "name": "GT Cikupa 1",
       "direction": "KELUAR",
       "performance": {
-        "mape": 7.85,
-        "accuracy": 92.15,
-        "status": "SANGAT AKURAT (MAPE < 10%)",
-        "note": "Akurasi 92.15% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 3891,
-        "rmse": 4673,
-        "r2": 0.2823
+        "mape": 7.08,
+        "accuracy": 92.92,
+        "status": "BAIK (MAPE <= 10%)",
+        "note": "Akurasi 92.92% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "mae": 3440,
+        "rmse": 4429,
+        "r2": 0.3553
       },
       "audit": {
         "total_days": 715,
@@ -54145,15 +54145,15 @@
         "model_15_mape": 7.87,
         "ensemble_prediction": 1025237,
         "ensemble_mape": 7.22,
-        "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 1049701
+        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "forecast_2026_2027": 1041237
       },
       "summary": {
-        "forecast_total": 2570966,
-        "forecast_average": 49442,
+        "forecast_total": 2562502,
+        "forecast_average": 49279,
         "peak_date": "2026-12-19",
-        "peak_value": 55728,
-        "nataru_total": 1049701
+        "peak_value": 55666,
+        "nataru_total": 1041237
       },
       "history": [
         {
@@ -62367,7 +62367,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 54460,
+          "value": 52627,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -62378,7 +62378,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 55660,
+          "value": 54630,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -62389,7 +62389,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 55728,
+          "value": 55666,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -62400,7 +62400,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 49715,
+          "value": 46729,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -62411,7 +62411,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 51313,
+          "value": 51257,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -62422,7 +62422,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 53763,
+          "value": 53346,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -62433,7 +62433,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 55469,
+          "value": 55136,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -62444,7 +62444,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 53554,
+          "value": 53954,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -62455,7 +62455,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 45370,
+          "value": 46856,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -62466,7 +62466,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 52633,
+          "value": 51618,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -62477,7 +62477,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 48263,
+          "value": 45048,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -62488,7 +62488,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 49845,
+          "value": 49882,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -62499,7 +62499,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 52139,
+          "value": 51236,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -62510,7 +62510,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 52032,
+          "value": 51469,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -62521,7 +62521,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 49405,
+          "value": 49246,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -62532,7 +62532,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 42373,
+          "value": 42600,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -62543,7 +62543,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 43185,
+          "value": 45815,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -62554,7 +62554,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 42963,
+          "value": 41181,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -62565,7 +62565,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 48972,
+          "value": 49742,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -62576,7 +62576,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 44063,
+          "value": 44914,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -62587,7 +62587,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 48796,
+          "value": 48285,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -62602,189 +62602,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 54258,
-          "predicted": 52747,
-          "absolute_error": 1511,
-          "ape": 2.78
+          "predicted": 53052,
+          "absolute_error": 1206,
+          "ape": 2.22
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 54290,
-          "predicted": 52550,
-          "absolute_error": 1740,
-          "ape": 3.21
+          "predicted": 53061,
+          "absolute_error": 1229,
+          "ape": 2.26
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 55609,
-          "predicted": 52379,
-          "absolute_error": 3230,
-          "ape": 5.81
+          "predicted": 53650,
+          "absolute_error": 1959,
+          "ape": 3.52
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 56616,
-          "predicted": 52973,
-          "absolute_error": 3643,
-          "ape": 6.43
+          "predicted": 54419,
+          "absolute_error": 2197,
+          "ape": 3.88
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 44044,
-          "predicted": 42581,
-          "absolute_error": 1463,
-          "ape": 3.32
+          "predicted": 42445,
+          "absolute_error": 1599,
+          "ape": 3.63
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 56172,
-          "predicted": 50771,
-          "absolute_error": 5401,
-          "ape": 9.62
+          "predicted": 51160,
+          "absolute_error": 5012,
+          "ape": 8.92
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 57062,
-          "predicted": 51033,
-          "absolute_error": 6029,
-          "ape": 10.57
+          "predicted": 51781,
+          "absolute_error": 5281,
+          "ape": 9.25
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 59081,
-          "predicted": 51079,
-          "absolute_error": 8002,
-          "ape": 13.54
+          "predicted": 51422,
+          "absolute_error": 7659,
+          "ape": 12.96
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 45009,
-          "predicted": 49708,
-          "absolute_error": 4699,
-          "ape": 10.44
+          "predicted": 50026,
+          "absolute_error": 5017,
+          "ape": 11.15
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 49211,
-          "predicted": 47883,
-          "absolute_error": 1328,
-          "ape": 2.7
+          "predicted": 50400,
+          "absolute_error": 1189,
+          "ape": 2.42
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 53125,
-          "predicted": 47742,
-          "absolute_error": 5383,
-          "ape": 10.13
+          "predicted": 50782,
+          "absolute_error": 2343,
+          "ape": 4.41
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 46173,
-          "predicted": 38211,
-          "absolute_error": 7962,
-          "ape": 17.24
+          "predicted": 39774,
+          "absolute_error": 6399,
+          "ape": 13.86
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 53672,
-          "predicted": 48846,
-          "absolute_error": 4826,
-          "ape": 8.99
+          "predicted": 48948,
+          "absolute_error": 4724,
+          "ape": 8.8
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 52212,
-          "predicted": 49941,
-          "absolute_error": 2271,
-          "ape": 4.35
+          "predicted": 49450,
+          "absolute_error": 2762,
+          "ape": 5.29
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 49254,
-          "predicted": 50077,
-          "absolute_error": 823,
-          "ape": 1.67
+          "predicted": 48799,
+          "absolute_error": 455,
+          "ape": 0.92
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 37690,
-          "predicted": 47633,
-          "absolute_error": 9943,
-          "ape": 26.38
+          "predicted": 48448,
+          "absolute_error": 10758,
+          "ape": 28.54
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 43812,
-          "predicted": 48748,
-          "absolute_error": 4936,
-          "ape": 11.27
+          "predicted": 51017,
+          "absolute_error": 7205,
+          "ape": 16.45
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 50440,
-          "predicted": 46669,
-          "absolute_error": 3771,
-          "ape": 7.48
+          "predicted": 50098,
+          "absolute_error": 342,
+          "ape": 0.68
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 42574,
-          "predicted": 42339,
-          "absolute_error": 235,
-          "ape": 0.55
+          "predicted": 41803,
+          "absolute_error": 771,
+          "ape": 1.81
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 54173,
-          "predicted": 50370,
-          "absolute_error": 3803,
-          "ape": 7.02
+          "predicted": 50382,
+          "absolute_error": 3791,
+          "ape": 7.0
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 51215,
-          "predicted": 51931,
-          "absolute_error": 716,
-          "ape": 1.4
+          "predicted": 51548,
+          "absolute_error": 333,
+          "ape": 0.65
         }
       ],
       "nataru_daily_comparison": [
@@ -62800,9 +62800,9 @@
           "model_16_ape": 0.18,
           "model_15": 53835,
           "model_15_ape": 0.78,
-          "ensemble": 52169,
-          "ensemble_ape": 3.85,
-          "best_model": "E26"
+          "ensemble": 53052,
+          "ensemble_ape": 2.22,
+          "best_model": "G3"
         },
         {
           "label": "H-7",
@@ -62816,9 +62816,9 @@
           "model_16_ape": 1.98,
           "model_15": 54055,
           "model_15_ape": 0.43,
-          "ensemble": 52669,
-          "ensemble_ape": 2.99,
-          "best_model": "E26"
+          "ensemble": 53061,
+          "ensemble_ape": 2.26,
+          "best_model": "G3"
         },
         {
           "label": "H-6",
@@ -62832,9 +62832,9 @@
           "model_16_ape": 1.33,
           "model_15": 56564,
           "model_15_ape": 1.72,
-          "ensemble": 52482,
-          "ensemble_ape": 5.62,
-          "best_model": "E26"
+          "ensemble": 53650,
+          "ensemble_ape": 3.52,
+          "best_model": "G3"
         },
         {
           "label": "H-5",
@@ -62848,9 +62848,9 @@
           "model_16_ape": 1.7,
           "model_15": 56637,
           "model_15_ape": 0.04,
-          "ensemble": 52668,
-          "ensemble_ape": 6.97,
-          "best_model": "E26"
+          "ensemble": 54419,
+          "ensemble_ape": 3.88,
+          "best_model": "G3"
         },
         {
           "label": "H-4",
@@ -62864,9 +62864,9 @@
           "model_16_ape": 0.1,
           "model_15": 42766,
           "model_15_ape": 2.9,
-          "ensemble": 42597,
-          "ensemble_ape": 3.29,
-          "best_model": "E26"
+          "ensemble": 42445,
+          "ensemble_ape": 3.63,
+          "best_model": "G3"
         },
         {
           "label": "H-3",
@@ -62880,9 +62880,9 @@
           "model_16_ape": 9.44,
           "model_15": 51534,
           "model_15_ape": 8.26,
-          "ensemble": 49376,
-          "ensemble_ape": 12.1,
-          "best_model": "E26"
+          "ensemble": 51160,
+          "ensemble_ape": 8.92,
+          "best_model": "G3"
         },
         {
           "label": "H-2",
@@ -62896,9 +62896,9 @@
           "model_16_ape": 6.74,
           "model_15": 51005,
           "model_15_ape": 10.61,
-          "ensemble": 51447,
-          "ensemble_ape": 9.84,
-          "best_model": "E26"
+          "ensemble": 51781,
+          "ensemble_ape": 9.25,
+          "best_model": "G3"
         },
         {
           "label": "H-1 (Puncak)",
@@ -62912,9 +62912,9 @@
           "model_16_ape": 10.91,
           "model_15": 52805,
           "model_15_ape": 10.62,
-          "ensemble": 50113,
-          "ensemble_ape": 15.18,
-          "best_model": "E26"
+          "ensemble": 51422,
+          "ensemble_ape": 12.96,
+          "best_model": "G3"
         },
         {
           "label": "Hari Natal",
@@ -62928,9 +62928,9 @@
           "model_16_ape": 16.19,
           "model_15": 51975,
           "model_15_ape": 15.48,
-          "ensemble": 49456,
-          "ensemble_ape": 9.88,
-          "best_model": "E26"
+          "ensemble": 50026,
+          "ensemble_ape": 11.15,
+          "best_model": "G3"
         },
         {
           "label": "H+1",
@@ -62944,9 +62944,9 @@
           "model_16_ape": 8.14,
           "model_15": 54138,
           "model_15_ape": 10.01,
-          "ensemble": 47684,
-          "ensemble_ape": 3.1,
-          "best_model": "E26"
+          "ensemble": 50400,
+          "ensemble_ape": 2.42,
+          "best_model": "G3"
         },
         {
           "label": "H+2",
@@ -62960,9 +62960,9 @@
           "model_16_ape": 1.31,
           "model_15": 54920,
           "model_15_ape": 3.38,
-          "ensemble": 50159,
-          "ensemble_ape": 5.58,
-          "best_model": "E26"
+          "ensemble": 50782,
+          "ensemble_ape": 4.41,
+          "best_model": "G3"
         },
         {
           "label": "H+3",
@@ -62976,9 +62976,9 @@
           "model_16_ape": 4.71,
           "model_15": 42588,
           "model_15_ape": 7.76,
-          "ensemble": 39958,
-          "ensemble_ape": 13.46,
-          "best_model": "E26"
+          "ensemble": 39774,
+          "ensemble_ape": 13.86,
+          "best_model": "G3"
         },
         {
           "label": "H+4",
@@ -62992,9 +62992,9 @@
           "model_16_ape": 10.63,
           "model_15": 49612,
           "model_15_ape": 7.56,
-          "ensemble": 50275,
-          "ensemble_ape": 6.33,
-          "best_model": "E26"
+          "ensemble": 48948,
+          "ensemble_ape": 8.8,
+          "best_model": "G3"
         },
         {
           "label": "H+5",
@@ -63008,9 +63008,9 @@
           "model_16_ape": 11.78,
           "model_15": 46705,
           "model_15_ape": 10.55,
-          "ensemble": 50280,
-          "ensemble_ape": 3.7,
-          "best_model": "E26"
+          "ensemble": 49450,
+          "ensemble_ape": 5.29,
+          "best_model": "G3"
         },
         {
           "label": "Mlm Thn Baru",
@@ -63024,9 +63024,9 @@
           "model_16_ape": 0.85,
           "model_15": 51380,
           "model_15_ape": 4.32,
-          "ensemble": 48878,
-          "ensemble_ape": 0.76,
-          "best_model": "E26"
+          "ensemble": 48799,
+          "ensemble_ape": 0.92,
+          "best_model": "G3"
         },
         {
           "label": "Tahun Baru",
@@ -63040,9 +63040,9 @@
           "model_16_ape": 24.2,
           "model_15": 50986,
           "model_15_ape": 35.28,
-          "ensemble": 46199,
-          "ensemble_ape": 22.58,
-          "best_model": "E26"
+          "ensemble": 48448,
+          "ensemble_ape": 28.54,
+          "best_model": "G3"
         },
         {
           "label": "H+8",
@@ -63056,9 +63056,9 @@
           "model_16_ape": 13.6,
           "model_15": 53509,
           "model_15_ape": 22.13,
-          "ensemble": 48557,
-          "ensemble_ape": 10.83,
-          "best_model": "E26"
+          "ensemble": 51017,
+          "ensemble_ape": 16.45,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 1",
@@ -63072,9 +63072,9 @@
           "model_16_ape": 1.61,
           "model_15": 53047,
           "model_15_ape": 5.17,
-          "ensemble": 48300,
-          "ensemble_ape": 4.24,
-          "best_model": "E26"
+          "ensemble": 50098,
+          "ensemble_ape": 0.68,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 2",
@@ -63088,9 +63088,9 @@
           "model_16_ape": 2.6,
           "model_15": 44238,
           "model_15_ape": 3.91,
-          "ensemble": 42418,
-          "ensemble_ape": 0.37,
-          "best_model": "E26"
+          "ensemble": 41803,
+          "ensemble_ape": 1.81,
+          "best_model": "G3"
         },
         {
           "label": "H+11",
@@ -63104,9 +63104,9 @@
           "model_16_ape": 3.32,
           "model_15": 52528,
           "model_15_ape": 3.04,
-          "ensemble": 49617,
-          "ensemble_ape": 8.41,
-          "best_model": "E26"
+          "ensemble": 50382,
+          "ensemble_ape": 7.0,
+          "best_model": "G3"
         },
         {
           "label": "H+12",
@@ -63120,9 +63120,9 @@
           "model_16_ape": 2.6,
           "model_15": 50570,
           "model_15_ape": 1.26,
-          "ensemble": 49934,
-          "ensemble_ape": 2.5,
-          "best_model": "E26"
+          "ensemble": 51548,
+          "ensemble_ape": 0.65,
+          "best_model": "G3"
         }
       ]
     },
@@ -63131,13 +63131,13 @@
       "name": "GT Cikupa 2",
       "direction": "MASUK",
       "performance": {
-        "mape": 5.01,
-        "accuracy": 94.99,
-        "status": "SANGAT AKURAT (MAPE < 10%)",
-        "note": "Akurasi 94.99% — model E26 tanpa-Lebaran (F1 50 fitur, seasonal-lag, bobot H-1 x6; uji Nataru 2025).",
-        "mae": 3032,
-        "rmse": 4236,
-        "r2": 0.5615
+        "mape": 5.25,
+        "accuracy": 94.75,
+        "status": "BAIK (MAPE <= 10%)",
+        "note": "Akurasi 94.75% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "mae": 3030,
+        "rmse": 4296,
+        "r2": 0.549
       },
       "audit": {
         "total_days": 715,
@@ -63157,15 +63157,15 @@
         "model_15_mape": 7.7,
         "ensemble_prediction": 1222639,
         "ensemble_mape": 6.32,
-        "best_model": "E26 (LightGBM L1 Seasonal-Lag)",
-        "forecast_2026_2027": 1245853
+        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "forecast_2026_2027": 1232516
       },
       "summary": {
-        "forecast_total": 3165440,
-        "forecast_average": 60874,
-        "peak_date": "2026-12-17",
-        "peak_value": 65889,
-        "nataru_total": 1245853
+        "forecast_total": 3152103,
+        "forecast_average": 60617,
+        "peak_date": "2026-12-18",
+        "peak_value": 65022,
+        "nataru_total": 1232516
       },
       "history": [
         {
@@ -71379,7 +71379,7 @@
         {
           "date": "2026-12-17",
           "day": "Kamis",
-          "value": 65889,
+          "value": 64118,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -71390,7 +71390,7 @@
         {
           "date": "2026-12-18",
           "day": "Jumat",
-          "value": 65477,
+          "value": 65022,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -71401,7 +71401,7 @@
         {
           "date": "2026-12-19",
           "day": "Sabtu",
-          "value": 65334,
+          "value": 63258,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -71412,7 +71412,7 @@
         {
           "date": "2026-12-20",
           "day": "Minggu",
-          "value": 62447,
+          "value": 58283,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -71423,7 +71423,7 @@
         {
           "date": "2026-12-21",
           "day": "Senin",
-          "value": 63232,
+          "value": 62287,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -71434,7 +71434,7 @@
         {
           "date": "2026-12-22",
           "day": "Selasa",
-          "value": 64417,
+          "value": 63077,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Pra-Posko / Libur Sekolah",
@@ -71445,7 +71445,7 @@
         {
           "date": "2026-12-23",
           "day": "Rabu",
-          "value": 64973,
+          "value": 63924,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Arus Mudik Natal",
@@ -71456,7 +71456,7 @@
         {
           "date": "2026-12-24",
           "day": "Kamis",
-          "value": 62380,
+          "value": 62622,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Puncak Arus Mudik Natal",
@@ -71467,7 +71467,7 @@
         {
           "date": "2026-12-25",
           "day": "Jumat",
-          "value": 51796,
+          "value": 52657,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -71478,7 +71478,7 @@
         {
           "date": "2026-12-26",
           "day": "Sabtu",
-          "value": 62015,
+          "value": 59606,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -71489,7 +71489,7 @@
         {
           "date": "2026-12-27",
           "day": "Minggu",
-          "value": 59070,
+          "value": 55753,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Hari Natal & Long Weekend",
@@ -71500,7 +71500,7 @@
         {
           "date": "2026-12-28",
           "day": "Senin",
-          "value": 59868,
+          "value": 59524,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -71511,7 +71511,7 @@
         {
           "date": "2026-12-29",
           "day": "Selasa",
-          "value": 58289,
+          "value": 59052,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -71522,7 +71522,7 @@
         {
           "date": "2026-12-30",
           "day": "Rabu",
-          "value": 60949,
+          "value": 60886,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Antara Natal & Tahun Baru",
@@ -71533,7 +71533,7 @@
         {
           "date": "2026-12-31",
           "day": "Kamis",
-          "value": 53284,
+          "value": 54386,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Puncak Malam Tahun Baru",
@@ -71544,7 +71544,7 @@
         {
           "date": "2027-01-01",
           "day": "Jumat",
-          "value": 52412,
+          "value": 52081,
           "is_holiday": true,
           "is_long_weekend": true,
           "phase": "Hari Raya Tahun Baru 2027",
@@ -71555,7 +71555,7 @@
         {
           "date": "2027-01-02",
           "day": "Sabtu",
-          "value": 53941,
+          "value": 54511,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -71566,7 +71566,7 @@
         {
           "date": "2027-01-03",
           "day": "Minggu",
-          "value": 54170,
+          "value": 52575,
           "is_holiday": false,
           "is_long_weekend": true,
           "phase": "Puncak Utama Arus Balik",
@@ -71577,7 +71577,7 @@
         {
           "date": "2027-01-04",
           "day": "Senin",
-          "value": 54793,
+          "value": 56686,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -71588,7 +71588,7 @@
         {
           "date": "2027-01-05",
           "day": "Selasa",
-          "value": 51550,
+          "value": 52653,
           "is_holiday": true,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -71599,7 +71599,7 @@
         {
           "date": "2027-01-06",
           "day": "Rabu",
-          "value": 59567,
+          "value": 59555,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Arus Balik Lanjutan / Posko",
@@ -71614,189 +71614,189 @@
           "day": "Rabu",
           "is_holiday": false,
           "actual": 65872,
-          "predicted": 64819,
-          "absolute_error": 1053,
-          "ape": 1.6
+          "predicted": 65032,
+          "absolute_error": 840,
+          "ape": 1.28
         },
         {
           "date": "2025-12-18",
           "day": "Kamis",
           "is_holiday": false,
           "actual": 65631,
-          "predicted": 62091,
-          "absolute_error": 3540,
-          "ape": 5.39
+          "predicted": 63426,
+          "absolute_error": 2205,
+          "ape": 3.36
         },
         {
           "date": "2025-12-19",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 67571,
-          "predicted": 64205,
-          "absolute_error": 3366,
-          "ape": 4.98
+          "predicted": 64692,
+          "absolute_error": 2879,
+          "ape": 4.26
         },
         {
           "date": "2025-12-20",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 63073,
-          "predicted": 62944,
-          "absolute_error": 129,
-          "ape": 0.2
+          "predicted": 62782,
+          "absolute_error": 291,
+          "ape": 0.46
         },
         {
           "date": "2025-12-21",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 54740,
-          "predicted": 54344,
-          "absolute_error": 396,
-          "ape": 0.72
+          "predicted": 54194,
+          "absolute_error": 546,
+          "ape": 1.0
         },
         {
           "date": "2025-12-22",
           "day": "Senin",
           "is_holiday": false,
           "actual": 68489,
-          "predicted": 64491,
-          "absolute_error": 3998,
-          "ape": 5.84
+          "predicted": 64408,
+          "absolute_error": 4081,
+          "ape": 5.96
         },
         {
           "date": "2025-12-23",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 66940,
-          "predicted": 63008,
-          "absolute_error": 3932,
-          "ape": 5.87
+          "predicted": 63101,
+          "absolute_error": 3839,
+          "ape": 5.73
         },
         {
           "date": "2025-12-24",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 68578,
-          "predicted": 55753,
-          "absolute_error": 12825,
-          "ape": 18.7
+          "predicted": 59316,
+          "absolute_error": 9262,
+          "ape": 13.51
         },
         {
           "date": "2025-12-25",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 52405,
-          "predicted": 53108,
-          "absolute_error": 703,
-          "ape": 1.34
+          "predicted": 55514,
+          "absolute_error": 3109,
+          "ape": 5.93
         },
         {
           "date": "2025-12-26",
           "day": "Jumat",
           "is_holiday": true,
           "actual": 58371,
-          "predicted": 56859,
-          "absolute_error": 1512,
-          "ape": 2.59
+          "predicted": 59245,
+          "absolute_error": 874,
+          "ape": 1.5
         },
         {
           "date": "2025-12-27",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 60911,
-          "predicted": 60234,
-          "absolute_error": 677,
-          "ape": 1.11
+          "predicted": 60703,
+          "absolute_error": 208,
+          "ape": 0.34
         },
         {
           "date": "2025-12-28",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 57354,
-          "predicted": 54895,
-          "absolute_error": 2459,
-          "ape": 4.29
+          "predicted": 53973,
+          "absolute_error": 3381,
+          "ape": 5.89
         },
         {
           "date": "2025-12-29",
           "day": "Senin",
           "is_holiday": false,
           "actual": 65196,
-          "predicted": 60565,
-          "absolute_error": 4631,
-          "ape": 7.1
+          "predicted": 61582,
+          "absolute_error": 3614,
+          "ape": 5.54
         },
         {
           "date": "2025-12-30",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 62048,
-          "predicted": 60084,
-          "absolute_error": 1964,
-          "ape": 3.17
+          "predicted": 61005,
+          "absolute_error": 1043,
+          "ape": 1.68
         },
         {
           "date": "2025-12-31",
           "day": "Rabu",
           "is_holiday": false,
           "actual": 53636,
-          "predicted": 52331,
-          "absolute_error": 1305,
-          "ape": 2.43
+          "predicted": 53807,
+          "absolute_error": 171,
+          "ape": 0.32
         },
         {
           "date": "2026-01-01",
           "day": "Kamis",
           "is_holiday": true,
           "actual": 45044,
-          "predicted": 53554,
-          "absolute_error": 8510,
-          "ape": 18.89
+          "predicted": 57240,
+          "absolute_error": 12196,
+          "ape": 27.08
         },
         {
           "date": "2026-01-02",
           "day": "Jumat",
           "is_holiday": false,
           "actual": 52956,
-          "predicted": 55824,
-          "absolute_error": 2868,
-          "ape": 5.42
+          "predicted": 60072,
+          "absolute_error": 7116,
+          "ape": 13.44
         },
         {
           "date": "2026-01-03",
           "day": "Sabtu",
           "is_holiday": false,
           "actual": 57004,
-          "predicted": 57479,
-          "absolute_error": 475,
-          "ape": 0.83
+          "predicted": 59495,
+          "absolute_error": 2491,
+          "ape": 4.37
         },
         {
           "date": "2026-01-04",
           "day": "Minggu",
           "is_holiday": false,
           "actual": 53072,
-          "predicted": 53858,
-          "absolute_error": 786,
-          "ape": 1.48
+          "predicted": 53681,
+          "absolute_error": 609,
+          "ape": 1.15
         },
         {
           "date": "2026-01-05",
           "day": "Senin",
           "is_holiday": false,
           "actual": 65354,
-          "predicted": 60228,
-          "absolute_error": 5126,
-          "ape": 7.84
+          "predicted": 61880,
+          "absolute_error": 3474,
+          "ape": 5.32
         },
         {
           "date": "2026-01-06",
           "day": "Selasa",
           "is_holiday": false,
           "actual": 62893,
-          "predicted": 59480,
-          "absolute_error": 3413,
-          "ape": 5.43
+          "predicted": 61485,
+          "absolute_error": 1408,
+          "ape": 2.24
         }
       ],
       "nataru_daily_comparison": [
@@ -71812,9 +71812,9 @@
           "model_16_ape": 0.43,
           "model_15": 64819,
           "model_15_ape": 1.6,
-          "ensemble": 62868,
-          "ensemble_ape": 4.56,
-          "best_model": "E26"
+          "ensemble": 65032,
+          "ensemble_ape": 1.28,
+          "best_model": "G3"
         },
         {
           "label": "H-7",
@@ -71828,9 +71828,9 @@
           "model_16_ape": 0.49,
           "model_15": 63724,
           "model_15_ape": 2.91,
-          "ensemble": 61000,
-          "ensemble_ape": 7.06,
-          "best_model": "E26"
+          "ensemble": 63426,
+          "ensemble_ape": 3.36,
+          "best_model": "G3"
         },
         {
           "label": "H-6",
@@ -71844,9 +71844,9 @@
           "model_16_ape": 3.02,
           "model_15": 64160,
           "model_15_ape": 5.05,
-          "ensemble": 62640,
-          "ensemble_ape": 7.3,
-          "best_model": "E26"
+          "ensemble": 64692,
+          "ensemble_ape": 4.26,
+          "best_model": "G3"
         },
         {
           "label": "H-5",
@@ -71860,9 +71860,9 @@
           "model_16_ape": 3.94,
           "model_15": 62165,
           "model_15_ape": 1.44,
-          "ensemble": 61173,
-          "ensemble_ape": 3.01,
-          "best_model": "E26"
+          "ensemble": 62782,
+          "ensemble_ape": 0.46,
+          "best_model": "G3"
         },
         {
           "label": "H-4",
@@ -71876,9 +71876,9 @@
           "model_16_ape": 4.61,
           "model_15": 54525,
           "model_15_ape": 0.39,
-          "ensemble": 53877,
-          "ensemble_ape": 1.58,
-          "best_model": "E26"
+          "ensemble": 54194,
+          "ensemble_ape": 1.0,
+          "best_model": "G3"
         },
         {
           "label": "H-3",
@@ -71892,9 +71892,9 @@
           "model_16_ape": 5.5,
           "model_15": 64374,
           "model_15_ape": 6.01,
-          "ensemble": 63204,
-          "ensemble_ape": 7.72,
-          "best_model": "E26"
+          "ensemble": 64408,
+          "ensemble_ape": 5.96,
+          "best_model": "G3"
         },
         {
           "label": "H-2",
@@ -71908,9 +71908,9 @@
           "model_16_ape": 11.28,
           "model_15": 59975,
           "model_15_ape": 10.4,
-          "ensemble": 63620,
-          "ensemble_ape": 4.96,
-          "best_model": "E26"
+          "ensemble": 63101,
+          "ensemble_ape": 5.73,
+          "best_model": "G3"
         },
         {
           "label": "H-1 (Puncak)",
@@ -71924,9 +71924,9 @@
           "model_16_ape": 6.31,
           "model_15": 62634,
           "model_15_ape": 8.67,
-          "ensemble": 56689,
-          "ensemble_ape": 17.34,
-          "best_model": "E26"
+          "ensemble": 59316,
+          "ensemble_ape": 13.51,
+          "best_model": "G3"
         },
         {
           "label": "Hari Natal",
@@ -71940,9 +71940,9 @@
           "model_16_ape": 15.91,
           "model_15": 59247,
           "model_15_ape": 13.06,
-          "ensemble": 51988,
-          "ensemble_ape": 0.8,
-          "best_model": "E26"
+          "ensemble": 55514,
+          "ensemble_ape": 5.93,
+          "best_model": "G3"
         },
         {
           "label": "H+1",
@@ -71956,9 +71956,9 @@
           "model_16_ape": 10.28,
           "model_15": 62874,
           "model_15_ape": 7.71,
-          "ensemble": 56235,
-          "ensemble_ape": 3.66,
-          "best_model": "E26"
+          "ensemble": 59245,
+          "ensemble_ape": 1.5,
+          "best_model": "G3"
         },
         {
           "label": "H+2",
@@ -71972,9 +71972,9 @@
           "model_16_ape": 2.85,
           "model_15": 61789,
           "model_15_ape": 1.44,
-          "ensemble": 58087,
-          "ensemble_ape": 4.64,
-          "best_model": "E26"
+          "ensemble": 60703,
+          "ensemble_ape": 0.34,
+          "best_model": "G3"
         },
         {
           "label": "H+3",
@@ -71988,9 +71988,9 @@
           "model_16_ape": 0.12,
           "model_15": 53975,
           "model_15_ape": 5.89,
-          "ensemble": 53198,
-          "ensemble_ape": 7.25,
-          "best_model": "E26"
+          "ensemble": 53973,
+          "ensemble_ape": 5.89,
+          "best_model": "G3"
         },
         {
           "label": "H+4",
@@ -72004,9 +72004,9 @@
           "model_16_ape": 11.17,
           "model_15": 58940,
           "model_15_ape": 9.6,
-          "ensemble": 60100,
-          "ensemble_ape": 7.82,
-          "best_model": "E26"
+          "ensemble": 61582,
+          "ensemble_ape": 5.54,
+          "best_model": "G3"
         },
         {
           "label": "H+5",
@@ -72020,9 +72020,9 @@
           "model_16_ape": 9.25,
           "model_15": 55197,
           "model_15_ape": 11.04,
-          "ensemble": 58294,
-          "ensemble_ape": 6.05,
-          "best_model": "E26"
+          "ensemble": 61005,
+          "ensemble_ape": 1.68,
+          "best_model": "G3"
         },
         {
           "label": "Mlm Thn Baru",
@@ -72036,9 +72036,9 @@
           "model_16_ape": 9.08,
           "model_15": 59237,
           "model_15_ape": 10.44,
-          "ensemble": 55586,
-          "ensemble_ape": 3.64,
-          "best_model": "E26"
+          "ensemble": 53807,
+          "ensemble_ape": 0.32,
+          "best_model": "G3"
         },
         {
           "label": "Tahun Baru",
@@ -72052,9 +72052,9 @@
           "model_16_ape": 24.73,
           "model_15": 56344,
           "model_15_ape": 25.09,
-          "ensemble": 54666,
-          "ensemble_ape": 21.36,
-          "best_model": "E26"
+          "ensemble": 57240,
+          "ensemble_ape": 27.08,
+          "best_model": "G3"
         },
         {
           "label": "H+8",
@@ -72068,9 +72068,9 @@
           "model_16_ape": 7.29,
           "model_15": 62173,
           "model_15_ape": 17.41,
-          "ensemble": 57043,
-          "ensemble_ape": 7.72,
-          "best_model": "E26"
+          "ensemble": 60072,
+          "ensemble_ape": 13.44,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 1",
@@ -72084,9 +72084,9 @@
           "model_16_ape": 6.25,
           "model_15": 61514,
           "model_15_ape": 7.91,
-          "ensemble": 57915,
-          "ensemble_ape": 1.6,
-          "best_model": "E26"
+          "ensemble": 59495,
+          "ensemble_ape": 4.37,
+          "best_model": "G3"
         },
         {
           "label": "Puncak Balik 2",
@@ -72100,9 +72100,9 @@
           "model_16_ape": 1.36,
           "model_15": 55261,
           "model_15_ape": 4.12,
-          "ensemble": 54252,
-          "ensemble_ape": 2.22,
-          "best_model": "E26"
+          "ensemble": 53681,
+          "ensemble_ape": 1.15,
+          "best_model": "G3"
         },
         {
           "label": "H+11",
@@ -72116,9 +72116,9 @@
           "model_16_ape": 12.08,
           "model_15": 61795,
           "model_15_ape": 5.45,
-          "ensemble": 59853,
-          "ensemble_ape": 8.42,
-          "best_model": "E26"
+          "ensemble": 61880,
+          "ensemble_ape": 5.32,
+          "best_model": "G3"
         },
         {
           "label": "H+12",
@@ -72132,18 +72132,114 @@
           "model_16_ape": 22.23,
           "model_15": 59084,
           "model_15_ape": 6.06,
-          "ensemble": 60353,
-          "ensemble_ape": 4.04,
-          "best_model": "E26"
+          "ensemble": 61485,
+          "ensemble_ape": 2.24,
+          "best_model": "G3"
         }
       ]
     }
   ],
   "benchmarks": [
     {
-      "rank": 5,
-      "name": "E26 tanpa-Lebaran — LightGBM L1 Seasonal-Lag (MODEL AKTIF)",
+      "rank": 1,
+      "name": "Gabungan G3 — Ensemble E26 + Novi (MODEL AKTIF)",
       "is_active": true,
+      "transform": "Ensemble (Log1p + Log-Rasio)",
+      "objective": "Inverse-MAPE Weighted",
+      "learning_rate": "0.05 (E26) / — (Novi)",
+      "regularization": "1.0 (E26)",
+      "mape": 7.8,
+      "accuracy": 92.2,
+      "mae": 3291,
+      "rmse": 4953,
+      "r2": 0.787,
+      "note": "MODEL AKTIF — Ensemble bobot inverse-MAPE per gerbang dari E26-50F + Novi-26F. MAPE backtest 7,80% (uji one-step Nataru 2025, 168 obs) — terbaik; total Nataru 6.971.377 (-1,32% YoY); puncak keluar 24 Des, puncak masuk 3 Jan. Bobot difit in-sample dari backtest yang sama."
+    },
+    {
+      "rank": 2,
+      "name": "Novi Hybrid 26F — Ensemble 3-Level LightGBM",
+      "transform": "Log-Rasio (volume/dow_anchor)",
+      "objective": "Huber (a=0.18) + L2",
+      "learning_rate": "—",
+      "regularization": "—",
+      "mape": 8.21,
+      "accuracy": 91.79,
+      "mae": 3429,
+      "rmse": 5696,
+      "r2": 0.7184,
+      "note": "Induk G3 — Ensemble 3-level LightGBM (55% Directional + 25% Global + 20% Per-Gate), target log(volume/dow_anchor), latih s.d. 30 Nov 2026. Backtest Nataru 2025 terverifikasi 8,21% (168 obs); total Nataru 7.033.215 (-0,44% YoY); puncak masuk 3 Jan."
+    },
+    {
+      "rank": 3,
+      "name": "Top-3 Tuned Ensemble + Policy/Weather (Baseline lama — diganti E26)",
+      "transform": "Log1p",
+      "objective": "Regression_L1 + MAPE",
+      "trees": 650,
+      "learning_rate": "0.030 / 0.025",
+      "leaves": 25,
+      "max_depth": 6,
+      "min_child": 15,
+      "regularization": "0.0",
+      "mape": 9.31,
+      "accuracy": 90.69,
+      "mae": 3804,
+      "r2": 0.723,
+      "note": "Baseline lama (diganti E26). MAPE uji 9,31% adalah metrik test one-step Nataru 2025, bukan akurasi forecast; total Nataru model ini 6.392.748 (-9,51% YoY) dinilai terlalu rendah."
+    },
+    {
+      "rank": 4,
+      "name": "Tuned L1 + New Features (Model Tunggal Terbaik)",
+      "transform": "Log1p",
+      "objective": "Regression_L1",
+      "trees": 650,
+      "learning_rate": "0.030",
+      "leaves": 25,
+      "max_depth": 6,
+      "min_child": 15,
+      "regularization": "0.0",
+      "mape": 9.38,
+      "accuracy": 90.62,
+      "mae": 3806,
+      "r2": 0.7225,
+      "note": "Model tunggal L1 loss terbaik dengan fitur kebijakan & cuaca"
+    },
+    {
+      "rank": 5,
+      "name": "Tuned MAPE Objective + New Features",
+      "transform": "Log1p",
+      "objective": "MAPE Loss",
+      "trees": 650,
+      "learning_rate": "0.030",
+      "leaves": 25,
+      "max_depth": 6,
+      "min_child": 15,
+      "regularization": "0.0",
+      "mape": 9.4,
+      "accuracy": 90.6,
+      "mae": 3861,
+      "r2": 0.7198,
+      "note": "Optimasi langsung terhadap MAPE persentase galat"
+    },
+    {
+      "rank": 6,
+      "name": "Tuned L1 (lr=0.025 n=550) + New Features",
+      "transform": "Log1p",
+      "objective": "Regression_L1",
+      "trees": 550,
+      "learning_rate": "0.025",
+      "leaves": 20,
+      "max_depth": 5,
+      "min_child": 20,
+      "regularization": "0.0",
+      "mape": 9.75,
+      "accuracy": 90.25,
+      "mae": 3962,
+      "r2": 0.7085,
+      "note": "Learning rate lebih konservatif dengan generalisasi tinggi"
+    },
+    {
+      "rank": 7,
+      "name": "E26 tanpa-Lebaran — LightGBM L1 Seasonal-Lag",
       "transform": "Log1p",
       "objective": "Regression_L1",
       "trees": 500,
@@ -72156,10 +72252,10 @@
       "accuracy": 90.1,
       "mae": 4061,
       "r2": 0.715,
-      "note": "MODEL AKTIF — F1 50 fitur, seasonal-lag one-step, bobot H-1 x6, refit s.d. 15 Nov 2026. Puncak keluar Nataru 24 Des 2026; total Nataru 6.924.007 (-1,99% YoY)."
+      "note": "Mantan model aktif — F1 50 fitur, seasonal-lag one-step, bobot H-1 x6, refit s.d. 15 Nov 2026. Puncak keluar Nataru 24 Des 2026; total Nataru 6.924.007 (-1,99% YoY)."
     },
     {
-      "rank": 6,
+      "rank": 8,
       "name": "Tuned Huber Loss + New Features",
       "transform": "Log1p",
       "objective": "Huber Loss",
@@ -72176,7 +72272,7 @@
       "note": "Fungsi kerugian Huber robust terhadap lonjakan trafik ekstrem"
     },
     {
-      "rank": 7,
+      "rank": 9,
       "name": "Top-3 Tuned Ensemble (13 Fitur Lama)",
       "transform": "Log1p",
       "objective": "Regression (L2)",
@@ -72193,7 +72289,7 @@
       "note": "Model baseline juara terdahulu sebelum penambahan fitur kebijakan"
     },
     {
-      "rank": 8,
+      "rank": 10,
       "name": "Tuned Log1p Combo 93 (13 Fitur Lama)",
       "transform": "Log1p",
       "objective": "Regression (L2)",
@@ -72210,7 +72306,7 @@
       "note": "Model tunggal terbaik hasil grid search 405 kombinasi lama"
     },
     {
-      "rank": 9,
+      "rank": 11,
       "name": "Log1p Target (L2 Standar)",
       "transform": "Log1p",
       "objective": "Regression (L2)",
@@ -72227,7 +72323,7 @@
       "note": "Target logaritma tanpa fine-tuning"
     },
     {
-      "rank": 10,
+      "rank": 12,
       "name": "Surge Ratio (Objective MAPE)",
       "transform": "Ratio",
       "objective": "MAPE",
@@ -72242,6 +72338,57 @@
       "mae": 5992,
       "r2": 0.4351,
       "note": "Prediksi faktor pengali terhadap baseline"
+    },
+    {
+      "rank": 13,
+      "name": "Tuned Log1p (L1 Deep)",
+      "transform": "Log1p",
+      "objective": "Regression_L1",
+      "trees": 700,
+      "learning_rate": "0.020",
+      "leaves": 45,
+      "max_depth": 7,
+      "min_child": 15,
+      "regularization": "0.1",
+      "mape": 15.41,
+      "accuracy": 84.59,
+      "mae": 6111,
+      "r2": 0.4404,
+      "note": "Pohon lebih dalam dengan regularisasi"
+    },
+    {
+      "rank": 14,
+      "name": "Direct Raw (L2 Standar)",
+      "transform": "Raw Volume",
+      "objective": "Regression (L2)",
+      "trees": 500,
+      "learning_rate": "0.030",
+      "leaves": 31,
+      "max_depth": 6,
+      "min_child": 20,
+      "regularization": "0.0",
+      "mape": 16.36,
+      "accuracy": 83.64,
+      "mae": 6489,
+      "r2": 0.3472,
+      "note": "Model default sebelum tuning log"
+    },
+    {
+      "rank": 15,
+      "name": "Direct Raw (L1 MAE)",
+      "transform": "Raw Volume",
+      "objective": "Regression_L1",
+      "trees": 500,
+      "learning_rate": "0.030",
+      "leaves": 31,
+      "max_depth": 6,
+      "min_child": 20,
+      "regularization": "0.0",
+      "mape": 16.74,
+      "accuracy": 83.26,
+      "mae": 6513,
+      "r2": 0.3775,
+      "note": "Model default MAE"
     }
   ],
   "holidays": [
