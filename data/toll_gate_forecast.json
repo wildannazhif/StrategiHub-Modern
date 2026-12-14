@@ -1,10 +1,10 @@
 {
   "meta": {
     "source_file": "Gabungan G3: tuning/gabungan/gabungan_forecast.json (forecast 21H) + tuning/gabungan/rules_results.json (backtest & bobot) + tuning/replication/e26_nolebaran_full.json (bahu 52H, E26)",
-    "model_name": "Gabungan G3 — Ensemble E26 + Novi (Bobot Inverse-MAPE per Gerbang)",
+    "model_name": "Gabungan G3 — Ensemble LightGBM Global + Hybrid Ensemble (Bobot Inverse-MAPE per Gerbang)",
     "model_family": "LightGBM Ensemble",
-    "target_transform": "Ensemble: Log1p (E26) + Log-Rasio (Novi)",
-    "objective": "Ensemble: Regression L1 (E26) + Huber/L2 (Novi)",
+    "target_transform": "Ensemble: Log1p (LightGBM Global) + Log-Rasio (Hybrid Ensemble)",
+    "objective": "Ensemble: Regression L1 (LightGBM Global) + Huber/L2 (Hybrid Ensemble)",
     "mape": 7.8,
     "accuracy": 92.2,
     "mae": 3291,
@@ -50,7 +50,7 @@
         "mape": 9.63,
         "accuracy": 90.37,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 90.37% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 90.37% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 4380,
         "rmse": 7377,
         "r2": 0.4105
@@ -73,7 +73,7 @@
         "model_15_mape": 28.29,
         "ensemble_prediction": 809065,
         "ensemble_mape": 13.1,
-        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 778680
       },
       "summary": {
@@ -9062,7 +9062,7 @@
         "mape": 10.68,
         "accuracy": 89.32,
         "status": "OPTIMAL (MAPE 10-15%)",
-        "note": "Akurasi 89.32% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 89.32% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 3664,
         "rmse": 5228,
         "r2": 0.6149
@@ -9085,7 +9085,7 @@
         "model_15_mape": 11.73,
         "ensemble_prediction": 678351,
         "ensemble_mape": 10.89,
-        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 692566
       },
       "summary": {
@@ -18074,7 +18074,7 @@
         "mape": 8.68,
         "accuracy": 91.32,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 91.32% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 91.32% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 3817,
         "rmse": 6818,
         "r2": 0.0608
@@ -18097,7 +18097,7 @@
         "model_15_mape": 33.09,
         "ensemble_prediction": 881924,
         "ensemble_mape": 13.47,
-        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 793930
       },
       "summary": {
@@ -27086,7 +27086,7 @@
         "mape": 7.47,
         "accuracy": 92.53,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 92.53% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 92.53% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 2759,
         "rmse": 3234,
         "r2": 0.7576
@@ -27109,7 +27109,7 @@
         "model_15_mape": 14.24,
         "ensemble_prediction": 710104,
         "ensemble_mape": 11.12,
-        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 796477
       },
       "summary": {
@@ -36098,7 +36098,7 @@
         "mape": 6.97,
         "accuracy": 93.03,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 93.03% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 93.03% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 2724,
         "rmse": 3249,
         "r2": 0.4231
@@ -36121,7 +36121,7 @@
         "model_15_mape": 7.91,
         "ensemble_prediction": 736869,
         "ensemble_mape": 9.6,
-        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 804801
       },
       "summary": {
@@ -45110,7 +45110,7 @@
         "mape": 6.69,
         "accuracy": 93.31,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 93.31% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 93.31% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 2512,
         "rmse": 2993,
         "r2": 0.6295
@@ -45133,7 +45133,7 @@
         "model_15_mape": 12.43,
         "ensemble_prediction": 756561,
         "ensemble_mape": 8.83,
-        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 831170
       },
       "summary": {
@@ -54122,7 +54122,7 @@
         "mape": 7.08,
         "accuracy": 92.92,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 92.92% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 92.92% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 3440,
         "rmse": 4429,
         "r2": 0.3553
@@ -54145,7 +54145,7 @@
         "model_15_mape": 7.87,
         "ensemble_prediction": 1025237,
         "ensemble_mape": 7.22,
-        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 1041237
       },
       "summary": {
@@ -63134,7 +63134,7 @@
         "mape": 5.25,
         "accuracy": 94.75,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 94.75% — model Gabungan G3 (ensemble E26 + Novi, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 94.75% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 3030,
         "rmse": 4296,
         "r2": 0.549
@@ -63157,7 +63157,7 @@
         "model_15_mape": 7.7,
         "ensemble_prediction": 1222639,
         "ensemble_mape": 6.32,
-        "best_model": "Gabungan G3 (Ensemble E26 + Novi)",
+        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 1232516
       },
       "summary": {
@@ -72142,22 +72142,22 @@
   "benchmarks": [
     {
       "rank": 1,
-      "name": "Gabungan G3 — Ensemble E26 + Novi (MODEL AKTIF)",
+      "name": "Gabungan G3 — Ensemble LightGBM Global + Hybrid Ensemble (MODEL AKTIF)",
       "is_active": true,
       "transform": "Ensemble (Log1p + Log-Rasio)",
       "objective": "Inverse-MAPE Weighted",
-      "learning_rate": "0.05 (E26) / — (Novi)",
-      "regularization": "1.0 (E26)",
+      "learning_rate": "0.05 (LightGBM Global) / — (Hybrid Ensemble)",
+      "regularization": "1.0 (LightGBM Global)",
       "mape": 7.8,
       "accuracy": 92.2,
       "mae": 3291,
       "rmse": 4953,
       "r2": 0.787,
-      "note": "MODEL AKTIF — Ensemble bobot inverse-MAPE per gerbang dari E26-50F + Novi-26F. MAPE backtest 7,80% (uji one-step Nataru 2025, 168 obs) — terbaik; total Nataru 6.971.377 (-1,32% YoY); puncak keluar 24 Des, puncak masuk 3 Jan. Bobot difit in-sample dari backtest yang sama."
+      "note": "MODEL AKTIF — Ensemble bobot inverse-MAPE per gerbang dari LightGBM Global (50 fitur) + Hybrid Ensemble (26 fitur). MAPE backtest 7,80% (uji one-step Nataru 2025, 168 obs) — terbaik; total Nataru 6.971.377 (-1,32% YoY); puncak keluar 24 Des, puncak masuk 3 Jan. Bobot difit in-sample dari backtest yang sama."
     },
     {
       "rank": 2,
-      "name": "Novi Hybrid 26F — Ensemble 3-Level LightGBM",
+      "name": "Hybrid Ensemble (26 Fitur) — Ensemble 3-Level LightGBM",
       "transform": "Log-Rasio (volume/dow_anchor)",
       "objective": "Huber (a=0.18) + L2",
       "learning_rate": "—",
@@ -72171,7 +72171,7 @@
     },
     {
       "rank": 3,
-      "name": "Top-3 Tuned Ensemble + Policy/Weather (Baseline lama — diganti E26)",
+      "name": "Top-3 Tuned Ensemble + Policy/Weather (Baseline lama — diganti LightGBM Global)",
       "transform": "Log1p",
       "objective": "Regression_L1 + MAPE",
       "trees": 650,
@@ -72184,7 +72184,7 @@
       "accuracy": 90.69,
       "mae": 3804,
       "r2": 0.723,
-      "note": "Baseline lama (diganti E26). MAPE uji 9,31% adalah metrik test one-step Nataru 2025, bukan akurasi forecast; total Nataru model ini 6.392.748 (-9,51% YoY) dinilai terlalu rendah."
+      "note": "Baseline lama (diganti LightGBM Global). MAPE uji 9,31% adalah metrik test one-step Nataru 2025, bukan akurasi forecast; total Nataru model ini 6.392.748 (-9,51% YoY) dinilai terlalu rendah."
     },
     {
       "rank": 4,
@@ -72239,7 +72239,7 @@
     },
     {
       "rank": 7,
-      "name": "E26 tanpa-Lebaran — LightGBM L1 Seasonal-Lag",
+      "name": "LightGBM Global (50 Fitur) — LightGBM L1 Seasonal-Lag tanpa Fitur Lebaran",
       "transform": "Log1p",
       "objective": "Regression_L1",
       "trees": 500,
