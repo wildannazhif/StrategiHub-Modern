@@ -1,7 +1,7 @@
 {
   "meta": {
-    "source_file": "Gabungan G3: tuning/gabungan/gabungan_forecast.json (forecast 21H) + tuning/gabungan/rules_results.json (backtest & bobot) + tuning/replication/e26_nolebaran_full.json (bahu 52H, E26)",
-    "model_name": "Gabungan G3 — Ensemble LightGBM Global + Hybrid Ensemble (Bobot Inverse-MAPE per Gerbang)",
+    "source_file": "Ensemble Gabungan: tuning/gabungan/gabungan_forecast.json (forecast 21H) + tuning/gabungan/rules_results.json (backtest & bobot) + tuning/replication/e26_nolebaran_full.json (bahu 52H, E26)",
+    "model_name": "Ensemble Gabungan — LightGBM Global + Hybrid Ensemble (Bobot Inverse-MAPE per Gerbang)",
     "model_family": "LightGBM Ensemble",
     "target_transform": "Ensemble: Log1p (LightGBM Global) + Log-Rasio (Hybrid Ensemble)",
     "objective": "Ensemble: Regression L1 (LightGBM Global) + Huber/L2 (Hybrid Ensemble)",
@@ -50,7 +50,7 @@
         "mape": 9.63,
         "accuracy": 90.37,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 90.37% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 90.37% — model Ensemble Gabungan (bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 4380,
         "rmse": 7377,
         "r2": 0.4105
@@ -73,7 +73,7 @@
         "model_15_mape": 28.29,
         "ensemble_prediction": 809065,
         "ensemble_mape": 13.1,
-        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
+        "best_model": "Ensemble Gabungan (LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 778680
       },
       "summary": {
@@ -8730,7 +8730,7 @@
           "model_15_ape": 28.27,
           "ensemble": 37618,
           "ensemble_ape": 38.63,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-7",
@@ -8746,7 +8746,7 @@
           "model_15_ape": 32.39,
           "ensemble": 41942,
           "ensemble_ape": 27.86,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-6",
@@ -8762,7 +8762,7 @@
           "model_15_ape": 25.54,
           "ensemble": 42036,
           "ensemble_ape": 9.79,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-5",
@@ -8778,7 +8778,7 @@
           "model_15_ape": 2.48,
           "ensemble": 41060,
           "ensemble_ape": 6.55,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-4",
@@ -8794,7 +8794,7 @@
           "model_15_ape": 13.96,
           "ensemble": 41025,
           "ensemble_ape": 11.19,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-3",
@@ -8810,7 +8810,7 @@
           "model_15_ape": 16.13,
           "ensemble": 38764,
           "ensemble_ape": 4.43,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-2",
@@ -8826,7 +8826,7 @@
           "model_15_ape": 4.07,
           "ensemble": 39327,
           "ensemble_ape": 2.87,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-1 (Puncak)",
@@ -8842,7 +8842,7 @@
           "model_15_ape": 26.55,
           "ensemble": 42578,
           "ensemble_ape": 30.23,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Hari Natal",
@@ -8858,7 +8858,7 @@
           "model_15_ape": 23.62,
           "ensemble": 48678,
           "ensemble_ape": 15.42,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+1",
@@ -8874,7 +8874,7 @@
           "model_15_ape": 9.08,
           "ensemble": 44305,
           "ensemble_ape": 2.88,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+2",
@@ -8890,7 +8890,7 @@
           "model_15_ape": 5.77,
           "ensemble": 39773,
           "ensemble_ape": 2.77,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+3",
@@ -8906,7 +8906,7 @@
           "model_15_ape": 18.17,
           "ensemble": 37255,
           "ensemble_ape": 5.79,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+4",
@@ -8922,7 +8922,7 @@
           "model_15_ape": 20.54,
           "ensemble": 34017,
           "ensemble_ape": 0.27,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+5",
@@ -8938,7 +8938,7 @@
           "model_15_ape": 11.51,
           "ensemble": 32611,
           "ensemble_ape": 8.68,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Mlm Thn Baru",
@@ -8954,7 +8954,7 @@
           "model_15_ape": 27.25,
           "ensemble": 34211,
           "ensemble_ape": 2.22,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Tahun Baru",
@@ -8970,7 +8970,7 @@
           "model_15_ape": 64.14,
           "ensemble": 32948,
           "ensemble_ape": 4.52,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+8",
@@ -8986,7 +8986,7 @@
           "model_15_ape": 60.1,
           "ensemble": 30531,
           "ensemble_ape": 1.13,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 1",
@@ -9002,7 +9002,7 @@
           "model_15_ape": 53.34,
           "ensemble": 30775,
           "ensemble_ape": 7.42,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 2",
@@ -9018,7 +9018,7 @@
           "model_15_ape": 50.72,
           "ensemble": 29030,
           "ensemble_ape": 5.16,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+11",
@@ -9034,7 +9034,7 @@
           "model_15_ape": 47.81,
           "ensemble": 27139,
           "ensemble_ape": 7.05,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+12",
@@ -9050,7 +9050,7 @@
           "model_15_ape": 52.71,
           "ensemble": 26160,
           "ensemble_ape": 7.26,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         }
       ]
     },
@@ -9062,7 +9062,7 @@
         "mape": 10.68,
         "accuracy": 89.32,
         "status": "OPTIMAL (MAPE 10-15%)",
-        "note": "Akurasi 89.32% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 89.32% — model Ensemble Gabungan (bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 3664,
         "rmse": 5228,
         "r2": 0.6149
@@ -9085,7 +9085,7 @@
         "model_15_mape": 11.73,
         "ensemble_prediction": 678351,
         "ensemble_mape": 10.89,
-        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
+        "best_model": "Ensemble Gabungan (LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 692566
       },
       "summary": {
@@ -17742,7 +17742,7 @@
           "model_15_ape": 9.61,
           "ensemble": 24919,
           "ensemble_ape": 12.41,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-7",
@@ -17758,7 +17758,7 @@
           "model_15_ape": 13.02,
           "ensemble": 28735,
           "ensemble_ape": 1.86,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-6",
@@ -17774,7 +17774,7 @@
           "model_15_ape": 10.36,
           "ensemble": 32176,
           "ensemble_ape": 2.8,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-5",
@@ -17790,7 +17790,7 @@
           "model_15_ape": 4.06,
           "ensemble": 31250,
           "ensemble_ape": 7.06,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-4",
@@ -17806,7 +17806,7 @@
           "model_15_ape": 1.72,
           "ensemble": 37937,
           "ensemble_ape": 14.51,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-3",
@@ -17822,7 +17822,7 @@
           "model_15_ape": 2.3,
           "ensemble": 31379,
           "ensemble_ape": 15.39,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-2",
@@ -17838,7 +17838,7 @@
           "model_15_ape": 2.03,
           "ensemble": 28813,
           "ensemble_ape": 12.92,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-1 (Puncak)",
@@ -17854,7 +17854,7 @@
           "model_15_ape": 3.68,
           "ensemble": 29414,
           "ensemble_ape": 7.0,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Hari Natal",
@@ -17870,7 +17870,7 @@
           "model_15_ape": 11.35,
           "ensemble": 31262,
           "ensemble_ape": 19.98,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+1",
@@ -17886,7 +17886,7 @@
           "model_15_ape": 2.51,
           "ensemble": 37901,
           "ensemble_ape": 32.51,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+2",
@@ -17902,7 +17902,7 @@
           "model_15_ape": 18.69,
           "ensemble": 35709,
           "ensemble_ape": 1.63,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+3",
@@ -17918,7 +17918,7 @@
           "model_15_ape": 38.11,
           "ensemble": 39483,
           "ensemble_ape": 29.09,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+4",
@@ -17934,7 +17934,7 @@
           "model_15_ape": 14.62,
           "ensemble": 36067,
           "ensemble_ape": 4.61,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+5",
@@ -17950,7 +17950,7 @@
           "model_15_ape": 12.96,
           "ensemble": 32588,
           "ensemble_ape": 5.33,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Mlm Thn Baru",
@@ -17966,7 +17966,7 @@
           "model_15_ape": 11.96,
           "ensemble": 30188,
           "ensemble_ape": 22.11,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Tahun Baru",
@@ -17982,7 +17982,7 @@
           "model_15_ape": 6.18,
           "ensemble": 32261,
           "ensemble_ape": 5.09,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+8",
@@ -17998,7 +17998,7 @@
           "model_15_ape": 11.68,
           "ensemble": 37239,
           "ensemble_ape": 1.02,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 1",
@@ -18014,7 +18014,7 @@
           "model_15_ape": 28.97,
           "ensemble": 39403,
           "ensemble_ape": 17.64,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 2",
@@ -18030,7 +18030,7 @@
           "model_15_ape": 29.0,
           "ensemble": 49329,
           "ensemble_ape": 7.04,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+11",
@@ -18046,7 +18046,7 @@
           "model_15_ape": 11.46,
           "ensemble": 36207,
           "ensemble_ape": 3.46,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+12",
@@ -18062,7 +18062,7 @@
           "model_15_ape": 2.18,
           "ensemble": 30151,
           "ensemble_ape": 0.76,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         }
       ]
     },
@@ -18074,7 +18074,7 @@
         "mape": 8.68,
         "accuracy": 91.32,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 91.32% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 91.32% — model Ensemble Gabungan (bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 3817,
         "rmse": 6818,
         "r2": 0.0608
@@ -18097,7 +18097,7 @@
         "model_15_mape": 33.09,
         "ensemble_prediction": 881924,
         "ensemble_mape": 13.47,
-        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
+        "best_model": "Ensemble Gabungan (LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 793930
       },
       "summary": {
@@ -26754,7 +26754,7 @@
           "model_15_ape": 29.08,
           "ensemble": 35580,
           "ensemble_ape": 42.96,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-7",
@@ -26770,7 +26770,7 @@
           "model_15_ape": 34.59,
           "ensemble": 40282,
           "ensemble_ape": 22.64,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-6",
@@ -26786,7 +26786,7 @@
           "model_15_ape": 48.93,
           "ensemble": 45017,
           "ensemble_ape": 10.14,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-5",
@@ -26802,7 +26802,7 @@
           "model_15_ape": 42.23,
           "ensemble": 47317,
           "ensemble_ape": 5.38,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-4",
@@ -26818,7 +26818,7 @@
           "model_15_ape": 25.11,
           "ensemble": 38447,
           "ensemble_ape": 10.2,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-3",
@@ -26834,7 +26834,7 @@
           "model_15_ape": 29.75,
           "ensemble": 38368,
           "ensemble_ape": 9.8,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-2",
@@ -26850,7 +26850,7 @@
           "model_15_ape": 20.43,
           "ensemble": 34919,
           "ensemble_ape": 1.51,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-1 (Puncak)",
@@ -26866,7 +26866,7 @@
           "model_15_ape": 0.51,
           "ensemble": 38155,
           "ensemble_ape": 16.41,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Hari Natal",
@@ -26882,7 +26882,7 @@
           "model_15_ape": 1.79,
           "ensemble": 40129,
           "ensemble_ape": 13.27,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+1",
@@ -26898,7 +26898,7 @@
           "model_15_ape": 41.2,
           "ensemble": 42870,
           "ensemble_ape": 1.42,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+2",
@@ -26914,7 +26914,7 @@
           "model_15_ape": 53.18,
           "ensemble": 47208,
           "ensemble_ape": 16.61,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+3",
@@ -26930,7 +26930,7 @@
           "model_15_ape": 26.34,
           "ensemble": 34017,
           "ensemble_ape": 2.17,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+4",
@@ -26946,7 +26946,7 @@
           "model_15_ape": 22.42,
           "ensemble": 34821,
           "ensemble_ape": 1.09,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+5",
@@ -26962,7 +26962,7 @@
           "model_15_ape": 14.91,
           "ensemble": 34919,
           "ensemble_ape": 5.13,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Mlm Thn Baru",
@@ -26978,7 +26978,7 @@
           "model_15_ape": 18.07,
           "ensemble": 36193,
           "ensemble_ape": 0.55,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Tahun Baru",
@@ -26994,7 +26994,7 @@
           "model_15_ape": 42.89,
           "ensemble": 35244,
           "ensemble_ape": 0.57,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+8",
@@ -27010,7 +27010,7 @@
           "model_15_ape": 39.51,
           "ensemble": 38269,
           "ensemble_ape": 3.08,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 1",
@@ -27026,7 +27026,7 @@
           "model_15_ape": 45.79,
           "ensemble": 40198,
           "ensemble_ape": 4.68,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 2",
@@ -27042,7 +27042,7 @@
           "model_15_ape": 53.12,
           "ensemble": 32134,
           "ensemble_ape": 4.41,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+11",
@@ -27058,7 +27058,7 @@
           "model_15_ape": 54.87,
           "ensemble": 31667,
           "ensemble_ape": 3.85,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+12",
@@ -27074,7 +27074,7 @@
           "model_15_ape": 50.08,
           "ensemble": 30849,
           "ensemble_ape": 6.47,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         }
       ]
     },
@@ -27086,7 +27086,7 @@
         "mape": 7.47,
         "accuracy": 92.53,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 92.53% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 92.53% — model Ensemble Gabungan (bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 2759,
         "rmse": 3234,
         "r2": 0.7576
@@ -27109,7 +27109,7 @@
         "model_15_mape": 14.24,
         "ensemble_prediction": 710104,
         "ensemble_mape": 11.12,
-        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
+        "best_model": "Ensemble Gabungan (LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 796477
       },
       "summary": {
@@ -35766,7 +35766,7 @@
           "model_15_ape": 11.19,
           "ensemble": 27258,
           "ensemble_ape": 11.24,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-7",
@@ -35782,7 +35782,7 @@
           "model_15_ape": 11.86,
           "ensemble": 29873,
           "ensemble_ape": 5.45,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-6",
@@ -35798,7 +35798,7 @@
           "model_15_ape": 13.33,
           "ensemble": 31559,
           "ensemble_ape": 6.41,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-5",
@@ -35814,7 +35814,7 @@
           "model_15_ape": 11.58,
           "ensemble": 35716,
           "ensemble_ape": 0.96,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-4",
@@ -35830,7 +35830,7 @@
           "model_15_ape": 8.72,
           "ensemble": 46017,
           "ensemble_ape": 1.56,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-3",
@@ -35846,7 +35846,7 @@
           "model_15_ape": 15.86,
           "ensemble": 33586,
           "ensemble_ape": 7.39,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-2",
@@ -35862,7 +35862,7 @@
           "model_15_ape": 20.16,
           "ensemble": 30167,
           "ensemble_ape": 13.16,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-1 (Puncak)",
@@ -35878,7 +35878,7 @@
           "model_15_ape": 18.72,
           "ensemble": 32906,
           "ensemble_ape": 5.51,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Hari Natal",
@@ -35894,7 +35894,7 @@
           "model_15_ape": 6.49,
           "ensemble": 34609,
           "ensemble_ape": 7.99,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+1",
@@ -35910,7 +35910,7 @@
           "model_15_ape": 16.14,
           "ensemble": 36871,
           "ensemble_ape": 1.48,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+2",
@@ -35926,7 +35926,7 @@
           "model_15_ape": 23.08,
           "ensemble": 38920,
           "ensemble_ape": 8.5,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+3",
@@ -35942,7 +35942,7 @@
           "model_15_ape": 20.4,
           "ensemble": 47462,
           "ensemble_ape": 10.15,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+4",
@@ -35958,7 +35958,7 @@
           "model_15_ape": 20.39,
           "ensemble": 34282,
           "ensemble_ape": 10.42,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+5",
@@ -35974,7 +35974,7 @@
           "model_15_ape": 17.36,
           "ensemble": 31388,
           "ensemble_ape": 8.61,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Mlm Thn Baru",
@@ -35990,7 +35990,7 @@
           "model_15_ape": 9.63,
           "ensemble": 30930,
           "ensemble_ape": 18.49,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Tahun Baru",
@@ -36006,7 +36006,7 @@
           "model_15_ape": 7.88,
           "ensemble": 32201,
           "ensemble_ape": 13.7,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+8",
@@ -36022,7 +36022,7 @@
           "model_15_ape": 14.44,
           "ensemble": 35858,
           "ensemble_ape": 7.8,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 1",
@@ -36038,7 +36038,7 @@
           "model_15_ape": 22.18,
           "ensemble": 39205,
           "ensemble_ape": 11.31,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 2",
@@ -36054,7 +36054,7 @@
           "model_15_ape": 19.17,
           "ensemble": 48106,
           "ensemble_ape": 6.39,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+11",
@@ -36070,7 +36070,7 @@
           "model_15_ape": 10.1,
           "ensemble": 34527,
           "ensemble_ape": 0.27,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+12",
@@ -36086,7 +36086,7 @@
           "model_15_ape": 0.38,
           "ensemble": 30209,
           "ensemble_ape": 0.01,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         }
       ]
     },
@@ -36098,7 +36098,7 @@
         "mape": 6.97,
         "accuracy": 93.03,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 93.03% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 93.03% — model Ensemble Gabungan (bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 2724,
         "rmse": 3249,
         "r2": 0.4231
@@ -36121,7 +36121,7 @@
         "model_15_mape": 7.91,
         "ensemble_prediction": 736869,
         "ensemble_mape": 9.6,
-        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
+        "best_model": "Ensemble Gabungan (LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 804801
       },
       "summary": {
@@ -44778,7 +44778,7 @@
           "model_15_ape": 5.97,
           "ensemble": 33722,
           "ensemble_ape": 4.17,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-7",
@@ -44794,7 +44794,7 @@
           "model_15_ape": 10.02,
           "ensemble": 32944,
           "ensemble_ape": 11.83,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-6",
@@ -44810,7 +44810,7 @@
           "model_15_ape": 6.72,
           "ensemble": 38834,
           "ensemble_ape": 7.39,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-5",
@@ -44826,7 +44826,7 @@
           "model_15_ape": 5.45,
           "ensemble": 42388,
           "ensemble_ape": 11.02,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-4",
@@ -44842,7 +44842,7 @@
           "model_15_ape": 3.05,
           "ensemble": 32141,
           "ensemble_ape": 0.8,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-3",
@@ -44858,7 +44858,7 @@
           "model_15_ape": 15.74,
           "ensemble": 35390,
           "ensemble_ape": 7.81,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-2",
@@ -44874,7 +44874,7 @@
           "model_15_ape": 14.55,
           "ensemble": 34261,
           "ensemble_ape": 9.56,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-1 (Puncak)",
@@ -44890,7 +44890,7 @@
           "model_15_ape": 20.65,
           "ensemble": 37259,
           "ensemble_ape": 11.88,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Hari Natal",
@@ -44906,7 +44906,7 @@
           "model_15_ape": 9.75,
           "ensemble": 38472,
           "ensemble_ape": 4.26,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+1",
@@ -44922,7 +44922,7 @@
           "model_15_ape": 7.71,
           "ensemble": 38982,
           "ensemble_ape": 9.58,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+2",
@@ -44938,7 +44938,7 @@
           "model_15_ape": 0.2,
           "ensemble": 43919,
           "ensemble_ape": 1.57,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+3",
@@ -44954,7 +44954,7 @@
           "model_15_ape": 6.45,
           "ensemble": 32264,
           "ensemble_ape": 4.66,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+4",
@@ -44970,7 +44970,7 @@
           "model_15_ape": 10.95,
           "ensemble": 34694,
           "ensemble_ape": 8.27,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+5",
@@ -44986,7 +44986,7 @@
           "model_15_ape": 21.2,
           "ensemble": 34414,
           "ensemble_ape": 17.02,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Mlm Thn Baru",
@@ -45002,7 +45002,7 @@
           "model_15_ape": 10.26,
           "ensemble": 33971,
           "ensemble_ape": 8.65,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Tahun Baru",
@@ -45018,7 +45018,7 @@
           "model_15_ape": 2.32,
           "ensemble": 35660,
           "ensemble_ape": 9.02,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+8",
@@ -45034,7 +45034,7 @@
           "model_15_ape": 1.9,
           "ensemble": 39178,
           "ensemble_ape": 1.09,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 1",
@@ -45050,7 +45050,7 @@
           "model_15_ape": 0.15,
           "ensemble": 41503,
           "ensemble_ape": 3.65,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 2",
@@ -45066,7 +45066,7 @@
           "model_15_ape": 4.01,
           "ensemble": 32619,
           "ensemble_ape": 0.55,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+11",
@@ -45082,7 +45082,7 @@
           "model_15_ape": 6.94,
           "ensemble": 35525,
           "ensemble_ape": 9.25,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+12",
@@ -45098,7 +45098,7 @@
           "model_15_ape": 2.08,
           "ensemble": 35058,
           "ensemble_ape": 4.29,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         }
       ]
     },
@@ -45110,7 +45110,7 @@
         "mape": 6.69,
         "accuracy": 93.31,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 93.31% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 93.31% — model Ensemble Gabungan (bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 2512,
         "rmse": 2993,
         "r2": 0.6295
@@ -45133,7 +45133,7 @@
         "model_15_mape": 12.43,
         "ensemble_prediction": 756561,
         "ensemble_mape": 8.83,
-        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
+        "best_model": "Ensemble Gabungan (LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 831170
       },
       "summary": {
@@ -53790,7 +53790,7 @@
           "model_15_ape": 12.77,
           "ensemble": 31850,
           "ensemble_ape": 10.12,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-7",
@@ -53806,7 +53806,7 @@
           "model_15_ape": 11.98,
           "ensemble": 34743,
           "ensemble_ape": 4.13,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-6",
@@ -53822,7 +53822,7 @@
           "model_15_ape": 7.63,
           "ensemble": 36425,
           "ensemble_ape": 2.81,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-5",
@@ -53838,7 +53838,7 @@
           "model_15_ape": 8.85,
           "ensemble": 38714,
           "ensemble_ape": 2.44,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-4",
@@ -53854,7 +53854,7 @@
           "model_15_ape": 3.79,
           "ensemble": 43907,
           "ensemble_ape": 0.84,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-3",
@@ -53870,7 +53870,7 @@
           "model_15_ape": 15.7,
           "ensemble": 35671,
           "ensemble_ape": 6.34,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-2",
@@ -53886,7 +53886,7 @@
           "model_15_ape": 17.26,
           "ensemble": 34254,
           "ensemble_ape": 8.42,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-1 (Puncak)",
@@ -53902,7 +53902,7 @@
           "model_15_ape": 13.84,
           "ensemble": 35654,
           "ensemble_ape": 4.41,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Hari Natal",
@@ -53918,7 +53918,7 @@
           "model_15_ape": 5.42,
           "ensemble": 37386,
           "ensemble_ape": 4.81,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+1",
@@ -53934,7 +53934,7 @@
           "model_15_ape": 15.34,
           "ensemble": 38583,
           "ensemble_ape": 3.93,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+2",
@@ -53950,7 +53950,7 @@
           "model_15_ape": 17.2,
           "ensemble": 41461,
           "ensemble_ape": 5.69,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+3",
@@ -53966,7 +53966,7 @@
           "model_15_ape": 5.22,
           "ensemble": 43622,
           "ensemble_ape": 3.47,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+4",
@@ -53982,7 +53982,7 @@
           "model_15_ape": 17.92,
           "ensemble": 35274,
           "ensemble_ape": 8.05,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+5",
@@ -53998,7 +53998,7 @@
           "model_15_ape": 16.05,
           "ensemble": 33863,
           "ensemble_ape": 8.26,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Mlm Thn Baru",
@@ -54014,7 +54014,7 @@
           "model_15_ape": 18.79,
           "ensemble": 32781,
           "ensemble_ape": 22.88,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Tahun Baru",
@@ -54030,7 +54030,7 @@
           "model_15_ape": 18.05,
           "ensemble": 36406,
           "ensemble_ape": 16.29,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+8",
@@ -54046,7 +54046,7 @@
           "model_15_ape": 17.6,
           "ensemble": 38200,
           "ensemble_ape": 9.71,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 1",
@@ -54062,7 +54062,7 @@
           "model_15_ape": 17.69,
           "ensemble": 41989,
           "ensemble_ape": 6.4,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 2",
@@ -54078,7 +54078,7 @@
           "model_15_ape": 7.78,
           "ensemble": 46472,
           "ensemble_ape": 3.98,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+11",
@@ -54094,7 +54094,7 @@
           "model_15_ape": 5.66,
           "ensemble": 35046,
           "ensemble_ape": 4.33,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+12",
@@ -54110,7 +54110,7 @@
           "model_15_ape": 6.44,
           "ensemble": 32931,
           "ensemble_ape": 3.1,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         }
       ]
     },
@@ -54122,7 +54122,7 @@
         "mape": 7.08,
         "accuracy": 92.92,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 92.92% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 92.92% — model Ensemble Gabungan (bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 3440,
         "rmse": 4429,
         "r2": 0.3553
@@ -54145,7 +54145,7 @@
         "model_15_mape": 7.87,
         "ensemble_prediction": 1025237,
         "ensemble_mape": 7.22,
-        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
+        "best_model": "Ensemble Gabungan (LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 1041237
       },
       "summary": {
@@ -62802,7 +62802,7 @@
           "model_15_ape": 0.78,
           "ensemble": 53052,
           "ensemble_ape": 2.22,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-7",
@@ -62818,7 +62818,7 @@
           "model_15_ape": 0.43,
           "ensemble": 53061,
           "ensemble_ape": 2.26,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-6",
@@ -62834,7 +62834,7 @@
           "model_15_ape": 1.72,
           "ensemble": 53650,
           "ensemble_ape": 3.52,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-5",
@@ -62850,7 +62850,7 @@
           "model_15_ape": 0.04,
           "ensemble": 54419,
           "ensemble_ape": 3.88,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-4",
@@ -62866,7 +62866,7 @@
           "model_15_ape": 2.9,
           "ensemble": 42445,
           "ensemble_ape": 3.63,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-3",
@@ -62882,7 +62882,7 @@
           "model_15_ape": 8.26,
           "ensemble": 51160,
           "ensemble_ape": 8.92,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-2",
@@ -62898,7 +62898,7 @@
           "model_15_ape": 10.61,
           "ensemble": 51781,
           "ensemble_ape": 9.25,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-1 (Puncak)",
@@ -62914,7 +62914,7 @@
           "model_15_ape": 10.62,
           "ensemble": 51422,
           "ensemble_ape": 12.96,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Hari Natal",
@@ -62930,7 +62930,7 @@
           "model_15_ape": 15.48,
           "ensemble": 50026,
           "ensemble_ape": 11.15,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+1",
@@ -62946,7 +62946,7 @@
           "model_15_ape": 10.01,
           "ensemble": 50400,
           "ensemble_ape": 2.42,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+2",
@@ -62962,7 +62962,7 @@
           "model_15_ape": 3.38,
           "ensemble": 50782,
           "ensemble_ape": 4.41,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+3",
@@ -62978,7 +62978,7 @@
           "model_15_ape": 7.76,
           "ensemble": 39774,
           "ensemble_ape": 13.86,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+4",
@@ -62994,7 +62994,7 @@
           "model_15_ape": 7.56,
           "ensemble": 48948,
           "ensemble_ape": 8.8,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+5",
@@ -63010,7 +63010,7 @@
           "model_15_ape": 10.55,
           "ensemble": 49450,
           "ensemble_ape": 5.29,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Mlm Thn Baru",
@@ -63026,7 +63026,7 @@
           "model_15_ape": 4.32,
           "ensemble": 48799,
           "ensemble_ape": 0.92,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Tahun Baru",
@@ -63042,7 +63042,7 @@
           "model_15_ape": 35.28,
           "ensemble": 48448,
           "ensemble_ape": 28.54,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+8",
@@ -63058,7 +63058,7 @@
           "model_15_ape": 22.13,
           "ensemble": 51017,
           "ensemble_ape": 16.45,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 1",
@@ -63074,7 +63074,7 @@
           "model_15_ape": 5.17,
           "ensemble": 50098,
           "ensemble_ape": 0.68,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 2",
@@ -63090,7 +63090,7 @@
           "model_15_ape": 3.91,
           "ensemble": 41803,
           "ensemble_ape": 1.81,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+11",
@@ -63106,7 +63106,7 @@
           "model_15_ape": 3.04,
           "ensemble": 50382,
           "ensemble_ape": 7.0,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+12",
@@ -63122,7 +63122,7 @@
           "model_15_ape": 1.26,
           "ensemble": 51548,
           "ensemble_ape": 0.65,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         }
       ]
     },
@@ -63134,7 +63134,7 @@
         "mape": 5.25,
         "accuracy": 94.75,
         "status": "BAIK (MAPE <= 10%)",
-        "note": "Akurasi 94.75% — model Gabungan G3 (ensemble LightGBM Global + Hybrid Ensemble, bobot inverse-MAPE per gerbang; uji Nataru 2025).",
+        "note": "Akurasi 94.75% — model Ensemble Gabungan (bobot inverse-MAPE per gerbang; uji Nataru 2025).",
         "mae": 3030,
         "rmse": 4296,
         "r2": 0.549
@@ -63157,7 +63157,7 @@
         "model_15_mape": 7.7,
         "ensemble_prediction": 1222639,
         "ensemble_mape": 6.32,
-        "best_model": "Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)",
+        "best_model": "Ensemble Gabungan (LightGBM Global + Hybrid Ensemble)",
         "forecast_2026_2027": 1232516
       },
       "summary": {
@@ -71814,7 +71814,7 @@
           "model_15_ape": 1.6,
           "ensemble": 65032,
           "ensemble_ape": 1.28,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-7",
@@ -71830,7 +71830,7 @@
           "model_15_ape": 2.91,
           "ensemble": 63426,
           "ensemble_ape": 3.36,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-6",
@@ -71846,7 +71846,7 @@
           "model_15_ape": 5.05,
           "ensemble": 64692,
           "ensemble_ape": 4.26,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-5",
@@ -71862,7 +71862,7 @@
           "model_15_ape": 1.44,
           "ensemble": 62782,
           "ensemble_ape": 0.46,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-4",
@@ -71878,7 +71878,7 @@
           "model_15_ape": 0.39,
           "ensemble": 54194,
           "ensemble_ape": 1.0,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-3",
@@ -71894,7 +71894,7 @@
           "model_15_ape": 6.01,
           "ensemble": 64408,
           "ensemble_ape": 5.96,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-2",
@@ -71910,7 +71910,7 @@
           "model_15_ape": 10.4,
           "ensemble": 63101,
           "ensemble_ape": 5.73,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H-1 (Puncak)",
@@ -71926,7 +71926,7 @@
           "model_15_ape": 8.67,
           "ensemble": 59316,
           "ensemble_ape": 13.51,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Hari Natal",
@@ -71942,7 +71942,7 @@
           "model_15_ape": 13.06,
           "ensemble": 55514,
           "ensemble_ape": 5.93,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+1",
@@ -71958,7 +71958,7 @@
           "model_15_ape": 7.71,
           "ensemble": 59245,
           "ensemble_ape": 1.5,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+2",
@@ -71974,7 +71974,7 @@
           "model_15_ape": 1.44,
           "ensemble": 60703,
           "ensemble_ape": 0.34,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+3",
@@ -71990,7 +71990,7 @@
           "model_15_ape": 5.89,
           "ensemble": 53973,
           "ensemble_ape": 5.89,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+4",
@@ -72006,7 +72006,7 @@
           "model_15_ape": 9.6,
           "ensemble": 61582,
           "ensemble_ape": 5.54,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+5",
@@ -72022,7 +72022,7 @@
           "model_15_ape": 11.04,
           "ensemble": 61005,
           "ensemble_ape": 1.68,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Mlm Thn Baru",
@@ -72038,7 +72038,7 @@
           "model_15_ape": 10.44,
           "ensemble": 53807,
           "ensemble_ape": 0.32,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Tahun Baru",
@@ -72054,7 +72054,7 @@
           "model_15_ape": 25.09,
           "ensemble": 57240,
           "ensemble_ape": 27.08,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+8",
@@ -72070,7 +72070,7 @@
           "model_15_ape": 17.41,
           "ensemble": 60072,
           "ensemble_ape": 13.44,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 1",
@@ -72086,7 +72086,7 @@
           "model_15_ape": 7.91,
           "ensemble": 59495,
           "ensemble_ape": 4.37,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "Puncak Balik 2",
@@ -72102,7 +72102,7 @@
           "model_15_ape": 4.12,
           "ensemble": 53681,
           "ensemble_ape": 1.15,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+11",
@@ -72118,7 +72118,7 @@
           "model_15_ape": 5.45,
           "ensemble": 61880,
           "ensemble_ape": 5.32,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         },
         {
           "label": "H+12",
@@ -72134,7 +72134,7 @@
           "model_15_ape": 6.06,
           "ensemble": 61485,
           "ensemble_ape": 2.24,
-          "best_model": "G3"
+          "best_model": "Ensemble Gabungan"
         }
       ]
     }
@@ -72142,7 +72142,7 @@
   "benchmarks": [
     {
       "rank": 1,
-      "name": "Gabungan G3 — Ensemble LightGBM Global + Hybrid Ensemble (MODEL AKTIF)",
+      "name": "Ensemble Gabungan — LightGBM Global + Hybrid Ensemble (MODEL AKTIF)",
       "is_active": true,
       "transform": "Ensemble (Log1p + Log-Rasio)",
       "objective": "Inverse-MAPE Weighted",
@@ -72167,7 +72167,7 @@
       "mae": 3429,
       "rmse": 5696,
       "r2": 0.7184,
-      "note": "Induk G3 — Ensemble 3-level LightGBM (55% Directional + 25% Global + 20% Per-Gate), target log(volume/dow_anchor), latih s.d. 30 Nov 2026. Backtest Nataru 2025 terverifikasi 8,21% (168 obs); total Nataru 7.033.215 (-0,44% YoY); puncak masuk 3 Jan."
+      "note": "Induk Ensemble Gabungan — Ensemble 3-level LightGBM (55% Directional + 25% Global + 20% Per-Gate), target log(volume/dow_anchor), latih s.d. 30 Nov 2026. Backtest Nataru 2025 terverifikasi 8,21% (168 obs); total Nataru 7.033.215 (-0,44% YoY); puncak masuk 3 Jan."
     },
     {
       "rank": 3,
