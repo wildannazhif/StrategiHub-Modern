@@ -484,7 +484,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
               <h3 className="font-bold text-slate-900 dark:text-white text-base">Proyeksi Gerbang Tol 2027</h3>
             </div>
             <p className="text-xs text-slate-500 mt-1">
-              Model Gabungan G3 — ensemble bobot inverse-MAPE per gerbang dari E26 tanpa-Lebaran (LightGBM L1, 50 fitur) dan Novi Hybrid 26F — untuk proyeksi volume kendaraan harian delapan gerbang tol 16 November 2026 – 6 Januari 2027.
+              Model Gabungan G3 — ensemble bobot inverse-MAPE per gerbang dari LightGBM Global (LightGBM L1, 50 fitur tanpa fitur Lebaran) dan Hybrid Ensemble (26 Fitur) — untuk proyeksi volume kendaraan harian delapan gerbang tol 16 November 2026 – 6 Januari 2027.
             </p>
           </div>
         </div>
@@ -550,7 +550,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
         <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-slate-500">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-sky-500" />
-            <strong className="text-slate-700 dark:text-slate-300 font-sans">Model aktif: Gabungan G3 (E26 + Novi)</strong> • Backtest MAPE 7,80% • Data latih 1 Des 2024 – 15 Nov 2026 (715H/GT • 5.720 observasi)
+            <strong className="text-slate-700 dark:text-slate-300 font-sans">Model aktif: Gabungan G3 (LightGBM Global + Hybrid Ensemble)</strong> • Backtest MAPE 7,80% • Data latih 1 Des 2024 – 15 Nov 2026 (715H/GT • 5.720 observasi)
           </span>
           <span className="text-slate-300 dark:text-slate-700 hidden md:inline">•</span>
           <span className="flex items-center gap-1.5">
@@ -718,7 +718,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
 
         <p className="text-[11px] text-slate-500 font-mono leading-relaxed">
           <strong className="text-violet-600 dark:text-violet-400 font-sans">Partisi & Fitur:</strong>{' '}
-          Backtest: uji one-step Nataru 2025 (168 observasi) • Bobot G3 difit dari backtest yang sama (in-sample) • Induk E26: latih 1 Des 2024 – 16 Des 2025 (3.048 observasi, uji) & refit s.d. 15 Nov 2026 (5.720 observasi, forecast); 50 fitur F1 + bobot sampel H-1 ×6 • Induk Novi: 26 fitur, latih s.d. 30 Nov 2026 (5.840 observasi). Imputasi bertingkat tier-1 s.d tier-4 dengan integritas {formatDecimal(forecastData.meta.original_sensor_pct, 2)}% data riil sensor.
+          Backtest: uji one-step Nataru 2025 (168 observasi) • Bobot G3 difit dari backtest yang sama (in-sample) • Induk LightGBM Global: latih 1 Des 2024 – 16 Des 2025 (3.048 observasi, uji) & refit s.d. 15 Nov 2026 (5.720 observasi, forecast); 50 fitur F1 + bobot sampel H-1 ×6 • Induk Hybrid Ensemble: 26 fitur, latih s.d. 30 Nov 2026 (5.840 observasi). Imputasi bertingkat tier-1 s.d tier-4 dengan integritas {formatDecimal(forecastData.meta.original_sensor_pct, 2)}% data riil sensor.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
