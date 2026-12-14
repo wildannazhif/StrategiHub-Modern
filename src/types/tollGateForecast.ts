@@ -153,8 +153,8 @@ export interface TollGateBenchmark {
   is_active?: boolean;
   transform: string;
   objective: string;
-  // Hiperparameter model tunggal; opsional karena baris ensemble (Gabungan G3, Hybrid Ensemble)
-  // tidak punya satu konfigurasi pohon — G3 adalah rata-rata tertimbang dua model induk.
+  // Hiperparameter model tunggal; opsional karena baris ensemble (Ensemble Gabungan, Hybrid Ensemble)
+  // tidak punya satu konfigurasi pohon — Ensemble Gabungan adalah rata-rata tertimbang dua model induk.
   trees?: number;
   learning_rate: string;
   leaves?: number;

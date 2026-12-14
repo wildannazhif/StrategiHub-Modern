@@ -696,17 +696,17 @@ export const GlossaryWorkspace: React.FC = () => {
               <div className="p-3 rounded-lg bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800">
                 <div className="text-[10px] uppercase tracking-wider text-violet-700 dark:text-violet-400 font-bold">Model Terpilih</div>
                 <div className="text-xl font-black font-mono text-violet-700 dark:text-violet-300 mt-1">7,80%</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">MAPE Gabungan G3 (Ensemble LightGBM Global + Hybrid Ensemble)</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">MAPE Ensemble Gabungan (LightGBM Global + Hybrid Ensemble)</div>
               </div>
             </div>
 
             <div className="p-4 rounded-lg bg-violet-50/70 dark:bg-violet-950/30 border border-violet-300 dark:border-violet-800 space-y-3">
               <h4 className="font-bold text-violet-900 dark:text-violet-200 text-xs flex items-center gap-2">
                 <Layers className="w-4 h-4" />
-                Model Aktif: Gabungan G3 — Ensemble LightGBM Global + Hybrid Ensemble (Bobot Inverse-MAPE per Gerbang)
+                Model Aktif: Ensemble Gabungan — LightGBM Global + Hybrid Ensemble (Bobot Inverse-MAPE per Gerbang)
               </h4>
               <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                G3 bukan model yang dilatih ulang, melainkan <strong>rata-rata tertimbang dari prediksi dua model induk</strong>, dihitung per gerbang per hari:{' '}
+                Ensemble Gabungan bukan model yang dilatih ulang, melainkan <strong>rata-rata tertimbang dari prediksi dua model induk</strong>, dihitung per gerbang per hari:{' '}
                 <code className="bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded font-mono text-violet-700 dark:text-violet-300">pred = (1 − w_g) × LightGBM Global + w_g × Hybrid Ensemble</code>, dengan{' '}
                 <code className="bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded font-mono text-violet-700 dark:text-violet-300">w_g = (1/MAPE Hybrid Ensemble,g) ÷ (1/MAPE Hybrid Ensemble,g + 1/MAPE LightGBM Global,g)</code>{' '}
                 dari backtest one-step Nataru 2025 (168 observasi). Model yang terbukti lebih akurat di suatu gerbang mendapat porsi lebih besar di gerbang itu.
@@ -714,7 +714,7 @@ export const GlossaryWorkspace: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-[11px]">
                   <thead className="font-mono text-[10px] text-slate-500 uppercase border-b border-violet-200 dark:border-violet-800">
-                    <tr><th className="py-1.5 pr-2">Gerbang</th><th className="py-1.5 pr-2">Arah</th><th className="py-1.5 pr-2 text-right">MAPE LightGBM Global</th><th className="py-1.5 pr-2 text-right">MAPE Hybrid Ensemble</th><th className="py-1.5 pr-2 text-right">Bobot Hybrid Ensemble (w_g)</th><th className="py-1.5 text-right">MAPE G3</th></tr>
+                    <tr><th className="py-1.5 pr-2">Gerbang</th><th className="py-1.5 pr-2">Arah</th><th className="py-1.5 pr-2 text-right">MAPE LightGBM Global</th><th className="py-1.5 pr-2 text-right">MAPE Hybrid Ensemble</th><th className="py-1.5 pr-2 text-right">Bobot Hybrid Ensemble (w_g)</th><th className="py-1.5 text-right">MAPE Ensemble Gabungan</th></tr>
                   </thead>
                   <tbody className="divide-y divide-violet-100 dark:divide-violet-900 font-mono text-slate-700 dark:text-slate-200">
                     <tr><td className="py-1 pr-2">GT Cikampek Utama 1</td><td className="py-1 pr-2">KELUAR</td><td className="py-1 pr-2 text-right">12,29%</td><td className="py-1 pr-2 text-right">9,83%</td><td className="py-1 pr-2 text-right font-bold">0,556</td><td className="py-1 text-right">9,63%</td></tr>
@@ -731,11 +731,11 @@ export const GlossaryWorkspace: React.FC = () => {
               </div>
               <ul className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed space-y-1 list-disc pl-4">
                 <li><strong>Kedua induk:</strong> LightGBM Global — LightGBM L1, 50 fitur tanpa fitur Lebaran, seasonal-lag, bobot H-1 ×6, latih 1 Des 2024–15 Nov 2026 (MAPE backtest 9,90%); Hybrid Ensemble (26 Fitur) — ensemble 3-level LightGBM (55% Directional + 25% Global + 20% Per-Gate), target log(volume/dow_anchor), latih s.d. 30 Nov 2026 (MAPE backtest 8,21%).</li>
-                <li><strong>Backtest Gabungan G3:</strong> MAPE 7,80% / RMSE 4.953 / R² pooled 0,787 / MAE 3.291 kend/hari (168 observasi). G3 tidak pernah lebih buruk dari induk terburuk di gerbang mana pun (8/8); perbaikan terbesar di KH1 (14,71% → 8,68%) dan CK1 (12,29% → 9,63%).</li>
+                <li><strong>Backtest Ensemble Gabungan:</strong> MAPE 7,80% / RMSE 4.953 / R² pooled 0,787 / MAE 3.291 kend/hari (168 observasi). Ensemble Gabungan tidak pernah lebih buruk dari induk terburuk di gerbang mana pun (8/8); perbaikan terbesar di KH1 (14,71% → 8,68%) dan CK1 (12,29% → 9,63%).</li>
                 <li><strong>Forecast Nataru 21H:</strong> total 6.971.377 (−1,32% YoY); keluar 3.418.648 / masuk 3.552.729; neto masuk−keluar +134.081 (dalam rentang sejarah +81–148 rb); puncak nasional 24 Des 366.516; puncak keluar 24 Des 189.340; puncak masuk 3 Jan 196.361.</li>
-                <li><strong>Efek diskon tol BPJT 30% pada G3:</strong> +581 kendaraan (di antara LightGBM Global +171 dan Hybrid Ensemble +1.009) — diskon tetap bukan pembeda.</li>
-                <li><strong>WFA tidak diimplementasikan</strong> model mana pun (termasuk G3). Bila WFA diterapkan, sesuaikan puncak 24 Des ke bawah ~18% sesuai simulasi survei Kemenhub.</li>
-                <li><strong>Caveat:</strong> bobot G3 difit dari backtest yang sama dengan yang dipakai menilai (in-sample), jadi MAPE 7,80% sedikit optimistis. Bukti blending benar-benar membantu: aturan 50/50 tanpa parameter fit pun mengalahkan kedua induk (MAPE 8,17%). Distilasi ke satu LightGBM tunggal gagal (fidelity terbaik 7,22% vs ambang 2%; backtest terbaik 11,31%) — ensemble tetap bentuk yang benar.</li>
+                <li><strong>Efek diskon tol BPJT 30% pada Ensemble Gabungan:</strong> +581 kendaraan (di antara LightGBM Global +171 dan Hybrid Ensemble +1.009) — diskon tetap bukan pembeda.</li>
+                <li><strong>WFA tidak diimplementasikan</strong> model mana pun (termasuk Ensemble Gabungan). Bila WFA diterapkan, sesuaikan puncak 24 Des ke bawah ~18% sesuai simulasi survei Kemenhub.</li>
+                <li><strong>Caveat:</strong> bobot Ensemble Gabungan difit dari backtest yang sama dengan yang dipakai menilai (in-sample), jadi MAPE 7,80% sedikit optimistis. Bukti blending benar-benar membantu: aturan 50/50 tanpa parameter fit pun mengalahkan kedua induk (MAPE 8,17%). Distilasi ke satu LightGBM tunggal gagal (fidelity terbaik 7,22% vs ambang 2%; backtest terbaik 11,31%) — ensemble tetap bentuk yang benar.</li>
               </ul>
             </div>
 
@@ -792,7 +792,7 @@ export const GlossaryWorkspace: React.FC = () => {
                   <Layers className="w-4 h-4 text-violet-600 dark:text-violet-400" />
                   Matriks 50 Fitur Induk LightGBM Global Forecasting Gerbang Tol (Urutan Berdasarkan Tingkat Pengaruh)
                 </h4>
-                <span className="text-[10px] font-mono text-slate-400">Target: log1p(volume kendaraan) • Gain = rata-rata total split-gain LightGBM atas 8 model gerbang induk LightGBM Global tanpa fitur Lebaran (refit s.d. 15 Nov 2026; F1, bobot H-1 ×6). Matriks ini mendokumentasikan fitur induk LightGBM Global — Gabungan G3 tidak menambah fitur baru. Gain 0 = fitur tidak pernah dipilih sebagai split.</span>
+                <span className="text-[10px] font-mono text-slate-400">Target: log1p(volume kendaraan) • Gain = rata-rata total split-gain LightGBM atas 8 model gerbang induk LightGBM Global tanpa fitur Lebaran (refit s.d. 15 Nov 2026; F1, bobot H-1 ×6). Matriks ini mendokumentasikan fitur induk LightGBM Global — Ensemble Gabungan tidak menambah fitur baru. Gain 0 = fitur tidak pernah dipilih sebagai split.</span>
               </div>
               <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
                 <table className="w-full text-left text-xs">
@@ -831,13 +831,13 @@ export const GlossaryWorkspace: React.FC = () => {
               <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                 <strong className="text-slate-900 dark:text-white text-xs block mb-1">Partisi Out-of-Time</strong>
                 <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Model uji: latih 1 Des 2024–16 Des 2025 (3.048 observasi). Testing murni: 17 Des 2025–6 Jan 2026 (168 observasi / 21 hari × 8 GT). Model forecast: refit s.d. 15 Nov 2026 (5.720 observasi). Proyeksi operasional: 16 Nov 2026–6 Jan 2027 (416 observasi / 52 hari × 8 GT). Gabungan G3: bobot per gerbang difit dari backtest 168 observasi yang sama; induk Hybrid Ensemble dilatih s.d. 30 Nov 2026 (5.840 observasi, 26 fitur).
+                  Model uji: latih 1 Des 2024–16 Des 2025 (3.048 observasi). Testing murni: 17 Des 2025–6 Jan 2026 (168 observasi / 21 hari × 8 GT). Model forecast: refit s.d. 15 Nov 2026 (5.720 observasi). Proyeksi operasional: 16 Nov 2026–6 Jan 2027 (416 observasi / 52 hari × 8 GT). Ensemble Gabungan: bobot per gerbang difit dari backtest 168 observasi yang sama; induk Hybrid Ensemble dilatih s.d. 30 Nov 2026 (5.840 observasi, 26 fitur).
                 </p>
               </div>
               <div className="p-3 rounded-lg bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900">
                 <strong className="text-emerald-900 dark:text-emerald-200 text-xs block mb-1">Kontrol Zero Leakage</strong>
                 <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Fitur lag dan rolling hanya memakai nilai sebelum hari target. Model induk LightGBM Global tidak melihat periode testing saat training; MAPE Gabungan G3 7,80% (Akurasi 92,20% • MAE 3.291 kend/hari • RMSE 4.953 • R² pooled 0,787) dihitung terhadap 168 observasi sensor asli Posko Nataru. Bobot G3 difit dari backtest yang sama (in-sample). Catatan: angka 9,31% model lama adalah metrik TEST (bukan full-fit) — sudah divalidasi ulang (tuning/validation_931).
+                  Fitur lag dan rolling hanya memakai nilai sebelum hari target. Model induk LightGBM Global tidak melihat periode testing saat training; MAPE Ensemble Gabungan 7,80% (Akurasi 92,20% • MAE 3.291 kend/hari • RMSE 4.953 • R² pooled 0,787) dihitung terhadap 168 observasi sensor asli Posko Nataru. Bobot Ensemble Gabungan difit dari backtest yang sama (in-sample). Catatan: angka 9,31% model lama adalah metrik TEST (bukan full-fit) — sudah divalidasi ulang (tuning/validation_931).
                 </p>
               </div>
             </div>
@@ -845,7 +845,7 @@ export const GlossaryWorkspace: React.FC = () => {
             <div className="p-3.5 rounded-lg bg-amber-50/70 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800">
               <strong className="text-amber-900 dark:text-amber-200 text-xs block mb-1">⚠️ Catatan Penting — Periode Bahu 16 Nov–16 Des 2026</strong>
               <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                Gabungan G3 dipakai untuk 21 hari Nataru (17 Des 2026–6 Jan 2027: 6.971.377 kendaraan, −1,32% YoY). Deret bahu 16 Nov–16 Des mentah (10.271.950, LightGBM Global) ketinggian di CK1, KH1, dan Cikupa 1 karena jangkar aktual 2025 sudah kedaluwarsa — ada level break sejak Jan 2026 (CK1/KH1 turun 45–49% dari level Nov 2025) yang tidak tertangkap jangkar tahun lalu; koreksi level kasar bahu ≈ 8.720.504. Untuk periode bahu gunakan baseline, Gabungan G3 hanya untuk Nataru.
+                Ensemble Gabungan dipakai untuk 21 hari Nataru (17 Des 2026–6 Jan 2027: 6.971.377 kendaraan, −1,32% YoY). Deret bahu 16 Nov–16 Des mentah (10.271.950, LightGBM Global) ketinggian di CK1, KH1, dan Cikupa 1 karena jangkar aktual 2025 sudah kedaluwarsa — ada level break sejak Jan 2026 (CK1/KH1 turun 45–49% dari level Nov 2025) yang tidak tertangkap jangkar tahun lalu; koreksi level kasar bahu ≈ 8.720.504. Untuk periode bahu gunakan baseline, Ensemble Gabungan hanya untuk Nataru.
               </p>
             </div>
           </div>
