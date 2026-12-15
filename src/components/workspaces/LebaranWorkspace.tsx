@@ -10,6 +10,7 @@ interface LebaranWorkspaceProps {
   lebaranDaily: LebaranDailyEntry[];
   surgeSummary: SurgeSummary;
   monthlySummary?: MonthlySummaryEntry[];
+  dailyTimeline?: any[];
   metricsSummary?: Record<string, any>;
   isDarkMode: boolean;
   globalMetric?: 'pnp' | 'arm';
@@ -20,6 +21,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
   lebaranDaily,
   surgeSummary,
   monthlySummary = [],
+  dailyTimeline = [],
   metricsSummary,
   isDarkMode,
   globalMetric = 'pnp',
@@ -147,11 +149,21 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
   }, [lebaranDaily, isDarkMode, chartMode, selectedMetric, selectedDirection]);
 
   // Dynamic surge calculations for the heatmap table
+  // Baseline: median harian 1 Jan – 12 Mar 2026 (71 hari) per moda/metrik/arah.
   const dynamicSurgeData = useMemo(() => {
-    const feb = monthlySummary?.[1] as any;
     const d_mudik = lebaranDaily.find((d) => d.date === '2026-03-18');
     const d_balik1 = lebaranDaily.find((d) => d.date === '2026-03-24');
     const d_balik2 = lebaranDaily.find((d) => d.date === '2026-03-29');
+    const baselineRows = (dailyTimeline || []).filter(
+      (r: any) => r.date >= '2026-01-01' && r.date <= '2026-03-12'
+    );
+
+    const median = (vals: number[]) => {
+      if (!vals.length) return 0;
+      const sorted = [...vals].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    };
 
     const modes: Array<'UDARA' | 'KA' | 'BUS' | 'ASDP' | 'LAUT' | 'TOTAL'> = [
       'UDARA',
@@ -163,28 +175,10 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
     ];
 
     return modes.map((m) => {
-      let baseline = 0;
-      if (feb) {
-        if (m === 'TOTAL') {
-          if (selectedMetric === 'pnp') {
-            const key = selectedDirection === 'brg' ? 'pbrg_TOTAL' : selectedDirection === 'dat' ? 'pdat_TOTAL' : 'TOTAL';
-            baseline = Math.round((Number(feb[key]) || Number(feb.TOTAL) || 0) / 28);
-          } else {
-            const key = selectedDirection === 'brg' ? 'abrg_TOTAL' : selectedDirection === 'dat' ? 'adat_TOTAL' : 'arm_TOTAL';
-            baseline = Math.round((Number(feb[key]) || Number(feb.arm_TOTAL) || 0) / 28);
-          }
-        } else {
-          if (selectedMetric === 'pnp') {
-            const key = selectedDirection === 'brg' ? `pbrg_${m}` : selectedDirection === 'dat' ? `pdat_${m}` : m;
-            baseline = Math.round((Number(feb[key]) || Number(feb[m]) || 0) / 28);
-          } else {
-            const key = selectedDirection === 'brg' ? `abrg_${m}` : selectedDirection === 'dat' ? `adat_${m}` : `arm_${m}`;
-            baseline = Math.round((Number(feb[key]) || Number(feb[`arm_${m}`]) || 0) / 28);
-          }
-        }
-      } else {
-        baseline = surgeSummary[m]?.baseline || 1;
-      }
+      const vals = baselineRows
+        .map((r: any) => (m === 'TOTAL' ? getLebaranTotal(r) : getLebaranValue(r, m)))
+        .filter((v: number) => v > 0);
+      const baseline = vals.length ? Math.round(median(vals)) : surgeSummary[m]?.baseline || 1;
 
       const mudikVal = m === 'TOTAL' ? (d_mudik ? getLebaranTotal(d_mudik) : 0) : (d_mudik ? getLebaranValue(d_mudik, m) : 0);
       const balik1Val = m === 'TOTAL' ? (d_balik1 ? getLebaranTotal(d_balik1) : 0) : (d_balik1 ? getLebaranValue(d_balik1, m) : 0);
@@ -205,7 +199,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
         surgeBalik2,
       };
     });
-  }, [lebaranDaily, monthlySummary, surgeSummary, selectedMetric, selectedDirection]);
+  }, [lebaranDaily, dailyTimeline, surgeSummary, selectedMetric, selectedDirection]);
 
   // Heatmap styling calculation (interpolates color based on surge percentage)
   const getHeatmapStyle = (percent: number) => {
@@ -403,10 +397,10 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
           <div>
             <div className="pb-2.5 border-b border-slate-100 dark:border-slate-800">
               <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-tight">
-                Persentase Lonjakan (%) terhadap Baseline Normal (Rata-rata Harian Februari 2026)
+                Persentase Lonjakan (%) terhadap Baseline Normal (Median 1 Jan – 12 Mar 2026)
               </h4>
               <p className="text-[11px] text-slate-500 mt-1">
-                Heatmap lonjakan volume per moda pada tiga puncak masa Lebaran terhadap baseline normal pra-Lebaran (rata-rata harian Februari 2026).
+                Heatmap lonjakan volume per moda pada tiga puncak masa Lebaran terhadap baseline normal pra-Lebaran (median harian 1 Jan – 12 Mar 2026, 71 hari).
               </p>
             </div>
 
@@ -509,7 +503,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
               Tabel Komparasi Angka Lonjakan Puncak Lebaran
             </h4>
             <p className="text-xs text-slate-500 mt-0.5">
-              Perbandingan baseline harian normal (Rata-rata Harian Februari 2026) dengan volume puncak arus mudik dan arus balik — {isPnp ? 'Penumpang' : 'Armada'} ({selectedDirection === 'brg' ? 'Keberangkatan' : selectedDirection === 'dat' ? 'Kedatangan' : 'Dua Arah'})
+              Perbandingan baseline harian normal (Median 1 Jan – 12 Mar 2026) dengan volume puncak arus mudik dan arus balik — {isPnp ? 'Penumpang' : 'Armada'} ({selectedDirection === 'brg' ? 'Keberangkatan' : selectedDirection === 'dat' ? 'Kedatangan' : 'Dua Arah'})
             </p>
           </div>
           <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
@@ -522,7 +516,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
                 <th className="py-2.5 px-3 font-semibold">Moda Transportasi</th>
-                <th className="py-2.5 px-3 text-right font-semibold">Baseline Normal (Rerata Feb 2026)</th>
+                <th className="py-2.5 px-3 text-right font-semibold">Baseline Normal (Median 1 Jan – 12 Mar)</th>
                 <th className="py-2.5 px-3 text-right font-semibold text-purple-700 dark:text-purple-400">Puncak Mudik (18 Mar / H-3)</th>
                 <th className="py-2.5 px-3 text-right font-semibold text-purple-700 dark:text-purple-400">Lonjakan (%)</th>
                 <th className="py-2.5 px-3 text-right font-semibold text-rose-700 dark:text-rose-400">Puncak Balik 1 (24 Mar / H+3)</th>

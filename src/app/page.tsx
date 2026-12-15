@@ -201,6 +201,7 @@ export default function Home() {
                 lebaranDaily={data.lebaran_daily}
                 surgeSummary={data.surge_summary}
                 monthlySummary={data.monthly_summary}
+                dailyTimeline={data.daily_timeline}
                 metricsSummary={data.metrics_summary}
                 isDarkMode={isDarkMode}
                 globalMetric={globalMetric}
