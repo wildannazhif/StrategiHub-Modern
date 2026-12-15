@@ -953,13 +953,13 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
           <span className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
           <strong className="text-slate-700 dark:text-slate-300 font-sans">Data Latih:</strong>{' '}
-          {isAllProv ? '1 Jan 2025 – 30 Nov 2026 (699H • API T1–T3 Hubnet)' : `1 Jan 2025 – 30 Nov 2026 (${selectedProv})`}
+          {isAllProv ? '1 Jan 2024 – 17 Des 2025 (Retrain s.d. 31 Okt 2026 • 1.035H)' : '1 Jan – 1 Sep 2026 (Retrain s.d. 31 Okt 2026 • 304H)'}
           </span>
           <span className="text-slate-300 dark:text-slate-700 hidden md:inline">•</span>
           <span className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-amber-500 inline-block" />
           <strong className="text-slate-700 dark:text-slate-300 font-sans">Data Uji:</strong>{' '}
-          {isAllProv ? '1–8 Des 2026 (Uji Buta Out-of-Sample)' : `1–8 Des 2026 (Uji Buta ${selectedProv})`}
+          {isAllProv ? '18 Des 2025 – 4 Jan 2026 (18H Nataru)' : '2 Sep – 29 Sep 2026 (28H Holdout)'}
           </span>
           <span className="text-slate-300 dark:text-slate-700 hidden md:inline">•</span>
           <span className="flex items-center gap-1.5">
@@ -974,9 +974,9 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
         {/* Card 1: Total Volume Nataru */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-            <span>Proyeksi Nataru 26/27 (19 Hari Posko) {isAllProv ? '(Nasional)' : `(${selectedProv})`}</span>
+            <span>Proyeksi Nataru 26/27 (18 Hari) {isAllProv ? '(Nasional)' : `(${selectedProv})`}</span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
-              18 Des – 5 Jan
+              18 Des – 4 Jan
             </span>
           </div>
           <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">
@@ -1140,7 +1140,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
         <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
           <div>
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">
-              Tabel Komparasi Antarmoda Periode Nataru (19 Hari Posko: 18 Des 2026 – 5 Jan 2027)
+              Tabel Komparasi Antarmoda Periode Nataru (18 Hari: 18 Des 2026 – 4 Jan 2027)
             </h4>
             <p className="text-xs text-slate-500 mt-0.5">
               Perbandingan akumulasi proyeksi 2026 terhadap realisasi tahun 2025 per moda transportasi ({isAllProv ? 'Nasional' : selectedProv}).
@@ -1238,8 +1238,8 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
         <p className="text-xs text-slate-600 dark:text-slate-400 font-mono leading-relaxed pt-1">
           <strong className="text-indigo-600 dark:text-indigo-400 font-sans">Partisi & Fitur:</strong>{' '}
           {isAllProv
-            ? 'Data Latih: 1 Jan 2025 – 30 Nov 2026 (699H) • Data Uji: 1–8 Des 2026 (Uji Buta) • Posko: 19H (18 Des – 5 Jan) • Fitur: 21 Fitur LightGBM (incl. Isra Mikraj 5 Jan, WFH/WFA, Diskon Tarif, & dow_anchor).'
-            : `Data Latih: 1 Jan 2025 – 30 Nov 2026 (699H) • Data Uji: 1–8 Des 2026 (${selectedProv}) • Fitur: 21 Fitur LightGBM (incl. Isra Mikraj 5 Jan, WFH/WFA, & Diskon Tarif).`}
+            ? 'Data Latih: 1 Jan 2024 – 17 Des 2025 • Data Uji: 18 Des 2025 – 4 Jan 2026 (18H Posko Nataru) • Retrain: 1.035H • Fitur: 13 Fitur Terstandarisasi (incl. Tanggal Merah SKB 3 Menteri).'
+            : `Data Latih: 1 Jan – 1 Sep 2026 (244H) • Data Uji: 2 – 29 Sep 2026 (28H Holdout ${selectedProv}) • Retrain: 304H • Fitur: 13 Fitur Terstandarisasi (incl. Tanggal Merah).`}
         </p>
 
         {/* 3 Metric Cards: MAPE, RMSE, MAE */}
