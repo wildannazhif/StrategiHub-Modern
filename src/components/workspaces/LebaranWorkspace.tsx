@@ -403,10 +403,10 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
           <div>
             <div className="pb-2.5 border-b border-slate-100 dark:border-slate-800">
               <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-tight">
-                Persentase Lonjakan (%) terhadap Baseline Normal (Median 1 Jan - 12 Mar 2026)
+                Persentase Lonjakan (%) terhadap Baseline Normal (Rata-rata Harian Februari 2026)
               </h4>
               <p className="text-[11px] text-slate-500 mt-1">
-                Heatmap lonjakan volume per moda pada tiga puncak masa Lebaran terhadap baseline normal pra-Lebaran.
+                Heatmap lonjakan volume per moda pada tiga puncak masa Lebaran terhadap baseline normal pra-Lebaran (rata-rata harian Februari 2026).
               </p>
             </div>
 
@@ -509,7 +509,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
               Tabel Komparasi Angka Lonjakan Puncak Lebaran
             </h4>
             <p className="text-xs text-slate-500 mt-0.5">
-              Perbandingan baseline harian normal (Median 1 Jan - 12 Mar 2026) dengan volume puncak arus mudik dan arus balik — {isPnp ? 'Penumpang' : 'Armada'} ({selectedDirection === 'brg' ? 'Keberangkatan' : selectedDirection === 'dat' ? 'Kedatangan' : 'Dua Arah'})
+              Perbandingan baseline harian normal (Rata-rata Harian Februari 2026) dengan volume puncak arus mudik dan arus balik — {isPnp ? 'Penumpang' : 'Armada'} ({selectedDirection === 'brg' ? 'Keberangkatan' : selectedDirection === 'dat' ? 'Kedatangan' : 'Dua Arah'})
             </p>
           </div>
           <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
@@ -522,7 +522,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
                 <th className="py-2.5 px-3 font-semibold">Moda Transportasi</th>
-                <th className="py-2.5 px-3 text-right font-semibold">Baseline Normal (1 Jan - 12 Mar)</th>
+                <th className="py-2.5 px-3 text-right font-semibold">Baseline Normal (Rerata Feb 2026)</th>
                 <th className="py-2.5 px-3 text-right font-semibold text-purple-700 dark:text-purple-400">Puncak Mudik (18 Mar / H-3)</th>
                 <th className="py-2.5 px-3 text-right font-semibold text-purple-700 dark:text-purple-400">Lonjakan (%)</th>
                 <th className="py-2.5 px-3 text-right font-semibold text-rose-700 dark:text-rose-400">Puncak Balik 1 (24 Mar / H+3)</th>
