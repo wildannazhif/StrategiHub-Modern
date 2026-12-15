@@ -181,7 +181,15 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
         list = provData?.benchmarks || forecastData?.benchmarks || [];
       }
     }
-    return (list || []).slice(0, 5);
+    // Baris champion di tabel benchmark disamakan ke champion_model backend
+    // (bundle lama memuat MAPE 2,86 / RMSE 32.884 yang mustahil: RMSE < MAE).
+    const champ = forecastData?.champion_model;
+    const normalized = (list || []).map((b: any) =>
+      champ && selectedModa === 'TOTAL' && b.model_code === champ.code
+        ? { ...b, mape: champ.mape, rmse: champ.rmse, mae: champ.mae, wape: champ.wape, dir_acc: champ.dir_acc }
+        : b
+    );
+    return normalized.slice(0, 5);
   }, [isAllProv, provData, forecastData, selectedModa]);
 
   // Peak values for 2024 and 2025 Nataru (Strictly Penumpang Berangkat & Armada Berangkat)

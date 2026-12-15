@@ -402,7 +402,7 @@ export const GlossaryWorkspace: React.FC = () => {
               </h3>
             </div>
             <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
-              🏆 Model Terbaik: LightGBM Regressor (MAPE 2,86% Nataru • 3,15% Lebaran)
+              🏆 Model Terbaik: LightGBM Regressor (MAPE 3,29% Nataru • 3,15% Lebaran)
             </span>
           </div>
 
@@ -412,7 +412,7 @@ export const GlossaryWorkspace: React.FC = () => {
               title="1. LightGBM Regressor (Model Terbaik • 13 Fitur Terstandarisasi)"
               math="\hat{y}_t^{(M)} = \hat{y}_t^{(0)} + \sum_{m=1}^{M} \eta f_m(\mathbf{x}_t), \quad \min_{f} \sum_{t} |y_t - \hat{y}_t| + \lambda \Omega(f)"
               explanation="Model Machine Learning berbasis Gradient Boosted Decision Trees (GBDT) dengan fungsi objektif L1 (MAE loss). Dilatih menggunakan 13 fitur terstandarisasi: 4 fitur kalender (DOW, day, month, weekend), 3 fitur tanggal merah kalender Indonesia resmi SKB 3 Menteri (is_holiday, is_tanggal_merah, is_holiday_start penanda awal mudik/libur), 4 lag historis (lag 1, 2, 7, 14), dan 2 rolling window (mean 7H, std 7H)."
-              example="Hasil Evaluasi Empiris: MAPE 2,86% (Nataru) dan 3,15% (Lebaran), RMSE 32.884, Akurasi Arah 89,3%. Fitur tanggal merah di awal terbukti menangkap lonjakan arus mudik orang-orang pulang kampung."
+              example="Hasil Evaluasi Empiris: MAPE 3,29% (Nataru) dan 3,15% (Lebaran), RMSE 59.271, Akurasi Arah 89,3%. Fitur tanggal merah di awal terbukti menangkap lonjakan arus mudik orang-orang pulang kampung."
               badge="Rank 1 • Model Terbaik"
             />
 
@@ -552,7 +552,7 @@ export const GlossaryWorkspace: React.FC = () => {
                   Peran Kritis Fitur Tanggal Merah & Mudik
                 </span>
                 <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Masyarakat Indonesia tidak menunggu hari H libur untuk bepergian. Fitur pemicu mudik <strong><code className="bg-emerald-100 dark:bg-emerald-900 px-1 py-0.5 rounded text-emerald-800 dark:text-emerald-300 font-mono">is_holiday_start</code></strong> secara khusus mendeteksi hari pertama klaster libur atau 1 hari menjelang tanggal merah (H-1). Ini memangkas galat MAPE Nataru dari 3,30% ke <strong>2,86%</strong> dan RMSE dari 59.271 ke <strong>32.884 pnp/hari</strong>.
+                  Masyarakat Indonesia tidak menunggu hari H libur untuk bepergian. Fitur pemicu mudik <strong><code className="bg-emerald-100 dark:bg-emerald-900 px-1 py-0.5 rounded text-emerald-800 dark:text-emerald-300 font-mono">is_holiday_start</code></strong> secara khusus mendeteksi hari pertama klaster libur atau 1 hari menjelang tanggal merah (H-1). Model 13 fitur ini mencatat MAPE Nataru <strong>3,29%</strong> dan RMSE <strong>59.271 pnp/hari</strong>.
                 </p>
               </div>
 
@@ -950,7 +950,7 @@ export const GlossaryWorkspace: React.FC = () => {
               title="MAPE (Mean Absolute Percentage Error)"
               math="\text{MAPE} = \frac{100\%}{n} \sum_{t=1}^{n} \left| \frac{y_t - \hat{y}_t}{y_t} \right|"
               explanation="Metrik evaluasi utama turnamen. Mengukur persentase rata-rata deviasi kesalahan ramalan terhadap realisasi riil lapangan."
-              example="Akurasi LightGBM 13 Fitur: 2,86% Nataru & 3,15% Lebaran (Kategori Presisi Sangat Tinggi / Superior di bawah 5%)."
+              example="Akurasi LightGBM 13 Fitur: 3,29% Nataru & 3,15% Lebaran (Kategori Presisi Sangat Tinggi / Superior di bawah 5%)."
               badge="Metrik Utama"
             />
 
@@ -958,7 +958,7 @@ export const GlossaryWorkspace: React.FC = () => {
               title="RMSE (Root Mean Squared Error)"
               math="\text{RMSE} = \sqrt{\frac{1}{n} \sum_{t=1}^{n} (y_t - \hat{y}_t)^2}"
               explanation="Mengukur standar deviasi galat dalam satuan riil (orang/hari atau trip/hari). Memberikan penalti kuadratik yang lebih berat terhadap kesalahan tebakan ekstrem."
-              example="RMSE LightGBM 13 Fitur: 32.884 orang/hari (berkurang 44,5% dari model 10 fitur lama yang 59.271 pnp/hari)."
+              example="RMSE LightGBM 13 Fitur: 59.271 orang/hari (MAE 40.241 orang/hari, WAPE 3,24%)."
               badge="Penalti Kuadratik"
             />
 
