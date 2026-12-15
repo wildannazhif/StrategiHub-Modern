@@ -155,7 +155,7 @@ export const GlossaryWorkspace: React.FC = () => {
     { id: 'sec-metrik', label: '1. Metrik Dasar & Filter' },
     { id: 'sec-load-factor', label: '2. Load Factor & Okupansi' },
     { id: 'sec-lebaran', label: '3. Arus Lebaran & Surge' },
-    { id: 'sec-forecasting-models', label: '4. 12 Model Peramalan' },
+    { id: 'sec-forecasting-models', label: '4. 12 Model Antarmoda' },
     { id: 'sec-ml-features', label: '5. Rekayasa 13 Fitur ML' },
     { id: 'sec-toll-method', label: '6. Imputasi & Fitur GT' },
     { id: 'sec-akurasi', label: '7. Evaluasi Akurasi' },
@@ -315,7 +315,7 @@ export const GlossaryWorkspace: React.FC = () => {
             <div className="flex items-center gap-2">
               <Cpu className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
               <h3 className="font-bold text-slate-900 dark:text-white text-sm uppercase tracking-wider">
-                4. Dokumentasi Lengkap 12 Model Peramalan
+                4. Dokumentasi Lengkap 12 Model Peramalan Antarmoda
               </h3>
             </div>
             <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
@@ -845,7 +845,7 @@ export const GlossaryWorkspace: React.FC = () => {
             <div className="p-3.5 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800">
               <strong className="text-emerald-900 dark:text-emerald-200 text-xs block mb-1">✅ Pembaruan Periode Bahu 16 Nov–16 Des 2026</strong>
               <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                Ensemble Gabungan dipakai untuk 21 hari Nataru (17 Des 2026–6 Jan 2027: 6.971.377 kendaraan, −1,32% YoY). Periode bahu 16 Nov–16 Des 2026 telah diperbarui dari prediksi mentah LightGBM Global ke <strong>Realisasi Hubnet bersih (16–30 Nov 2026)</strong> dan <strong>Proyeksi Hybrid Ensemble 26F (1–16 Des 2026, cutoff 30 Nov)</strong> sehingga bebas lonjakan palsu di akhir November maupun awal Desember.
+                Ensemble Gabungan dipakai untuk 21 hari Nataru (17 Des 2026–6 Jan 2027: 6.971.377 kendaraan, −1,32% YoY). Periode bahu 16 Nov–16 Des 2026 telah diperbarui dari prediksi mentah LightGBM Global ke <strong>Realisasi Hubnet bersih (16–30 Nov 2026)</strong> dan <strong>Proyeksi Hybrid Ensemble (26 fitur; 1–16 Des 2026, cutoff 30 Nov)</strong> sehingga bebas lonjakan palsu di akhir November maupun awal Desember.
               </p>
             </div>
           </div>

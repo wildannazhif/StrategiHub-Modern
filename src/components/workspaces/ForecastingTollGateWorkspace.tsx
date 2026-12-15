@@ -329,7 +329,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
         splitLine: { lineStyle: { color: gridColor, type: 'dashed' } },
       },
       dataZoom: [
-        { type: 'inside', start: 0, end: 100 },
+        { type: 'inside', start: 0, end: 100, zoomOnMouseWheel: false },
         { type: 'slider', height: 18, bottom: 12, borderColor: gridColor, textStyle: { color: labelColor } },
       ],
       series: [

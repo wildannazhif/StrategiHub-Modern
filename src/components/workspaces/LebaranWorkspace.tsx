@@ -264,7 +264,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
             </p>
           </div>
           <div className="text-xs font-mono text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/80 px-3 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900 whitespace-nowrap">
-            Rekor Arus Balik: {formatNumber(peakBalikVal)} {isPnp ? 'Pnp' : 'Armada'} (+{formatPercent(peakBalikSurge)} Surge)
+            Rekor Arus Balik: {formatNumber(peakBalikVal)} {isPnp ? 'Pnp' : 'Armada'} ({formatPercent(peakBalikSurge)} Surge)
           </div>
         </div>
 

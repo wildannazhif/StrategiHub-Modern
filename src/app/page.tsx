@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Sidebar, TabId } from '@/components/layout/Sidebar';
 import { OverviewKpiCards } from '@/components/kpi/OverviewKpiCards';
@@ -91,6 +91,12 @@ export default function Home() {
     }
   }, [isDarkMode]);
 
+  // Reset scroll ke atas setiap ganti tab agar tidak mendarat di tengah konten
+  const mainRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [activeTab]);
+
   const toggleTheme = () => {
     setIsDarkMode((prev) => !prev);
   };
@@ -154,23 +160,26 @@ export default function Home() {
         />
 
         {/* MAIN WORKSPACE CONTENT (Independent scroll container) */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 min-h-0">
-          {/* OVERVIEW KPI CARDS (Always visible, dynamic to active Filter) */}
-          <OverviewKpiCards
-            meta={data.meta}
-            metricsSummary={data.metrics_summary}
-            metric={globalMetric}
-            direction={globalDirection}
-          />
-
-          {/* FILTER UTAMA ANALITIK (Disembunyikan di Tab OD karena koridor penerbangan, serta Tab Proyeksi Tol karena unit kendaraan & memiliki kontrol gerbang sendiri) */}
-          {activeTab !== 'od_map' && activeTab !== 'sankey' && activeTab !== 'forecasting_toll' && (
-            <GlobalFilterBar
-              metric={globalMetric}
-              direction={globalDirection}
-              onChangeMetric={setGlobalMetric}
-              onChangeDirection={setGlobalDirection}
-            />
+        <main ref={mainRef} className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 min-h-0">
+          {/* OVERVIEW KPI + FILTER GLOBAL: hanya di tab yang benar-benar memakai
+              filter Penumpang/Armada & Berangkat/Datang. Di tab proyeksi, OD,
+              Sankey, dan Data & Rumus strip ini tidak relevan dan hanya
+              mendorong konten utama ke bawah. */}
+          {(['timeline', 'lebaran', 'loadfactor', 'tophubs', 'spatial'] as TabId[]).includes(activeTab) && (
+            <>
+              <OverviewKpiCards
+                meta={data.meta}
+                metricsSummary={data.metrics_summary}
+                metric={globalMetric}
+                direction={globalDirection}
+              />
+              <GlobalFilterBar
+                metric={globalMetric}
+                direction={globalDirection}
+                onChangeMetric={setGlobalMetric}
+                onChangeDirection={setGlobalDirection}
+              />
+            </>
           )}
 
           {/* ACTIVE TAB CONTENT */}

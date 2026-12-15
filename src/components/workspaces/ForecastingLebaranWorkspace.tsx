@@ -902,7 +902,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                 }`}
               >
-                <span>↗</span> Penumpang Berangkat (pbrg)
+                <span>↗</span> Penumpang Berangkat
               </button>
               <button
                 onClick={() => setSelectedMetric('arm')}
@@ -912,7 +912,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                 }`}
               >
-                <span>🚌</span> Armada Berangkat (abrg)
+                <span>🚌</span> Armada Berangkat
               </button>
             </div>
           </div>

@@ -561,7 +561,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
         },
       },
       dataZoom: [
-        { type: 'inside', start: 0, end: 100 },
+        { type: 'inside', start: 0, end: 100, zoomOnMouseWheel: false },
         {
           type: 'slider',
           show: xAxisData.length > 150,

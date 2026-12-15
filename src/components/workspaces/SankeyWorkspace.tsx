@@ -235,8 +235,8 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
     const nodeWidth = 14;
     const gap = isIsland ? 18 : 11;
     const padY = 40;
-    const padX = isIsland ? 120 : 135;
-    const width = 620;
+    const padX = isIsland ? 130 : 160;
+    const width = 700;
 
     // Flow scaling factor
     const targetFlowSpan = Math.max(isIsland ? 500 : 700, targets.length * 22);
@@ -605,7 +605,7 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
         <div className="w-full rounded-xl bg-slate-50/70 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800/80 p-2 sm:p-4">
           <svg
             viewBox={`0 0 ${layout.width} ${layout.height}`}
-            className="w-full h-auto select-none"
+            className="w-full max-w-[980px] mx-auto block h-auto select-none"
             onClick={() => setSelectedNode(null)}
           >
             {/* GRADIENT DEFINITIONS */}
