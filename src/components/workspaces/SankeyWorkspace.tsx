@@ -602,10 +602,10 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
         onMouseMove={handleMouseMove}
         className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-5 shadow-2xs relative"
       >
-        <div className="w-full rounded-xl bg-slate-50/70 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800/80 p-2 sm:p-4">
+        <div className="w-full rounded-xl bg-slate-50/70 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-2 sm:p-4">
           <svg
             viewBox={`0 0 ${layout.width} ${layout.height}`}
-            className="w-full max-w-[980px] mx-auto block h-auto select-none"
+            className="w-full max-w-[980px] mx-auto block h-auto select-none [filter:saturate(0.72)]"
             onClick={() => setSelectedNode(null)}
           >
             {/* GRADIENT DEFINITIONS */}
