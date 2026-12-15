@@ -492,7 +492,7 @@ export const GlossaryWorkspace: React.FC = () => {
                   Matriks 13 Fitur Terstandarisasi LightGBM
                 </h4>
                 <span className="text-[11px] font-mono text-slate-400">
-                  Total: 13 Input Features • Objective: regression_l1 (MAE Loss)
+                  Basis 13 Fitur + Upgrade 21 Fitur 5 Moda (incl. Isra Mikraj 5 Jan, WFH/WFA, Diskon Tarif, dow_anchor) • Objective: regression_l1
                 </span>
               </div>
 
@@ -842,10 +842,10 @@ export const GlossaryWorkspace: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-3.5 rounded-lg bg-amber-50/70 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800">
-              <strong className="text-amber-900 dark:text-amber-200 text-xs block mb-1">⚠️ Catatan Penting — Periode Bahu 16 Nov–16 Des 2026</strong>
+            <div className="p-3.5 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800">
+              <strong className="text-emerald-900 dark:text-emerald-200 text-xs block mb-1">✅ Pembaruan Periode Bahu 16 Nov–16 Des 2026</strong>
               <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                Ensemble Gabungan dipakai untuk 21 hari Nataru (17 Des 2026–6 Jan 2027: 6.971.377 kendaraan, −1,32% YoY). Deret bahu 16 Nov–16 Des mentah (10.271.950, LightGBM Global) ketinggian di CK1, KH1, dan Cikupa 1 karena jangkar aktual 2025 sudah kedaluwarsa — ada level break sejak Jan 2026 (CK1/KH1 turun 45–49% dari level Nov 2025) yang tidak tertangkap jangkar tahun lalu; koreksi level kasar bahu ≈ 8.720.504. Untuk periode bahu gunakan baseline, Ensemble Gabungan hanya untuk Nataru.
+                Ensemble Gabungan dipakai untuk 21 hari Nataru (17 Des 2026–6 Jan 2027: 6.971.377 kendaraan, −1,32% YoY). Periode bahu 16 Nov–16 Des 2026 telah diperbarui dari prediksi mentah LightGBM Global ke <strong>Realisasi Hubnet bersih (16–30 Nov 2026)</strong> dan <strong>Proyeksi Hybrid Ensemble 26F (1–16 Des 2026, cutoff 30 Nov)</strong> sehingga bebas lonjakan palsu di akhir November maupun awal Desember.
               </p>
             </div>
           </div>

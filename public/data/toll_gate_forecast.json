@@ -1,6 +1,6 @@
 {
   "meta": {
-    "source_file": "Ensemble Gabungan: tuning/gabungan/gabungan_forecast.json (forecast 21H) + tuning/gabungan/rules_results.json (backtest & bobot) + tuning/replication/e26_nolebaran_full.json (bahu 52H, E26)",
+    "source_file": "Ensemble Gabungan (LightGBM Global 50F + Hybrid Ensemble 26F) untuk 21H Nataru; Realisasi Hubnet (16–30 Nov 2026) & Hybrid Ensemble (1–16 Des 2026) untuk bahu 52H",
     "model_name": "Ensemble Gabungan — LightGBM Global + Hybrid Ensemble (Bobot Inverse-MAPE per Gerbang)",
     "model_family": "LightGBM Ensemble",
     "target_transform": "Ensemble: Log1p (LightGBM Global) + Log-Rasio (Hybrid Ensemble)",
@@ -29,8 +29,8 @@
     "forecast_end": "2027-01-06",
     "forecast_days": 52,
     "forecast_rows": 416,
-    "forecast_total": 17243327,
-    "forecast_average_all_gates": 41450,
+    "forecast_total": 16170974,
+    "forecast_average_all_gates": 38873,
     "nataru_start": "2026-12-17",
     "nataru_end": "2027-01-06",
     "nataru_days": 21,
@@ -77,10 +77,10 @@
         "forecast_2026_2027": 778680
       },
       "summary": {
-        "forecast_total": 2124119,
-        "forecast_average": 40848,
-        "peak_date": "2026-11-30",
-        "peak_value": 56600,
+        "forecast_total": 1639715,
+        "forecast_average": 31533,
+        "peak_date": "2026-12-24",
+        "peak_value": 51144,
         "nataru_total": 778680
       },
       "history": [
@@ -7954,343 +7954,343 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 27016,
+          "value": 26114,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 41614,
+          "value": 26132,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 44125,
+          "value": 27092,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 44925,
+          "value": 24273,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 49982,
+          "value": 32368,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 51584,
+          "value": 30297,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 46375,
+          "value": 22780,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 55220,
+          "value": 26473,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 50564,
+          "value": 26346,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 49273,
+          "value": 28059,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 51461,
+          "value": 28510,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 51327,
+          "value": 33766,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 33974,
+          "value": 30645,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 50919,
+          "value": 24912,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 56600,
+          "value": 26465,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 49869,
+          "value": 26276,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 48771,
+          "value": 27503,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 47703,
+          "value": 28130,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 50484,
+          "value": 32259,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 53671,
+          "value": 31206,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 47687,
+          "value": 24702,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 32144,
+          "value": 26184,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 34661,
+          "value": 26188,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 25144,
+          "value": 27425,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 26140,
+          "value": 27927,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 29515,
+          "value": 32309,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 46748,
+          "value": 31098,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 41020,
+          "value": 25093,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 31148,
+          "value": 26339,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 29407,
+          "value": 26452,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 46368,
+          "value": 27712,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-17",
@@ -9089,8 +9089,8 @@
         "forecast_2026_2027": 692566
       },
       "summary": {
-        "forecast_total": 1498454,
-        "forecast_average": 28816,
+        "forecast_total": 1553066,
+        "forecast_average": 29867,
         "peak_date": "2027-01-03",
         "peak_value": 43673,
         "nataru_total": 692566
@@ -16966,343 +16966,343 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 27227,
+          "value": 27353,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 25612,
+          "value": 25955,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 25078,
+          "value": 26749,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 24502,
+          "value": 25938,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 25782,
+          "value": 28243,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 27659,
+          "value": 27498,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 34576,
+          "value": 33226,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 27436,
+          "value": 26498,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 25094,
+          "value": 24549,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 24783,
+          "value": 26555,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 25313,
+          "value": 26739,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 25025,
+          "value": 28932,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 25722,
+          "value": 27949,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 28501,
+          "value": 35306,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 27184,
+          "value": 26731,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 25653,
+          "value": 25289,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 22945,
+          "value": 26339,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 22743,
+          "value": 25829,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 23721,
+          "value": 27669,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 25685,
+          "value": 28173,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 28426,
+          "value": 35609,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 25717,
+          "value": 27415,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 22312,
+          "value": 25226,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 23648,
+          "value": 25982,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 23464,
+          "value": 26019,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 26451,
+          "value": 27086,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 27822,
+          "value": 27363,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 28292,
+          "value": 35142,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 25475,
+          "value": 27782,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 26386,
+          "value": 25439,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 27654,
+          "value": 25917,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-17",
@@ -18101,10 +18101,10 @@
         "forecast_2026_2027": 793930
       },
       "summary": {
-        "forecast_total": 2455299,
-        "forecast_average": 47217,
-        "peak_date": "2026-12-05",
-        "peak_value": 73677,
+        "forecast_total": 1750434,
+        "forecast_average": 33662,
+        "peak_date": "2026-12-18",
+        "peak_value": 45096,
         "nataru_total": 793930
       },
       "history": [
@@ -25978,343 +25978,343 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 28759,
+          "value": 27330,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 45262,
+          "value": 26154,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 50913,
+          "value": 27258,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 44102,
+          "value": 26539,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 47855,
+          "value": 39141,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 49573,
+          "value": 38691,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 48376,
+          "value": 29386,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 55550,
+          "value": 28627,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 53504,
+          "value": 27406,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 51270,
+          "value": 28590,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 52069,
+          "value": 30339,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 58201,
+          "value": 39715,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 72868,
+          "value": 40324,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 72586,
+          "value": 30340,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 60721,
+          "value": 27578,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 54391,
+          "value": 26328,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 54148,
+          "value": 27213,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 54241,
+          "value": 29070,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 55512,
+          "value": 37796,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 73677,
+          "value": 39747,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 70453,
+          "value": 30548,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 53647,
+          "value": 27560,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 40572,
+          "value": 26290,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 43245,
+          "value": 27070,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 39395,
+          "value": 29397,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 49479,
+          "value": 37215,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 47548,
+          "value": 38669,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 68037,
+          "value": 29961,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 57167,
+          "value": 27903,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 53833,
+          "value": 26610,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 54415,
+          "value": 27709,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-17",
@@ -27113,8 +27113,8 @@
         "forecast_2026_2027": 796477
       },
       "summary": {
-        "forecast_total": 1686377,
-        "forecast_average": 32430,
+        "forecast_total": 1772522,
+        "forecast_average": 34087,
         "peak_date": "2027-01-03",
         "peak_value": 50122,
         "nataru_total": 796477
@@ -34990,343 +34990,343 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 31073,
+          "value": 31036,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 30814,
+          "value": 27186,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 26503,
+          "value": 27853,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 27283,
+          "value": 27583,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 28355,
+          "value": 30846,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 30609,
+          "value": 32644,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 36408,
+          "value": 39833,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 30520,
+          "value": 31255,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 29980,
+          "value": 28195,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 27427,
+          "value": 28815,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 27895,
+          "value": 29361,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 30660,
+          "value": 32653,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 31653,
+          "value": 34666,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 40623,
+          "value": 44772,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 30895,
+          "value": 30373,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 29757,
+          "value": 27793,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 27376,
+          "value": 27789,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 27103,
+          "value": 27940,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 29263,
+          "value": 29660,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 27146,
+          "value": 32558,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 33654,
+          "value": 46931,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 28963,
+          "value": 31562,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 24206,
+          "value": 26642,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 23786,
+          "value": 27116,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 22586,
+          "value": 27238,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 23720,
+          "value": 29588,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 24345,
+          "value": 32436,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 25547,
+          "value": 44339,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 25977,
+          "value": 32077,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 28425,
+          "value": 28363,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 27348,
+          "value": 26942,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-17",
@@ -36125,8 +36125,8 @@
         "forecast_2026_2027": 804801
       },
       "summary": {
-        "forecast_total": 1895244,
-        "forecast_average": 36447,
+        "forecast_total": 1870292,
+        "forecast_average": 35967,
         "peak_date": "2026-12-19",
         "peak_value": 47425,
         "nataru_total": 804801
@@ -44002,343 +44002,343 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 32890,
+          "value": 33555,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 32405,
+          "value": 33263,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 34133,
+          "value": 34667,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 33542,
+          "value": 34061,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 37473,
+          "value": 40994,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 43056,
+          "value": 47402,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 32512,
+          "value": 30058,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 33222,
+          "value": 31138,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 33522,
+          "value": 31765,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 34193,
+          "value": 33334,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 34791,
+          "value": 34324,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 37310,
+          "value": 37037,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 43970,
+          "value": 35713,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 38117,
+          "value": 29454,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 33550,
+          "value": 33156,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 32228,
+          "value": 31046,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 32013,
+          "value": 31786,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 34990,
+          "value": 32560,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 35020,
+          "value": 38528,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 39954,
+          "value": 45275,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 39151,
+          "value": 29871,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 32464,
+          "value": 30486,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 32832,
+          "value": 30500,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 33636,
+          "value": 30683,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 33213,
+          "value": 31798,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 35552,
+          "value": 39820,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 39446,
+          "value": 45555,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 34794,
+          "value": 30879,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 32557,
+          "value": 32275,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 34544,
+          "value": 31891,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 33363,
+          "value": 32617,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-17",
@@ -45137,8 +45137,8 @@
         "forecast_2026_2027": 831170
       },
       "summary": {
-        "forecast_total": 1869229,
-        "forecast_average": 35947,
+        "forecast_total": 1953650,
+        "forecast_average": 37570,
         "peak_date": "2027-01-03",
         "peak_value": 49991,
         "nataru_total": 831170
@@ -53014,343 +53014,343 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 33519,
+          "value": 33567,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 33647,
+          "value": 33277,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 31965,
+          "value": 33337,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 31710,
+          "value": 33339,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 31786,
+          "value": 35041,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 36762,
+          "value": 40043,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 40724,
+          "value": 45572,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 32410,
+          "value": 32089,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 32232,
+          "value": 31187,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 31730,
+          "value": 33418,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 33154,
+          "value": 33023,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 33818,
+          "value": 33496,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 37385,
+          "value": 41033,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 41816,
+          "value": 47453,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 33538,
+          "value": 32852,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 32733,
+          "value": 32950,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 29582,
+          "value": 32301,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 30964,
+          "value": 32285,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 30872,
+          "value": 33420,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 34278,
+          "value": 41971,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 37989,
+          "value": 48953,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 31215,
+          "value": 36760,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 29152,
+          "value": 33330,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 32519,
+          "value": 33536,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 32903,
+          "value": 32390,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 33962,
+          "value": 35720,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 35537,
+          "value": 41376,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 35004,
+          "value": 46423,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 30467,
+          "value": 35982,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 33878,
+          "value": 33719,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 30808,
+          "value": 32637,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-17",
@@ -54149,8 +54149,8 @@
         "forecast_2026_2027": 1041237
       },
       "summary": {
-        "forecast_total": 2562502,
-        "forecast_average": 49279,
+        "forecast_total": 2561844,
+        "forecast_average": 49266,
         "peak_date": "2026-12-19",
         "peak_value": 55666,
         "nataru_total": 1041237
@@ -62026,343 +62026,343 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 19659,
+          "value": 50507,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 43536,
+          "value": 49869,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 45749,
+          "value": 50517,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 45773,
+          "value": 51222,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 48121,
+          "value": 53588,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 48492,
+          "value": 53257,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 41716,
+          "value": 41066,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 50432,
+          "value": 50507,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 50556,
+          "value": 49869,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 51728,
+          "value": 50517,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 52740,
+          "value": 51222,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 54081,
+          "value": 53588,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 54724,
+          "value": 53257,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 49100,
+          "value": 41066,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 49871,
+          "value": 50507,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 51557,
+          "value": 49402,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 50790,
+          "value": 48940,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 51728,
+          "value": 48670,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 52217,
+          "value": 49453,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 53954,
+          "value": 50127,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 49355,
+          "value": 40025,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 48864,
+          "value": 49367,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 50128,
+          "value": 48914,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 49132,
+          "value": 49676,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 50574,
+          "value": 48629,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 53523,
+          "value": 50029,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 54503,
+          "value": 50301,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 48263,
+          "value": 39792,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 49273,
+          "value": 49197,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 50794,
+          "value": 48514,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 50332,
+          "value": 49012,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-17",
@@ -63161,8 +63161,8 @@
         "forecast_2026_2027": 1232516
       },
       "summary": {
-        "forecast_total": 3152103,
-        "forecast_average": 60617,
+        "forecast_total": 3069451,
+        "forecast_average": 59028,
         "peak_date": "2026-12-18",
         "peak_value": 65022,
         "nataru_total": 1232516
@@ -71038,343 +71038,343 @@
         {
           "date": "2026-11-16",
           "day": "Senin",
-          "value": 61587,
+          "value": 63040,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-17",
           "day": "Selasa",
-          "value": 59823,
+          "value": 60839,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-18",
           "day": "Rabu",
-          "value": 61869,
+          "value": 62776,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-19",
           "day": "Kamis",
-          "value": 61387,
+          "value": 61703,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-20",
           "day": "Jumat",
-          "value": 62274,
+          "value": 62905,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-21",
           "day": "Sabtu",
-          "value": 60338,
+          "value": 49893,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-22",
           "day": "Minggu",
-          "value": 53796,
+          "value": 49175,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-23",
           "day": "Senin",
-          "value": 61986,
+          "value": 62379,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-24",
           "day": "Selasa",
-          "value": 61753,
+          "value": 53975,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-25",
           "day": "Rabu",
-          "value": 62248,
+          "value": 60015,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-26",
           "day": "Kamis",
-          "value": 63563,
+          "value": 61927,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-27",
           "day": "Jumat",
-          "value": 63389,
+          "value": 63878,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-28",
           "day": "Sabtu",
-          "value": 62829,
+          "value": 58452,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-29",
           "day": "Minggu",
-          "value": 59862,
+          "value": 49481,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-11-30",
           "day": "Senin",
-          "value": 60255,
+          "value": 61169,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Realisasi Hubnet (16–30 Nov 2026)",
+          "role": "AKTUAL_HUBNET (16-30 Nov 2026)"
         },
         {
           "date": "2026-12-01",
           "day": "Selasa",
-          "value": 62807,
+          "value": 59710,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-02",
           "day": "Rabu",
-          "value": 62689,
+          "value": 60302,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-03",
           "day": "Kamis",
-          "value": 63824,
+          "value": 60219,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-04",
           "day": "Jumat",
-          "value": 64047,
+          "value": 62774,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-05",
           "day": "Sabtu",
-          "value": 62445,
+          "value": 60896,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-06",
           "day": "Minggu",
-          "value": 60803,
+          "value": 53130,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-07",
           "day": "Senin",
-          "value": 61516,
+          "value": 60861,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-08",
           "day": "Selasa",
-          "value": 62630,
+          "value": 60744,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-09",
           "day": "Rabu",
-          "value": 62343,
+          "value": 60307,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-10",
           "day": "Kamis",
-          "value": 64392,
+          "value": 61097,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-11",
           "day": "Jumat",
-          "value": 63437,
+          "value": 61824,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-12",
           "day": "Sabtu",
-          "value": 62762,
+          "value": 59980,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-13",
           "day": "Minggu",
-          "value": 61549,
+          "value": 52309,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-14",
           "day": "Senin",
-          "value": 62022,
+          "value": 60042,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-15",
           "day": "Selasa",
-          "value": 62859,
+          "value": 60282,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-16",
           "day": "Rabu",
-          "value": 62503,
+          "value": 60851,
           "is_holiday": false,
           "is_long_weekend": false,
           "phase": "Trafik Normal Akhir Tahun",
           "holiday_name": "Bukan Tanggal Merah",
-          "note": "Normal pra-libur",
-          "role": "PROYEKSI_FUTURE (16 Nov 26 - 6 Jan 27)"
+          "note": "Proyeksi Hybrid Ensemble (cutoff 30 Nov)",
+          "role": "PROYEKSI_BAHU (1-16 Des 2026)"
         },
         {
           "date": "2026-12-17",
@@ -72787,6 +72787,34 @@
       "wfh_x_nataru",
       "diskon_x_nataru",
       "libur_x_nataru"
+    ],
+    "hybrid_features": [
+      "id_prasarana",
+      "is_keluar",
+      "day_of_week",
+      "day",
+      "dow_anchor",
+      "lag_1",
+      "lag_7",
+      "lag_14",
+      "lag_364",
+      "lag_365",
+      "rolling_mean_7",
+      "year_over_year_growth",
+      "yoy_cal_surge",
+      "yoy_dow_surge",
+      "nataru_phase",
+      "dist_xmas",
+      "dist_newyear",
+      "holiday_lead1",
+      "is_libur_nasional",
+      "is_cuti_bersama",
+      "is_wfh",
+      "is_contraflow",
+      "is_oneway",
+      "is_diskon_tol",
+      "curah_hujan_mm",
+      "suhu_maks_c"
     ]
   }
 }
