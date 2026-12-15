@@ -1003,7 +1003,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
               2 Mar – 18 Mar
             </span>
           </div>
-          <div className="text-2xl font-black font-mono text-slate-900 dark:text-white mt-1">
+          <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">
             {formatNumber(kpis.fc17Tot)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
@@ -1020,7 +1020,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
               Minggu, 7 Mar
             </span>
           </div>
-          <div className="text-2xl font-black font-mono text-amber-700 dark:text-amber-400 mt-1">
+          <div className="text-2xl font-black font-mono tracking-tight text-amber-700 dark:text-amber-400 mt-1">
             {formatNumber(kpis.mudikVal)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
@@ -1037,7 +1037,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
               Minggu, 14 Mar
             </span>
           </div>
-          <div className="text-2xl font-black font-mono text-rose-600 dark:text-rose-400 mt-1">
+          <div className="text-2xl font-black font-mono tracking-tight text-rose-600 dark:text-rose-400 mt-1">
             {formatNumber(kpis.balikVal)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
@@ -1054,7 +1054,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
               Siaga Operasi
             </span>
           </div>
-          <div className="text-2xl font-black font-mono text-slate-900 dark:text-white mt-1">
+          <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">
             {formatNumber(kpis.oppPeakVal)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1">
@@ -1284,7 +1284,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
         </div>
 
         {/* COMPACT METHODOLOGY INFO */}
-        <p className="text-[11px] text-slate-500 font-mono leading-relaxed pt-1">
+        <p className="text-xs text-slate-600 dark:text-slate-400 font-mono leading-relaxed pt-1">
           <strong className="text-emerald-600 dark:text-emerald-400 font-sans">Partisi & Fitur:</strong>{' '}
           {isAllProv
             ? 'Data Latih: 1 Jan 2024 – 12 Mar 2026 • Data Uji: 13 – 29 Mar 2026 (17H Posko Lebaran 2026) • Retrain: 1.035H • Fitur: 13 Fitur Terstandarisasi (incl. Tanggal Merah SKB 3 Menteri).'
@@ -1297,7 +1297,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
             <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 block">
               MAPE (Mean Absolute % Error)
             </span>
-            <div className="text-2xl font-black font-mono text-emerald-700 dark:text-emerald-400 mt-1">
+            <div className="text-2xl font-black font-mono tracking-tight text-emerald-700 dark:text-emerald-400 mt-1">
               {formatDecimal(championModel.mape, 2)}%
             </div>
           </div>
@@ -1306,7 +1306,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
             <span className="text-[11px] font-bold text-indigo-800 dark:text-indigo-300 block">
               RMSE (Root Mean Squared Error)
             </span>
-            <div className="text-2xl font-black font-mono text-indigo-700 dark:text-indigo-400 mt-1">
+            <div className="text-2xl font-black font-mono tracking-tight text-indigo-700 dark:text-indigo-400 mt-1">
               {formatNumber(championModel.rmse)} <span className="text-xs font-normal text-slate-500">{selectedMetric === 'pnp' ? 'pnp/hari' : 'trip/hari'}</span>
             </div>
           </div>
@@ -1315,7 +1315,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
             <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block">
               MAE & Directional Accuracy
             </span>
-            <div className="text-2xl font-black font-mono text-slate-900 dark:text-white mt-1">
+            <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">
               {formatNumber(championModel.mae)} <span className="text-xs font-normal text-slate-500">{selectedMetric === 'pnp' ? 'pnp' : 'trip'} ({formatDecimal(championModel.dir_acc || 93.8, 1)}%)</span>
             </div>
           </div>

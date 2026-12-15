@@ -72,6 +72,8 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
     const mapInstanceRef = useRef<any>(null);
     const markerGroupRef = useRef<any>(null);
     const choroplethGroupRef = useRef<any>(null);
+    const tileLayerRef = useRef<any>(null);
+    const [mapZoom, setMapZoom] = useState<number>(5);
 
     const [selectedModas, setSelectedModas] = useState<string[]>(['UDARA', 'KA', 'BUS', 'ASDP', 'LAUT']);
     const selectedMetric = globalMetric;
@@ -234,11 +236,13 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
 
         L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-        // Standard OpenStreetMap Tiles
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        // Tile dasar: OSM terang / CARTO gelap mengikuti tema (di-swap di effect tema)
+        tileLayerRef.current = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
           attribution: '&copy; OpenStreetMap contributors',
           maxZoom: 18,
         }).addTo(map);
+
+        map.on('zoomend', () => setMapZoom(map.getZoom()));
 
         // Persistent layer groups: Choropleth (bottom) -> Markers (top)
         choroplethGroupRef.current = L.layerGroup().addTo(map);
@@ -292,6 +296,17 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
       }
     };
   }, []);
+
+  // 1b. TILE DASAR MENGIKUTI TEMA: gelap memakai CARTO dark_matter agar
+  // tidak bentrok dengan UI gelap, terang memakai OpenStreetMap standar.
+  useEffect(() => {
+    if (!mapReady || !tileLayerRef.current) return;
+    if (isDarkMode) {
+      tileLayerRef.current.setUrl('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png');
+    } else {
+      tileLayerRef.current.setUrl('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
+    }
+  }, [mapReady, isDarkMode]);
 
   // 2. CHOROPLETH HEATMAP LAYER (Permanently maintained, updates only on data/metric/theme/indicator change)
   useEffect(() => {
@@ -453,7 +468,21 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
           return Math.max(max, v);
         }, 1);
 
-        filteredNodes.forEach((node, rankIdx) => {
+        // Batasi marker per level zoom agar peta nasional tidak penuh sesak
+        // (1.214 simpul). Filter skala/pencarian eksplisit tidak dibatasi.
+        const zoomCap =
+          searchTerm.trim() || selectedScale !== 'all'
+            ? Infinity
+            : mapZoom <= 5
+              ? 100
+              : mapZoom === 6
+                ? 200
+                : mapZoom === 7
+                  ? 400
+                  : Infinity;
+        const visibleNodes = filteredNodes.slice(0, zoomCap);
+
+        visibleNodes.forEach((node, rankIdx) => {
           const lat = Number(node.lat);
           const lon = Number(node.lon);
           if (isNaN(lat) || isNaN(lon)) return;
@@ -593,7 +622,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
     return () => {
       isCancelled = true;
     };
-  }, [mapReady, filteredNodes, showNodes, selectedMetric, totalPoolVol]);
+  }, [mapReady, filteredNodes, showNodes, selectedMetric, totalPoolVol, mapZoom, searchTerm, selectedScale]);
 
   return (
     <div className="space-y-6">
@@ -609,6 +638,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
             </div>
             <p className="text-xs text-slate-500 mt-1">
               Menampilkan sebaran <strong>{filteredNodes.length} simpul berkoordinat valid</strong> dengan layer Choropleth Heatmap 38 Provinsi.
+              Marker dibatasi per level zoom (100 simpul teratas di tampilan nasional) — perbesar peta untuk melihat simpul lainnya.
             </p>
           </div>
 

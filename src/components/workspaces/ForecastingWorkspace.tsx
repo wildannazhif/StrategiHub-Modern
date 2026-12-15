@@ -979,7 +979,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
               18 Des – 5 Jan
             </span>
           </div>
-          <div className="text-2xl font-black font-mono text-slate-900 dark:text-white mt-1">
+          <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">
             {formatNumber(kpis.fc18Tot)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
@@ -996,7 +996,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
               Kamis, 24 Des
             </span>
           </div>
-          <div className="text-2xl font-black font-mono text-amber-700 dark:text-amber-400 mt-1">
+          <div className="text-2xl font-black font-mono tracking-tight text-amber-700 dark:text-amber-400 mt-1">
             {formatNumber(kpis.xmasVal)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
@@ -1013,7 +1013,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
               Minggu, 3 Jan
             </span>
           </div>
-          <div className="text-2xl font-black font-mono text-rose-700 dark:text-rose-400 mt-1">
+          <div className="text-2xl font-black font-mono tracking-tight text-rose-700 dark:text-rose-400 mt-1">
             {formatNumber(kpis.nyVal)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
@@ -1030,7 +1030,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
               Siaga Operasi
             </span>
           </div>
-          <div className="text-2xl font-black font-mono text-slate-900 dark:text-white mt-1">
+          <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">
             {formatNumber(kpis.oppPeakVal)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1">
@@ -1235,7 +1235,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
         </div>
 
         {/* COMPACT METHODOLOGY INFO (NO CARD, SMALL & CLEAN) */}
-        <p className="text-[11px] text-slate-500 font-mono leading-relaxed pt-1">
+        <p className="text-xs text-slate-600 dark:text-slate-400 font-mono leading-relaxed pt-1">
           <strong className="text-indigo-600 dark:text-indigo-400 font-sans">Partisi & Fitur:</strong>{' '}
           {isAllProv
             ? 'Data Latih: 1 Jan 2025 – 30 Nov 2026 (699H) • Data Uji: 1–8 Des 2026 (Uji Buta) • Posko: 19H (18 Des – 5 Jan) • Fitur: 21 Fitur LightGBM (incl. Isra Mikraj 5 Jan, WFH/WFA, Diskon Tarif, & dow_anchor).'
@@ -1248,7 +1248,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
             <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 block">
               MAPE (Mean Absolute % Error)
             </span>
-            <div className="text-2xl font-black font-mono text-emerald-700 dark:text-emerald-400 mt-1">
+            <div className="text-2xl font-black font-mono tracking-tight text-emerald-700 dark:text-emerald-400 mt-1">
               {formatDecimal(championModel.mape, 2)}%
             </div>
           </div>
@@ -1257,7 +1257,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
             <span className="text-[11px] font-bold text-indigo-800 dark:text-indigo-300 block">
               RMSE (Root Mean Squared Error)
             </span>
-            <div className="text-2xl font-black font-mono text-indigo-700 dark:text-indigo-400 mt-1">
+            <div className="text-2xl font-black font-mono tracking-tight text-indigo-700 dark:text-indigo-400 mt-1">
               {formatNumber(championModel.rmse)} <span className="text-xs font-normal text-slate-500">{selectedMetric === 'pnp' ? 'pnp/hari' : 'trip/hari'}</span>
             </div>
           </div>
@@ -1266,7 +1266,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
             <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block">
               MAE & Directional Accuracy
             </span>
-            <div className="text-2xl font-black font-mono text-slate-900 dark:text-white mt-1">
+            <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">
               {formatNumber(championModel.mae)} <span className="text-xs font-normal text-slate-500">{selectedMetric === 'pnp' ? 'pnp' : 'trip'} ({formatDecimal(championModel.dir_acc || 89.3, 1)}%)</span>
             </div>
           </div>

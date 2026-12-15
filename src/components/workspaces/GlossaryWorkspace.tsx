@@ -65,7 +65,7 @@ const FormulaBlock: React.FC<FormulaBlockProps> = ({ title, math, explanation, e
       </div>
       <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{explanation}</p>
       {example && (
-        <div className="text-[11px] font-mono text-slate-500 bg-slate-50/50 dark:bg-slate-800/40 p-2.5 rounded border border-slate-100 dark:border-slate-800">
+        <div className="text-xs font-mono text-slate-600 dark:text-slate-400 bg-slate-50/50 dark:bg-slate-800/40 p-2.5 rounded border border-slate-100 dark:border-slate-800">
           <strong className="text-slate-700 dark:text-slate-300">Contoh / Kasus Riil:</strong> {example}
         </div>
       )}
@@ -149,6 +149,66 @@ const TOLL_FORECAST_FEATURES = [
 
 export const GlossaryWorkspace: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchInfo, setSearchInfo] = useState<string>('');
+  const rootRef = useRef<HTMLDivElement>(null);
+  const hitIndexRef = useRef<number>(-1);
+  const lastQueryRef = useRef<string>('');
+
+  // Pencarian teks di seluruh materi: Enter melompat ke hasil berikutnya,
+  // hasil aktif ditandai <mark>. Semua bagian ditampilkan dulu agar
+  // teks yang tersembunyi filter bagian tetap bisa ditemukan.
+  const runSearch = () => {
+    const q = searchQuery.trim().toLowerCase();
+    const root = rootRef.current;
+    if (!q || !root) return;
+    if (activeSection !== 'all') setActiveSection('all');
+
+    // Tunggu render ulang bila bagian baru saja dibuka
+    requestAnimationFrame(() => {
+      // Bersihkan tanda hasil sebelumnya
+      root.querySelectorAll('mark.glossary-hit').forEach((m) => {
+        m.replaceWith(document.createTextNode(m.textContent || ''));
+      });
+      root.normalize();
+
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: (node) => {
+          const parent = node.parentElement;
+          if (!parent || parent.closest('[data-glossary-header]')) return NodeFilter.FILTER_REJECT;
+          return (node.textContent || '').toLowerCase().includes(q)
+            ? NodeFilter.FILTER_ACCEPT
+            : NodeFilter.FILTER_REJECT;
+        },
+      });
+      const hits: Text[] = [];
+      let current: Node | null;
+      while ((current = walker.nextNode())) hits.push(current as Text);
+
+      if (hits.length === 0) {
+        hitIndexRef.current = -1;
+        lastQueryRef.current = q;
+        setSearchInfo('Tidak ditemukan');
+        return;
+      }
+
+      hitIndexRef.current =
+        lastQueryRef.current === q ? (hitIndexRef.current + 1) % hits.length : 0;
+      lastQueryRef.current = q;
+
+      const target = hits[hitIndexRef.current];
+      const text = target.textContent || '';
+      const start = text.toLowerCase().indexOf(q);
+      const mark = document.createElement('mark');
+      mark.className = 'glossary-hit bg-amber-300 text-slate-900 rounded-sm px-0.5';
+      mark.textContent = text.slice(start, start + q.length);
+      const after = target.splitText(start);
+      after.textContent = text.slice(start + q.length);
+      target.parentNode?.insertBefore(mark, after);
+      mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setSearchInfo(`Hasil ${hitIndexRef.current + 1} dari ${hits.length} — Enter untuk berikutnya`);
+    });
+  };
 
   const SECTIONS = [
     { id: 'all', label: 'Semua Materi' },
@@ -166,9 +226,9 @@ export const GlossaryWorkspace: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div ref={rootRef} className="space-y-6">
       {/* 1. HEADER UTAMA */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 shadow-2xs space-y-3">
+      <div data-glossary-header className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 shadow-2xs space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
             <div className="flex items-center gap-2">
@@ -181,6 +241,29 @@ export const GlossaryWorkspace: React.FC = () => {
               Dokumentasi komprehensif seluruh indikator, formulasi matematis, arsitektur model peramalan, metodologi imputasi dan fitur Gerbang Tol, validasi train-test holdout, serta audit kualitas data operasional PUSDATIN Kemenhub.
             </p>
           </div>
+        </div>
+
+        {/* PENCARIAN MATERI */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-1">
+          <div className="flex items-center gap-2 flex-1 max-w-md">
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') runSearch();
+              }}
+              placeholder="Cari istilah, rumus, atau fitur… (Enter)"
+              className="w-full px-3 py-1.5 text-xs rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+            />
+            <button
+              onClick={runSearch}
+              className="px-3 py-1.5 text-xs font-semibold rounded-md bg-indigo-600 text-white hover:bg-indigo-500 transition-colors whitespace-nowrap"
+            >
+              Cari
+            </button>
+          </div>
+          {searchInfo && <span className="text-[11px] text-slate-500 dark:text-slate-400">{searchInfo}</span>}
         </div>
 
         {/* QUICK NAV PILLS */}

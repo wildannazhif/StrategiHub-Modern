@@ -42,10 +42,10 @@ export const OverviewKpiCards: React.FC<OverviewKpiCardsProps> = ({
             <Bus className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
           )}
         </div>
-        <div className="text-lg sm:text-xl font-bold font-mono text-slate-900 dark:text-white">
+        <div className="text-lg sm:text-xl font-bold font-mono tracking-tight text-slate-900 dark:text-white">
           {formatNumber(s?.ytd ?? (isPnp ? meta.total_passengers_ytd : meta.total_armada_ytd))}
         </div>
-        <div className="mt-1 text-[11px] text-slate-500 flex items-center justify-between">
+        <div className="mt-1 text-xs text-slate-600 dark:text-slate-400 flex items-center justify-between">
           <span>{isPnp ? 'Datang: ' + formatNumber(meta.total_pnp_dat_ytd) : 'Datang: ' + formatNumber(meta.total_arm_dat_ytd)}</span>
           <span>{isPnp ? 'Pergi: ' + formatNumber(meta.total_pnp_brg_ytd) : 'Pergi: ' + formatNumber(meta.total_arm_brg_ytd)}</span>
         </div>
@@ -63,10 +63,10 @@ export const OverviewKpiCards: React.FC<OverviewKpiCardsProps> = ({
             <Bus className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
           )}
         </div>
-        <div className="text-lg sm:text-xl font-bold font-mono text-slate-900 dark:text-white">
+        <div className="text-lg sm:text-xl font-bold font-mono tracking-tight text-slate-900 dark:text-white">
           {formatNumber(oppS?.ytd ?? (!isPnp ? meta.total_passengers_ytd : meta.total_armada_ytd))}
         </div>
-        <div className="mt-1 text-[11px] text-slate-500 flex items-center justify-between">
+        <div className="mt-1 text-xs text-slate-600 dark:text-slate-400 flex items-center justify-between">
           <span>Rata-rata: {formatNumber(oppS?.avg ?? Math.round(meta.total_armada_ytd / meta.days_count))} {!isPnp ? 'pnp' : 'trip'}/hari</span>
         </div>
       </div>
@@ -79,10 +79,10 @@ export const OverviewKpiCards: React.FC<OverviewKpiCardsProps> = ({
           </span>
           <Activity className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
         </div>
-        <div className="text-lg sm:text-xl font-bold font-mono text-slate-900 dark:text-white">
+        <div className="text-lg sm:text-xl font-bold font-mono tracking-tight text-slate-900 dark:text-white">
           {formatNumber(s?.avg ?? Math.round(meta.total_passengers_ytd / meta.days_count))}
         </div>
-        <div className="mt-1 text-[11px] text-slate-500">
+        <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">
           <span>Baseline Normal: {formatNumber(s?.baseline_feb ?? meta.baseline_feb_avg)} /hari</span>
         </div>
       </div>
@@ -95,10 +95,10 @@ export const OverviewKpiCards: React.FC<OverviewKpiCardsProps> = ({
           </span>
           <Flame className="w-4 h-4 text-amber-500 shrink-0" />
         </div>
-        <div className="text-lg sm:text-xl font-bold font-mono text-slate-900 dark:text-white">
+        <div className="text-lg sm:text-xl font-bold font-mono tracking-tight text-slate-900 dark:text-white">
           {formatNumber(s?.mudik_val ?? meta.peak_mudik_val)}
         </div>
-        <div className="mt-1 text-[11px] text-amber-600 dark:text-amber-400 font-semibold flex items-center justify-between">
+        <div className="mt-1 text-xs text-amber-600 dark:text-amber-400 font-semibold flex items-center justify-between">
           <span>{s?.mudik_tag ? s.mudik_tag.split('(')[0].trim() : '18 Mar 2026'}</span>
           <span>{formatPercent(s?.mudik_surge_pct ?? meta.peak_mudik_surge_pct)} surge</span>
         </div>
@@ -112,10 +112,10 @@ export const OverviewKpiCards: React.FC<OverviewKpiCardsProps> = ({
           </span>
           <Calendar className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
         </div>
-        <div className="text-lg sm:text-xl font-bold font-mono text-rose-700 dark:text-rose-400">
+        <div className="text-lg sm:text-xl font-bold font-mono tracking-tight text-rose-700 dark:text-rose-400">
           {formatNumber(s?.peak_val ?? meta.all_time_peak_val)}
         </div>
-        <div className="mt-1 text-[11px] text-rose-600 dark:text-rose-400 font-semibold flex items-center justify-between">
+        <div className="mt-1 text-xs text-rose-600 dark:text-rose-400 font-semibold flex items-center justify-between">
           <span>{s?.peak_tag ? s.peak_tag.split('(')[0].trim() : '24 Mar 2026 (H+3)'}</span>
           <span>{formatPercent(s?.peak_surge_pct ?? meta.all_time_peak_surge_pct)} surge</span>
         </div>

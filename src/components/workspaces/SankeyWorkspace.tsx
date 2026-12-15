@@ -461,7 +461,7 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
               <span>Total Penumpang</span>
               <Plane className="w-3.5 h-3.5 text-sky-500" />
             </div>
-            <div className="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white">
+            <div className="text-xl sm:text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white">
               {formatNumber(kpiStats.totalPax)}
             </div>
             <div className="text-[11px] text-sky-600 dark:text-sky-400 font-medium mt-0.5">
@@ -474,7 +474,7 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
               <span>Frekuensi Penerbangan</span>
               <Plane className="w-3.5 h-3.5 text-emerald-500" />
             </div>
-            <div className="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white">
+            <div className="text-xl sm:text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white">
               {formatNumber(kpiStats.totalFlights)}
             </div>
             <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
@@ -487,7 +487,7 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
               <span>Koridor Terpadat #1</span>
               <Flame className="w-3.5 h-3.5 text-amber-500" />
             </div>
-            <div className="text-xl sm:text-2xl font-black font-mono text-amber-600 dark:text-amber-400 truncate">
+            <div className="text-xl sm:text-2xl font-black font-mono tracking-tight text-amber-600 dark:text-amber-400 truncate">
               {kpiStats.topCorridor}
             </div>
             <div className="text-[11px] text-amber-700 dark:text-amber-300 font-medium mt-0.5">
@@ -500,7 +500,7 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
               <span>Kepadatan Rata-rata</span>
               <Activity className="w-3.5 h-3.5 text-purple-500" />
             </div>
-            <div className="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white">
+            <div className="text-xl sm:text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white">
               {formatDecimal(kpiStats.avgDensity, 1)}
             </div>
             <div className="text-[11px] text-purple-600 dark:text-purple-400 font-medium mt-0.5">

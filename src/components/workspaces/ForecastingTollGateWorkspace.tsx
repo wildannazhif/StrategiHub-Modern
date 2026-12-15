@@ -571,7 +571,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
             <span>Total Proyeksi 52 Hari</span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300">{scopeLabel}</span>
           </div>
-          <div className="text-2xl font-black font-mono text-slate-900 dark:text-white mt-1">{formatNumber(kpis.totalForecast)}</div>
+          <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">{formatNumber(kpis.totalForecast)}</div>
           <div className="text-[11px] text-slate-500 mt-1">Rerata <strong className="text-slate-800 dark:text-slate-200">{formatNumber(kpis.average)}</strong> kendaraan/hari</div>
         </div>
 
@@ -580,7 +580,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
             <span>Proyeksi Posko Nataru 21 Hari</span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">17 Des – 6 Jan</span>
           </div>
-          <div className="text-2xl font-black font-mono text-amber-700 dark:text-amber-400 mt-1">{formatNumber(kpis.nataruTotal)}</div>
+          <div className="text-2xl font-black font-mono tracking-tight text-amber-700 dark:text-amber-400 mt-1">{formatNumber(kpis.nataruTotal)}</div>
           <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
             <span>Rerata {formatNumber(kpis.nataruAverage)}/hari</span>
             <span className={kpis.nataruYoy >= 0 ? 'font-bold text-emerald-600' : 'font-bold text-rose-600'}>{formatPercent(kpis.nataruYoy)} vs 2025</span>
@@ -592,7 +592,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
             <span>Puncak Volume Proyeksi</span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300">Siaga Operasi</span>
           </div>
-          <div className="text-2xl font-black font-mono text-rose-600 dark:text-rose-400 mt-1">{formatNumber(kpis.peak?.value)}</div>
+          <div className="text-2xl font-black font-mono tracking-tight text-rose-600 dark:text-rose-400 mt-1">{formatNumber(kpis.peak?.value)}</div>
           <div className="text-[11px] text-slate-500 mt-1">{kpis.peak ? `${kpis.peak.day}, ${formatDateIndo(kpis.peak.date)}` : '-'}</div>
         </div>
 
@@ -601,7 +601,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
             <span>Kualitas Data Sensor</span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Audit {formatNumber(audit.totalDays)} baris</span>
           </div>
-          <div className="text-2xl font-black font-mono text-emerald-700 dark:text-emerald-400 mt-1">{formatDecimal(audit.originalPct, 2)}%</div>
+          <div className="text-2xl font-black font-mono tracking-tight text-emerald-700 dark:text-emerald-400 mt-1">{formatDecimal(audit.originalPct, 2)}%</div>
           <div className="text-[11px] text-slate-500 mt-1">{formatNumber(audit.originalValid)} data asli sensor • {formatNumber(audit.localImputation + audit.monthlyImputation)} imputasi</div>
         </div>
       </div>
@@ -716,7 +716,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
           </div>
         </div>
 
-        <p className="text-[11px] text-slate-500 font-mono leading-relaxed">
+        <p className="text-xs text-slate-600 dark:text-slate-400 font-mono leading-relaxed">
           <strong className="text-violet-600 dark:text-violet-400 font-sans">Partisi & Fitur:</strong>{' '}
           Backtest: uji one-step Nataru 2025 (168 observasi) • Bobot Ensemble Gabungan difit dari backtest yang sama (in-sample) • Induk LightGBM Global: latih 1 Des 2024 – 16 Des 2025 (3.048 observasi, uji) & refit s.d. 15 Nov 2026 (5.720 observasi, forecast); 50 fitur F1 + bobot sampel H-1 ×6 • Induk Hybrid Ensemble: 26 fitur, latih s.d. 30 Nov 2026 (5.840 observasi). Imputasi bertingkat tier-1 s.d tier-4 dengan integritas {formatDecimal(forecastData.meta.original_sensor_pct, 2)}% data riil sensor.
         </p>
@@ -724,17 +724,17 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="p-3 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
             <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 block">MAPE ({scopeLabel})</span>
-            <div className="text-2xl font-black font-mono text-emerald-700 dark:text-emerald-400 mt-1">{formatDecimal(performance.mape, 2)}%</div>
+            <div className="text-2xl font-black font-mono tracking-tight text-emerald-700 dark:text-emerald-400 mt-1">{formatDecimal(performance.mape, 2)}%</div>
             <span className="text-[10px] text-slate-500 mt-0.5 block">Akurasi {formatDecimal(performance.accuracy, 2)}% ({performance.n} observasi uji {performance.daysPerGate}H)</span>
           </div>
           <div className="p-3 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
             <span className="text-[11px] font-bold text-indigo-800 dark:text-indigo-300 block">R² Score ({scopeLabel})</span>
-            <div className={`text-2xl font-black font-mono mt-1 ${performance.r2 < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-700 dark:text-indigo-400'}`}>{formatDecimal(performance.r2, 4)}</div>
+            <div className={`text-2xl font-black font-mono tracking-tight mt-1 ${performance.r2 < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-700 dark:text-indigo-400'}`}>{formatDecimal(performance.r2, 4)}</div>
             <span className="text-[10px] text-slate-500 mt-0.5 block">Evaluasi Ensemble Gabungan backtest (RMSE {formatNumber(performance.rmse)})</span>
           </div>
           <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
             <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block">MAE & Tingkat Akurasi ({scopeLabel})</span>
-            <div className="text-2xl font-black font-mono text-slate-900 dark:text-white mt-1">{formatNumber(performance.mae)} <span className="text-xs font-normal text-slate-500">kend/hari ({formatDecimal(performance.accuracy, 2)}%)</span></div>
+            <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">{formatNumber(performance.mae)} <span className="text-xs font-normal text-slate-500">kend/hari ({formatDecimal(performance.accuracy, 2)}%)</span></div>
             <span className="text-[10px] text-slate-500 mt-0.5 block">{performance.note}</span>
           </div>
         </div>
