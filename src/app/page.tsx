@@ -21,6 +21,10 @@ import { MobilityDataBundle } from '@/types/mobility';
 import { TollGateForecastData } from '@/types/tollGateForecast';
 import { getBasePath } from '@/lib/constants';
 
+// Versi file data di public/data. Naikkan setiap kali file data berubah,
+// agar browser mengambil versi baru; selama versi sama, file dilayani dari cache.
+const DATA_VERSION = '2026-12-17.1';
+
 export default function Home() {
   const [data, setData] = useState<MobilityDataBundle | null>(null);
   const [benchmarkResults, setBenchmarkResults] = useState<Record<string, any>>({});
@@ -51,11 +55,10 @@ export default function Home() {
     async function loadData() {
       try {
         const base = getBasePath();
-        const cacheBust = `?t=${Date.now()}`;
         const [bundleRes, benchRes, tollRes] = await Promise.all([
-          fetch(`${base}/data/mobility_data_bundle.json${cacheBust}`, { cache: 'no-cache' }),
-          fetch(`${base}/data/benchmark_forecast_results.json${cacheBust}`, { cache: 'no-cache' }),
-          fetch(`${base}/data/toll_gate_forecast.json${cacheBust}`, { cache: 'no-cache' }),
+          fetch(`${base}/data/mobility_data_bundle.json?v=${DATA_VERSION}`),
+          fetch(`${base}/data/benchmark_forecast_results.json?v=${DATA_VERSION}`),
+          fetch(`${base}/data/toll_gate_forecast.json?v=${DATA_VERSION}`),
         ]);
 
         if (bundleRes.ok) {
@@ -81,6 +84,50 @@ export default function Home() {
 
     loadData();
   }, []);
+
+  // Lazy-load blob by_province forecast (masing-masing >10 MB) hanya saat
+  // tab forecast-nya dibuka; tidak ikut diunduh pada loading awal.
+  const provinceFetchRef = useRef<{ nataru: boolean; lebaran: boolean }>({ nataru: false, lebaran: false });
+  useEffect(() => {
+    if (!data) return;
+    const base = getBasePath();
+
+    if (activeTab === 'forecasting' && !data.forecast_nataru.by_province && !provinceFetchRef.current.nataru) {
+      provinceFetchRef.current.nataru = true;
+      fetch(`${base}/data/forecast_nataru_by_province.json?v=${DATA_VERSION}`)
+        .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+        .then((byProvince) => {
+          setData((prev) =>
+            prev ? { ...prev, forecast_nataru: { ...prev.forecast_nataru, by_province: byProvince } } : prev
+          );
+        })
+        .catch((err) => {
+          provinceFetchRef.current.nataru = false;
+          console.error('Failed to load forecast_nataru_by_province:', err);
+        });
+    }
+
+    if (
+      activeTab === 'forecasting_lebaran' &&
+      !(data as any).forecast_lebaran?.by_province &&
+      !provinceFetchRef.current.lebaran
+    ) {
+      provinceFetchRef.current.lebaran = true;
+      fetch(`${base}/data/forecast_lebaran_by_province.json?v=${DATA_VERSION}`)
+        .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+        .then((byProvince) => {
+          setData((prev) =>
+            prev
+              ? ({ ...prev, forecast_lebaran: { ...(prev as any).forecast_lebaran, by_province: byProvince } } as MobilityDataBundle)
+              : prev
+          );
+        })
+        .catch((err) => {
+          provinceFetchRef.current.lebaran = false;
+          console.error('Failed to load forecast_lebaran_by_province:', err);
+        });
+    }
+  }, [activeTab, data]);
 
   // Sync theme class on <html>
   useEffect(() => {

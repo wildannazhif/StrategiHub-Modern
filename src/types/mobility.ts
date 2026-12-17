@@ -141,6 +141,8 @@ export interface ForecastDayPoint {
 }
 
 export interface ForecastNataruData {
+  // Di-lazy-load terpisah (forecast_nataru_by_province.json) saat tab forecast dibuka.
+  by_province?: Record<string, any>;
   meta: {
     model: string;
     training_dataset: string;
