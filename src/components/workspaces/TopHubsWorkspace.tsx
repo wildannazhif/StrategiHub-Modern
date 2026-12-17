@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { TransportModa } from '@/types/mobility';
 import { MODA_DISPLAY_NAME, MODA_BADGE_CLASS, formatNumber, formatDecimal } from '@/lib/constants';
 import { Anchor, Search } from 'lucide-react';
@@ -26,16 +26,25 @@ export const TopHubsWorkspace: React.FC<TopHubsWorkspaceProps> = ({
 
   const currentDataset = period === 'peak' ? topHubsPeak : topHubsYtd;
 
-  const getHubVol = (h: any) => {
-    if (selectedMetric === 'pnp') {
-      return selectedDirection === 'brg' ? (h.p_brg ?? h.pnp) : selectedDirection === 'dat' ? (h.p_dat ?? h.pnp) : (h.pnp ?? h.pnp_tot);
-    } else {
+  const getHubVol = useCallback(
+    (h: any) => {
+      if (selectedMetric === 'pnp') {
+        return selectedDirection === 'brg' ? (h.p_brg ?? h.pnp) : selectedDirection === 'dat' ? (h.p_dat ?? h.pnp) : (h.pnp ?? h.pnp_tot);
+      }
       return selectedDirection === 'brg' ? (h.a_brg ?? h.arm) : selectedDirection === 'dat' ? (h.a_dat ?? h.arm) : (h.arm ?? h.arm_tot);
-    }
-  };
+    },
+    [selectedMetric, selectedDirection],
+  );
 
   const hubsList = useMemo(() => {
-    let list: any[] = [];
+    const term = searchTerm.trim().toLowerCase();
+    const matchesSearch = (h: any) => {
+      if (!term) return true;
+      const name = (h.nama_prasarana || h.name || '').toLowerCase();
+      const prov = (h.provinsi || h.prov || '').toLowerCase();
+      return name.includes(term) || prov.includes(term);
+    };
+
     if (selectedModa === 'ALL') {
       const allLists: any[] = [];
       Object.entries(currentDataset).forEach(([mKey, arr]) => {
@@ -43,25 +52,19 @@ export const TopHubsWorkspace: React.FC<TopHubsWorkspaceProps> = ({
           allLists.push({ ...item, moda: mKey });
         });
       });
-      // Sort by volume descending based on active filter
       allLists.sort((a, b) => (Number(getHubVol(b)) || 0) - (Number(getHubVol(a)) || 0));
-      list = allLists.slice(0, 30).map((item, idx) => ({ ...item, rank: idx + 1 }));
-    } else {
-      const arr = (currentDataset[selectedModa] || []).slice();
-      arr.sort((a, b) => (Number(getHubVol(b)) || 0) - (Number(getHubVol(a)) || 0));
-      list = arr.map((item, idx) => ({ ...item, moda: selectedModa, rank: idx + 1 }));
+      return allLists
+        .map((item, idx) => ({ ...item, rank: idx + 1 }))
+        .filter(matchesSearch)
+        .slice(0, 30);
     }
 
-    if (searchTerm.trim()) {
-      const term = searchTerm.toLowerCase();
-      list = list.filter((h) => {
-        const name = (h.nama_prasarana || h.name || '').toLowerCase();
-        const prov = (h.provinsi || h.prov || '').toLowerCase();
-        return name.includes(term) || prov.includes(term);
-      });
-    }
-    return list;
-  }, [currentDataset, selectedModa, selectedMetric, selectedDirection, searchTerm]);
+    const arr = (currentDataset[selectedModa] || []).slice();
+    arr.sort((a, b) => (Number(getHubVol(b)) || 0) - (Number(getHubVol(a)) || 0));
+    return arr
+      .map((item, idx) => ({ ...item, moda: selectedModa, rank: idx + 1 }))
+      .filter(matchesSearch);
+  }, [currentDataset, selectedModa, getHubVol, searchTerm]);
 
   return (
     <div className="space-y-6">
@@ -151,7 +154,8 @@ export const TopHubsWorkspace: React.FC<TopHubsWorkspaceProps> = ({
                   ({selectedDirection === 'brg' ? 'Berangkat' : selectedDirection === 'dat' ? 'Datang' : 'Total'})
                 </th>
                 <th className="py-2.5 text-right font-semibold">
-                  {selectedMetric === 'pnp' ? 'Armada Beroperasi' : 'Total Penumpang'}
+                  {selectedMetric === 'pnp' ? 'Armada' : 'Penumpang'}{' '}
+                  ({selectedDirection === 'brg' ? 'Berangkat' : selectedDirection === 'dat' ? 'Datang' : 'Total'})
                 </th>
                 <th className="py-2.5 text-right font-semibold">Beban per Trip (LF)</th>
                 <th className="py-2.5 text-center font-semibold">Status Kepadatan</th>
@@ -161,10 +165,14 @@ export const TopHubsWorkspace: React.FC<TopHubsWorkspaceProps> = ({
               {hubsList.length > 0 ? (
                 hubsList.map((h, idx) => {
                   const activeVal = Number(getHubVol(h)) || 0;
-                  const pnpVal = Number(h.pnp ?? h.pnp_tot) || 0;
-                  const armVal = Number(h.arm ?? h.arm_tot) || 0;
+                  const pnpVal = Number(
+                    selectedDirection === 'brg' ? (h.p_brg ?? h.pnp) : selectedDirection === 'dat' ? (h.p_dat ?? h.pnp) : (h.pnp ?? h.pnp_tot),
+                  ) || 0;
+                  const armVal = Number(
+                    selectedDirection === 'brg' ? (h.a_brg ?? h.arm) : selectedDirection === 'dat' ? (h.a_dat ?? h.arm) : (h.arm ?? h.arm_tot),
+                  ) || 0;
                   const secondaryVal = selectedMetric === 'pnp' ? armVal : pnpVal;
-                  const lf = armVal ? pnpVal / armVal : 0;
+                  const lf = armVal > 0 ? pnpVal / armVal : 0;
                   const hubName = h.nama_prasarana || h.name || 'Simpul';
                   const hubProv = h.provinsi || h.prov || '-';
 

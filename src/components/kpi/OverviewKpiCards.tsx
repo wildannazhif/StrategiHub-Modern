@@ -67,7 +67,7 @@ export const OverviewKpiCards: React.FC<OverviewKpiCardsProps> = ({
           {formatNumber(oppS?.ytd ?? (!isPnp ? meta.total_passengers_ytd : meta.total_armada_ytd))}
         </div>
         <div className="mt-1 text-xs text-slate-600 dark:text-slate-400 flex items-center justify-between">
-          <span>Rata-rata: {formatNumber(oppS?.avg ?? Math.round(meta.total_armada_ytd / meta.days_count))} {!isPnp ? 'pnp' : 'trip'}/hari</span>
+          <span>Rata-rata: {formatNumber(oppS?.avg ?? Math.round((!isPnp ? meta.total_passengers_ytd : meta.total_armada_ytd) / meta.days_count))} {!isPnp ? 'pnp' : 'trip'}/hari</span>
         </div>
       </div>
 
@@ -80,7 +80,7 @@ export const OverviewKpiCards: React.FC<OverviewKpiCardsProps> = ({
           <Activity className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
         </div>
         <div className="text-lg sm:text-xl font-bold font-mono tracking-tight text-slate-900 dark:text-white">
-          {formatNumber(s?.avg ?? Math.round(meta.total_passengers_ytd / meta.days_count))}
+          {formatNumber(s?.avg ?? Math.round((isPnp ? meta.total_passengers_ytd : meta.total_armada_ytd) / meta.days_count))}
         </div>
         <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">
           <span>Baseline Normal: {formatNumber(s?.baseline_feb ?? meta.baseline_feb_avg)} /hari</span>

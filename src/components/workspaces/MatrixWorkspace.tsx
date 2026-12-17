@@ -2,20 +2,31 @@
 
 import React, { useMemo } from 'react';
 import { Table as TableIcon, MoveRight } from 'lucide-react';
-import { MetaKpis, MonthlySummaryEntry } from '@/types/mobility';
-import { formatNumber, formatDecimal, formatPercent } from '@/lib/constants';
+import { DailyTimelineEntry, MetaKpis, MonthlySummaryEntry } from '@/types/mobility';
+import { formatNumber, formatDecimal } from '@/lib/constants';
+
+const MATRIX_MODES = ['UDARA', 'KA', 'BUS', 'ASDP', 'LAUT'] as const;
+const SHORT_MONTHS = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+function formatShortIndoDate(dateStr: string): string {
+  if (!dateStr || dateStr.length < 10) return dateStr || '-';
+  const [y, m, d] = dateStr.split('-');
+  const monthLabel = SHORT_MONTHS[parseInt(m, 10)] || m;
+  return `${parseInt(d, 10)} ${monthLabel} ${y}`;
+}
 
 interface MatrixWorkspaceProps {
   meta: MetaKpis;
   monthly: MonthlySummaryEntry[];
+  timeline?: DailyTimelineEntry[];
 }
 
-export const MatrixWorkspace: React.FC<MatrixWorkspaceProps> = ({ meta, monthly }) => {
+export const MatrixWorkspace: React.FC<MatrixWorkspaceProps> = ({ meta, monthly, timeline = [] }) => {
   // Compute YTD sums per moda from monthly_summary entries
-  const modes = ['UDARA', 'KA', 'BUS', 'ASDP', 'LAUT'] as const;
+  const modes = MATRIX_MODES;
 
   const modeTotals = useMemo(() => {
-    return modes.reduce((acc, m) => {
+    return MATRIX_MODES.reduce((acc, m) => {
       let pnp_dat = 0;
       let pnp_brg = 0;
       let pnp_tot = 0;
@@ -32,6 +43,16 @@ export const MatrixWorkspace: React.FC<MatrixWorkspaceProps> = ({ meta, monthly 
         arm_tot += Number(mo[`arm_${m}`]) || 0;
       });
 
+      let peakVal = 0;
+      let peakDate = '';
+      (timeline || []).forEach((row: any) => {
+        const val = Number(row[m]) || 0;
+        if (val > peakVal) {
+          peakVal = val;
+          peakDate = row.date || '';
+        }
+      });
+
       acc[m] = {
         pnp_dat,
         pnp_brg,
@@ -42,10 +63,12 @@ export const MatrixWorkspace: React.FC<MatrixWorkspaceProps> = ({ meta, monthly 
         lf_dat: arm_dat ? pnp_dat / arm_dat : 0,
         lf_brg: arm_brg ? pnp_brg / arm_brg : 0,
         lf_tot: arm_tot ? pnp_tot / arm_tot : 0,
+        peakVal,
+        peakDate,
       };
       return acc;
     }, {} as Record<string, any>);
-  }, [monthly]);
+  }, [monthly, timeline]);
 
   // 13 Indicators Definition (100% legacy parity with real calculated sums)
   const indicators = [
@@ -131,7 +154,7 @@ export const MatrixWorkspace: React.FC<MatrixWorkspaceProps> = ({ meta, monthly 
       name: '10. Pangsa Pasar Penumpang (Modal Split %)',
       unit: '%',
       formula: '(P_moda / Total_Nasional) × 100%',
-      getValue: (m: string) => formatPercent((modeTotals[m]?.pnp_tot / (meta.total_passengers_ytd || 1)) * 100, 1),
+      getValue: (m: string) => `${formatDecimal((modeTotals[m]?.pnp_tot / (meta.total_passengers_ytd || 1)) * 100, 1)}%`,
       getTotal: () => '100,0%',
       isBold: true,
     },
@@ -140,7 +163,7 @@ export const MatrixWorkspace: React.FC<MatrixWorkspaceProps> = ({ meta, monthly 
       name: '11. Pangsa Pasar Armada (%)',
       unit: '%',
       formula: '(Arm_moda / Total_Armada) × 100%',
-      getValue: (m: string) => formatPercent((modeTotals[m]?.arm_tot / (meta.total_armada_ytd || 1)) * 100, 1),
+      getValue: (m: string) => `${formatDecimal((modeTotals[m]?.arm_tot / (meta.total_armada_ytd || 1)) * 100, 1)}%`,
       getTotal: () => '100,0%',
     },
     {
@@ -148,16 +171,7 @@ export const MatrixWorkspace: React.FC<MatrixWorkspaceProps> = ({ meta, monthly 
       name: '12. Volume Puncak Harian Tertinggi',
       unit: 'orang/hari',
       formula: 'max(P_harian_moda)',
-      getValue: (m: string) => {
-        const peakVals: Record<string, string> = {
-          UDARA: '649.254',
-          KA: '565.264',
-          BUS: '538.867',
-          ASDP: '445.532',
-          LAUT: '295.192',
-        };
-        return peakVals[m] || '-';
-      },
+      getValue: (m: string) => (modeTotals[m]?.peakVal > 0 ? formatNumber(modeTotals[m].peakVal) : '-'),
       getTotal: () => formatNumber(meta.all_time_peak_val),
     },
     {
@@ -165,17 +179,8 @@ export const MatrixWorkspace: React.FC<MatrixWorkspaceProps> = ({ meta, monthly 
       name: '13. Tanggal Rekor Puncak Nasional',
       unit: 'tanggal',
       formula: 'arg max(P_harian)',
-      getValue: (m: string) => {
-        const peakDates: Record<string, string> = {
-          UDARA: '24 Mar 2026',
-          KA: '24 Mar 2026',
-          BUS: '24 Mar 2026',
-          ASDP: '18 Mar 2026',
-          LAUT: '24 Mar 2026',
-        };
-        return peakDates[m] || '-';
-      },
-      getTotal: () => '24 Mar 2026 (H+3)',
+      getValue: (m: string) => (modeTotals[m]?.peakDate ? formatShortIndoDate(modeTotals[m].peakDate) : '-'),
+      getTotal: () => `${formatShortIndoDate(meta.all_time_peak_date)} (H+3)`,
     },
   ];
 

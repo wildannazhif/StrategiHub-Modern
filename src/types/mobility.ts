@@ -230,7 +230,7 @@ export interface SimpulRecommendation {
   pctTambah: number;
   addArm: number;
   totalArm: number;
-  statusText: 'Sangat Kritis' | 'Padat Tinggi' | 'Sibuk Terkendali' | 'Stabil/Normal';
+  statusText: 'Sangat Kritis' | 'Tinggi / Kritis' | 'Padat Tinggi' | 'Terkendali';
   statusBadge: string;
   fieldAction: string;
 }
@@ -248,6 +248,7 @@ export interface MobilityDataBundle {
   spatial_nodes: SpatialNode[];
   metrics_summary: Record<string, any>;
   forecast_nataru: ForecastNataruData;
+  forecast_lebaran?: any;
   timeline_2024?: any[];
   timeline_2025: any[];
   simpul_recommendations: SimpulRecommendation[];

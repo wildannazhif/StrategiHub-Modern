@@ -66,7 +66,7 @@ export const GlobalFilterBar: React.FC<GlobalFilterBarProps> = ({
       <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
         {/* GROUP 1: METRIK (PENUMPANG VS ARMADA) */}
         <div className="flex items-center gap-1.5">
-          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 hidden xs:inline">
+          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">
             Metrik:
           </span>
           <div className="flex items-center rounded-xl p-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
@@ -99,7 +99,7 @@ export const GlobalFilterBar: React.FC<GlobalFilterBarProps> = ({
 
         {/* GROUP 2: ARAH MOBILITAS (BERANGKAT VS DATANG VS TOTAL) */}
         <div className="flex items-center gap-1.5">
-          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 hidden xs:inline">
+          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">
             Arah:
           </span>
           <div className="flex items-center rounded-xl p-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">

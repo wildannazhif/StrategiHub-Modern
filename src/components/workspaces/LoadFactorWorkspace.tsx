@@ -65,26 +65,32 @@ export const LoadFactorWorkspace: React.FC<LoadFactorWorkspaceProps> = ({
         }
 
         if (isPnp) {
+          const base = Number(mData.baseline_lf) || 0;
+          const mudikV = Number(mData.mudik_lf) || 0;
+          const balikV = Number(mData.balik_lf) || 0;
           res[m] = {
             isOperating: true,
-            baseline: mData.baseline_lf,
-            mudik: mData.mudik_lf,
-            balik: mData.balik_lf,
-            peak: mData.peak_lf,
-            surge: mData.surge_lf_pct,
-            surgeMudik: mData.surge_lf_pct,
-            surgeBalik: mData.surge_lf_pct,
+            baseline: base,
+            mudik: mudikV,
+            balik: balikV,
+            peak: Number(mData.peak_lf) || Math.max(mudikV, balikV),
+            surge: Number(mData.surge_lf_pct) || 0,
+            surgeMudik: base > 0 ? ((mudikV - base) / base) * 100 : 0,
+            surgeBalik: base > 0 ? ((balikV - base) / base) * 100 : 0,
           };
         } else {
+          const base = Number(mData.baseline_arm) || 0;
+          const mudikV = Number(mData.mudik_arm) || 0;
+          const balikV = Number(mData.balik_arm) || 0;
           res[m] = {
             isOperating: true,
-            baseline: mData.baseline_arm,
-            mudik: mData.mudik_arm,
-            balik: mData.balik_arm,
-            peak: mData.peak_arm,
-            surge: mData.surge_arm_pct,
-            surgeMudik: mData.surge_arm_pct,
-            surgeBalik: mData.surge_arm_pct,
+            baseline: base,
+            mudik: mudikV,
+            balik: balikV,
+            peak: Number(mData.peak_arm) || Math.max(mudikV, balikV),
+            surge: Number(mData.surge_arm_pct) || 0,
+            surgeMudik: base > 0 ? ((mudikV - base) / base) * 100 : 0,
+            surgeBalik: base > 0 ? ((balikV - base) / base) * 100 : 0,
           };
         }
         return;
@@ -100,40 +106,40 @@ export const LoadFactorWorkspace: React.FC<LoadFactorWorkspaceProps> = ({
         if (feb && mudik && balik) {
           if (globalDirection === 'brg') {
             const pBase = Number(feb[`pbrg_${m}`]) || 0;
-            const aBase = Number(feb[`abrg_${m}`]) || 1;
-            baseLF = pBase / aBase;
+            const aBase = Number(feb[`abrg_${m}`]) || 0;
+            baseLF = aBase > 0 ? pBase / aBase : 0;
 
             const pMudik = Number(mudik[`pbrg_${m}`]) || 0;
-            const aMudik = Number(mudik[`abrg_${m}`]) || 1;
-            mudikLF = pMudik / aMudik;
+            const aMudik = Number(mudik[`abrg_${m}`]) || 0;
+            mudikLF = aMudik > 0 ? pMudik / aMudik : 0;
 
             const pBalik = Number(balik[`pbrg_${m}`]) || 0;
-            const aBalik = Number(balik[`abrg_${m}`]) || 1;
-            balikLF = pBalik / aBalik;
+            const aBalik = Number(balik[`abrg_${m}`]) || 0;
+            balikLF = aBalik > 0 ? pBalik / aBalik : 0;
           } else if (globalDirection === 'dat') {
             const pBase = Number(feb[`pdat_${m}`]) || 0;
-            const aBase = Number(feb[`adat_${m}`]) || 1;
+            const aBase = Number(feb[`adat_${m}`]) || 0;
             baseLF = aBase > 0 ? pBase / aBase : 0;
 
             const pMudik = Number(mudik[`pdat_${m}`]) || 0;
-            const aMudik = Number(mudik[`adat_${m}`]) || 1;
+            const aMudik = Number(mudik[`adat_${m}`]) || 0;
             mudikLF = aMudik > 0 ? pMudik / aMudik : 0;
 
             const pBalik = Number(balik[`pdat_${m}`]) || 0;
-            const aBalik = Number(balik[`adat_${m}`]) || 1;
+            const aBalik = Number(balik[`adat_${m}`]) || 0;
             balikLF = aBalik > 0 ? pBalik / aBalik : 0;
           } else {
             const pBase = Number(feb[m]) || 0;
-            const aBase = Number(feb[`arm_${m}`]) || 1;
-            baseLF = pBase / aBase;
+            const aBase = Number(feb[`arm_${m}`]) || 0;
+            baseLF = aBase > 0 ? pBase / aBase : 0;
 
             const pMudik = Number(mudik[m]) || 0;
-            const aMudik = Number(mudik[`arm_${m}`]) || 1;
-            mudikLF = pMudik / aMudik;
+            const aMudik = Number(mudik[`arm_${m}`]) || 0;
+            mudikLF = aMudik > 0 ? pMudik / aMudik : 0;
 
             const pBalik = Number(balik[m]) || 0;
-            const aBalik = Number(balik[`arm_${m}`]) || 1;
-            balikLF = pBalik / aBalik;
+            const aBalik = Number(balik[`arm_${m}`]) || 0;
+            balikLF = aBalik > 0 ? pBalik / aBalik : 0;
           }
         } else {
           baseLF = loadFactorStats[m]?.baseline_lf || 0;
@@ -433,36 +439,30 @@ export const LoadFactorWorkspace: React.FC<LoadFactorWorkspaceProps> = ({
                           {MODA_DISPLAY_NAME[m]}
                         </td>
                         <td className="py-2 px-1 text-right whitespace-nowrap">
-                          {hasData ? `${Math.ceil(stat.baseline)} ${isPnp ? 'pnp/arm' : 'trip'}` : '-'}
+                          {hasData
+                            ? `${isPnp ? formatDecimal(stat.baseline, 1) : formatNumber(Math.round(stat.baseline))} ${isPnp ? 'pnp/arm' : 'trip'}`
+                            : '-'}
                         </td>
                         <td className="py-2 px-0.5 text-right text-purple-700 dark:text-purple-400 font-semibold">
-                          {hasData ? formatNumber(Math.ceil(stat.mudik)) : '-'}
+                          {hasData ? (isPnp ? formatDecimal(stat.mudik, 1) : formatNumber(Math.round(stat.mudik))) : '-'}
                         </td>
                         <td className="py-2 px-0.5 text-right text-rose-700 dark:text-rose-400 font-semibold">
-                          {hasData ? formatNumber(Math.ceil(stat.balik)) : '-'}
+                          {hasData ? (isPnp ? formatDecimal(stat.balik, 1) : formatNumber(Math.round(stat.balik))) : '-'}
                         </td>
                         <td className="py-2 px-1 text-right font-semibold">
                           {hasData ? (
-                            stat.surgeMudik > 0 ? (
-                              <span className="text-purple-700 dark:text-purple-400 font-bold">
-                                +{stat.surgeMudik.toFixed(1)}%
-                              </span>
-                            ) : (
-                              <span className="text-slate-500">{stat.surgeMudik.toFixed(1)}%</span>
-                            )
+                            <span className={stat.surgeMudik > 0 ? 'text-purple-700 dark:text-purple-400 font-bold' : 'text-slate-500'}>
+                              {formatPercent(stat.surgeMudik, 1)}
+                            </span>
                           ) : (
                             '-'
                           )}
                         </td>
                         <td className="py-2 px-1 text-right font-semibold">
                           {hasData ? (
-                            stat.surgeBalik > 0 ? (
-                              <span className="text-rose-600 dark:text-rose-400 font-bold">
-                                +{stat.surgeBalik.toFixed(1)}%
-                              </span>
-                            ) : (
-                              <span className="text-slate-500">{stat.surgeBalik.toFixed(1)}%</span>
-                            )
+                            <span className={stat.surgeBalik > 0 ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-500'}>
+                              {formatPercent(stat.surgeBalik, 1)}
+                            </span>
                           ) : (
                             '-'
                           )}
@@ -476,7 +476,11 @@ export const LoadFactorWorkspace: React.FC<LoadFactorWorkspaceProps> = ({
           </div>
 
           <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-1">
-            <span>* Normal dihitung dari median periode pra-Lebaran (1 Jan - 12 Mar 2026)</span>
+            <span>
+              {selectedProvince === 'ALL'
+                ? '* Normal dihitung dari rata-rata Februari 2026 (28 hari)'
+                : '* Normal dihitung dari baseline hari normal pra-Lebaran 2026 per provinsi'}
+            </span>
             <span>Mudik: 18 Mar • Balik: 24 Mar</span>
           </div>
         </div>

@@ -86,6 +86,9 @@ function cleanAirportName(name: string): string {
 
 function getNodeColor(name: string): string {
   if (SANKEY_COLOR_MAP[name]) return SANKEY_COLOR_MAP[name];
+  const code = name.split(' ')[0].trim();
+  const byCode = Object.entries(SANKEY_COLOR_MAP).find(([k]) => k.startsWith(`${code} (`));
+  if (byCode) return byCode[1];
   if (name === 'Lainnya') return '#94a3b8';
   const palette = [
     '#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6',
@@ -129,17 +132,37 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
     });
   }, [isIsland, selectedOrigin, minPaxThreshold]);
 
-  // Aggregate KPI stats (Calculated on full filtered flows)
+  // Aggregate KPI stats (Calculated dynamically on full filtered flows)
   const kpiStats = useMemo(() => {
     let totalPax = 0;
     let totalFlights = 0;
-    let topCorridor = { name: '-', pax: 0 };
 
+    const pairTotals = new Map<string, { label: string; pax: number }>();
     currentDataset.forEach((f) => {
       totalPax += f.value;
       totalFlights += f.flights || 0;
-      if (f.value > topCorridor.pax) {
-        topCorridor = { name: `${f.source.split(' ')[0]} ⇄ ${f.target.split(' ')[0]}`, pax: f.value };
+
+      const sShort = isIsland ? f.source : f.source.split(' ')[0];
+      const tShort = isIsland ? f.target : f.target.split(' ')[0];
+      if (!isIsland && selectedOrigin !== 'ALL') {
+        const key = `${sShort}->${tShort}`;
+        const prev = pairTotals.get(key) || { label: `${sShort} ➔ ${tShort}`, pax: 0 };
+        prev.pax += f.value;
+        pairTotals.set(key, prev);
+      } else {
+        const [a, b] = [sShort, tShort].sort();
+        const key = `${a}<->${b}`;
+        const defaultLabel = a === b ? `${a} (Intra)` : (b === 'CGK' || a === 'Jawa') ? `${b} ⇄ ${a}` : `${a} ⇄ ${b}`;
+        const prev = pairTotals.get(key) || { label: defaultLabel, pax: 0 };
+        prev.pax += f.value;
+        pairTotals.set(key, prev);
+      }
+    });
+
+    let topCorridor = { label: '-', pax: 0 };
+    pairTotals.forEach((entry) => {
+      if (entry.pax > topCorridor.pax) {
+        topCorridor = entry;
       }
     });
 
@@ -148,11 +171,14 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
     return {
       totalPax,
       totalFlights,
-      topCorridor: isIsland ? 'Jawa ⇄ Sumatera' : 'DPS ⇄ CGK',
-      topCorridorPax: isIsland ? '968.795 Pax 2-Arah' : '266.263 Pax Gabungan',
+      topCorridor: topCorridor.label,
+      topCorridorPax:
+        topCorridor.pax > 0
+          ? `${formatNumber(topCorridor.pax)} ${!isIsland && selectedOrigin !== 'ALL' ? 'Pax' : isIsland ? 'Pax 2-Arah' : 'Pax Gabungan'}`
+          : '0 Pax',
       avgDensity,
     };
-  }, [currentDataset, isIsland]);
+  }, [currentDataset, isIsland, selectedOrigin]);
 
   // Bipartite Sankey Layout Calculations (Max 25 Destinations + 'Lainnya' Consolidation)
   const layout = useMemo(() => {
@@ -330,9 +356,8 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
     };
   }, [currentDataset, isIsland]);
 
-  // Tooltip tracking
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!containerRef.current) return;
+  const computeTooltipPos = (e: React.MouseEvent) => {
+    if (!containerRef.current) return { x: 20, y: 20 };
     const rect = containerRef.current.getBoundingClientRect();
     let left = e.clientX - rect.left + 12;
     let top = e.clientY - rect.top + 12;
@@ -344,17 +369,24 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
       top = e.clientY - rect.top - 140;
     }
 
-    setTooltip((prev) => ({ ...prev, x: Math.max(10, left), y: Math.max(10, top) }));
+    return { x: Math.max(10, left), y: Math.max(10, top) };
+  };
+
+  // Tooltip tracking
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!tooltip.visible) return;
+    const pos = computeTooltipPos(e);
+    setTooltip((prev) => ({ ...prev, x: pos.x, y: pos.y }));
   };
 
   const handleLinkMouseEnter = (e: React.MouseEvent, item: any) => {
     setHoveredLink(item.flow);
-    handleMouseMove(e);
+    const pos = computeTooltipPos(e);
     const isOther = item.flow.target === 'Lainnya';
     setTooltip({
       visible: true,
-      x: 0,
-      y: 0,
+      x: pos.x,
+      y: pos.y,
       title: `${cleanAirportName(item.flow.source)} ➔ ${
         isOther ? `Lainnya (${layout.otherDestinationsCount} Destinasi)` : cleanAirportName(item.flow.target)
       }`,
@@ -368,13 +400,13 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
 
   const handleNodeMouseEnter = (e: React.MouseEvent, node: NodeItem) => {
     setHoveredNode(node.name);
-    handleMouseMove(e);
+    const pos = computeTooltipPos(e);
     const pct = ((node.value / (layout.totalValue || 1)) * 100).toFixed(1);
     const isOther = node.name === 'Lainnya';
     setTooltip({
       visible: true,
-      x: 0,
-      y: 0,
+      x: pos.x,
+      y: pos.y,
       title: isOther ? `Lainnya (${layout.otherDestinationsCount} Destinasi Gabungan)` : cleanAirportName(node.name),
       badge: isOther
         ? 'Destinasi Gabungan'
@@ -566,7 +598,7 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
                   Tujuan: <strong>{layout.totalDestinationsCount} Destinasi</strong>
                   {layout.otherDestinationsCount > 0 && (
                     <span className="text-emerald-700 dark:text-emerald-400 ml-1">
-                      (Top 24 + {layout.otherDestinationsCount} di 'Lainnya')
+                      (Top 24 + {layout.otherDestinationsCount} di &apos;Lainnya&apos;)
                     </span>
                   )}
                 </span>
@@ -603,6 +635,16 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
         className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-5 shadow-2xs relative"
       >
         <div className="w-full rounded-xl bg-slate-50/70 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-2 sm:p-4">
+          {layout.nodes.length === 0 ? (
+            <div className="py-20 text-center space-y-2">
+              <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+                Tidak ada koridor rute yang memenuhi filter minimum penumpang ini.
+              </p>
+              <p className="text-xs text-slate-400">
+                Turunkan batas threshold penumpang atau pilih semua bandara asal.
+              </p>
+            </div>
+          ) : (
           <svg
             viewBox={`0 0 ${layout.width} ${layout.height}`}
             className="w-full max-w-[980px] mx-auto block h-auto select-none [filter:saturate(0.72)]"
@@ -800,6 +842,7 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
               })}
             </g>
           </svg>
+          )}
         </div>
 
         {/* FLOATING FROSTED GLASS TOOLTIP */}
@@ -854,8 +897,8 @@ export const SankeyWorkspace: React.FC<SankeyWorkspaceProps> = ({ isDarkMode = f
           </div>
           <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
             {isIsland
-              ? 'Koridor Jawa ⇄ Sumatera merupakan jembatan udara terpadat di Indonesia dengan mendekati 1 juta penumpang (968.795 pax), diikuti Jawa ⇄ Bali-Nusra (648k pax) dan Jawa ⇄ Kalimantan (616k pax). Arus intra-Jawa sendiri mencapai 527k pax dengan rute utama Surabaya, Semarang, dan Solo.'
-              : 'Koridor Jakarta (CGK) memegang peranan sebagai megahub sentral Indonesia dengan menyerap lebih dari 62% pergerakan penumpang domestik. Aliran terbesar terjadi pada poros segitiga emas: Jakarta ⇄ Denpasar (266k pax), Jakarta ⇄ Surabaya (202k pax), dan Jakarta ⇄ Medan (195k pax).'}
+              ? 'Koridor Jawa ⇄ Sumatera merupakan jembatan udara terpadat di Indonesia dengan mendekati 1 juta penumpang (968.286 pax 2-arah), diikuti Jawa ⇄ Bali & Nusra (648.637 pax) dan Jawa ⇄ Kalimantan (616.689 pax).'
+              : 'Koridor Jakarta (CGK) memegang peranan sebagai megahub sentral Indonesia dengan keterlibatan pada 67,1% pergerakan penumpang rute hub utama. Aliran terbesar terjadi pada poros segitiga emas: Jakarta ⇄ Denpasar (266.263 pax), Jakarta ⇄ Surabaya (202.140 pax), dan Jakarta ⇄ Medan (195.391 pax).'}
           </p>
         </div>
       </div>

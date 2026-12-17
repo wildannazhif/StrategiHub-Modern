@@ -83,7 +83,9 @@ export function formatDateIndo(dateStr: string): string {
   const day = parseInt(parts[2], 10);
   const m = parseInt(parts[1], 10);
   const year = parts[0];
-  return `${day} ${monthNames[m]} ${year}`;
+  const monthName = monthNames[m];
+  if (!monthName || Number.isNaN(day)) return dateStr;
+  return `${day} ${monthName} ${year}`;
 }
 
 /**
@@ -93,6 +95,7 @@ export function formatDateIndo(dateStr: string): string {
  */
 export const BPS_PROVINCE_POPULATION: Record<string, number> = {
   'Aceh': 5626000,
+  'D.I Aceh': 5626000,
   'Sumatera Utara': 15785800,
   'Sumatera Barat': 5914300,
   'Riau': 6811200,
@@ -107,6 +110,7 @@ export const BPS_PROVINCE_POPULATION: Record<string, number> = {
   'Jawa Barat': 50759000,
   'Jawa Tengah': 38233900,
   'D.I. Yogyakarta': 3781500,
+  'D.I Yogyakarta': 3781500,
   'Daerah Istimewa Yogyakarta': 3781500,
   'Jawa Timur': 42089300,
   'Banten': 12537400,

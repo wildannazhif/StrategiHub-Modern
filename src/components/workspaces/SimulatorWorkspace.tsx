@@ -100,10 +100,10 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({ simpulLi
               className="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200"
             >
               <option value="ALL">Semua Status Kepadatan</option>
-              <option value="Sangat Kritis">🔴 Sangat Kritis (95-99%)</option>
-              <option value="Padat Tinggi">🟠 Padat Tinggi (85-94%)</option>
-              <option value="Sibuk Terkendali">🟡 Sibuk Terkendali (65-84%)</option>
-              <option value="Stabil/Normal">🟢 Stabil/Normal (&lt;65%)</option>
+              <option value="Sangat Kritis">Sangat Kritis</option>
+              <option value="Tinggi / Kritis">Tinggi / Kritis</option>
+              <option value="Padat Tinggi">Padat Tinggi</option>
+              <option value="Terkendali">Terkendali</option>
             </select>
 
             <select
@@ -138,8 +138,9 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({ simpulLi
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3">
         <div className="flex items-center justify-between text-xs text-slate-500">
           <span>
-            Menampilkan {(currentPage - 1) * pageSize + 1} –{' '}
-            {Math.min(currentPage * pageSize, filteredList.length)} dari {filteredList.length} simpul
+            {filteredList.length === 0
+              ? 'Menampilkan 0 – 0 dari 0 simpul'
+              : `Menampilkan ${(currentPage - 1) * pageSize + 1} – ${Math.min(currentPage * pageSize, filteredList.length)} dari ${filteredList.length} simpul`}
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -166,52 +167,60 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({ simpulLi
           <table className="w-full text-xs text-left">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 font-semibold">
-                <th className="py-2.5">Simpul & Wilayah</th>
-                <th className="py-2.5">Moda Transportasi</th>
-                <th className="py-2.5 text-right">Beban Hari Normal</th>
-                <th className="py-2.5 text-right">Beban Hari Puncak</th>
-                <th className="py-2.5 text-right text-purple-700 dark:text-purple-300">Simulasi % Tambah</th>
-                <th className="py-2.5 text-right">Kebutuhan Armada Tambahan</th>
-                <th className="py-2.5 text-right">Total Armada Operasi</th>
-                <th className="py-2.5 text-center">Status Kepadatan</th>
+                <th className="py-2.5 px-3">Simpul &amp; Wilayah</th>
+                <th className="py-2.5 px-3">Moda Transportasi</th>
+                <th className="py-2.5 px-3 text-right">Beban Hari Normal</th>
+                <th className="py-2.5 px-3 text-right">Beban Hari Puncak</th>
+                <th className="py-2.5 px-3 text-right text-purple-700 dark:text-purple-300">Simulasi % Tambah</th>
+                <th className="py-2.5 px-3 text-right">Kebutuhan Armada Tambahan</th>
+                <th className="py-2.5 px-3 text-right">Total Armada Operasi</th>
+                <th className="py-2.5 px-3 text-center">Status Kepadatan</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
-              {paginatedList.map((row) => (
-                <tr key={row.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                  <td className="py-2.5 font-sans">
-                    <div className="font-bold text-slate-900 dark:text-white">{row.name}</div>
-                    <div className="text-[10px] text-slate-400">{row.prov}</div>
-                  </td>
-                  <td className="py-2.5 font-sans">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${MODA_BADGE_CLASS[row.moda] || ''}`}>
-                      {row.modaLabel || row.moda}
-                    </span>
-                  </td>
-                  <td className="py-2.5 text-right text-slate-600 dark:text-slate-400">
-                    {formatDecimal(row.lfBiasa)} <span className="text-[10px] font-sans">pnp/trip</span>
-                    <div className="text-[10px] text-slate-400">({formatNumber(row.armBiasa)} trip)</div>
-                  </td>
-                  <td className="py-2.5 text-right text-slate-800 dark:text-slate-200 font-semibold">
-                    {formatDecimal(row.lfPuncak)} <span className="text-[10px] font-sans">pnp/trip</span>
-                    <div className="text-[10px] text-slate-400">({formatNumber(row.pnpPuncak)} pnp)</div>
-                  </td>
-                  <td className="py-2.5 text-right font-bold text-purple-700 dark:text-purple-400 text-sm">
-                    +{row.pctTambah}%
-                  </td>
-                  <td className="py-2.5 text-right font-bold text-indigo-700 dark:text-indigo-400">
-                    +{formatNumber(row.addArm)} <span className="text-[10px] font-normal text-slate-400">trip/hari</span>
-                  </td>
-                  <td className="py-2.5 text-right font-bold text-emerald-600 dark:text-emerald-400">
-                    {formatNumber(row.totalArm)} <span className="text-[10px] font-normal text-slate-400">trip/hari</span>
-                  </td>
-                  <td className="py-2.5 text-center font-sans">
-                    <span className={`px-2.5 py-0.5 rounded font-semibold text-[10px] ${row.statusBadge}`}>
-                      {row.statusText}
-                    </span>
+              {paginatedList.length > 0 ? (
+                paginatedList.map((row) => (
+                  <tr key={row.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td className="py-2.5 px-3 font-sans">
+                      <div className="font-bold text-slate-900 dark:text-white">{row.name}</div>
+                      <div className="text-[10px] text-slate-400">{row.prov}</div>
+                    </td>
+                    <td className="py-2.5 px-3 font-sans whitespace-nowrap">
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-semibold border whitespace-nowrap ${MODA_BADGE_CLASS[row.moda] || ''}`}>
+                        {row.modaLabel || row.moda}
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-3 text-right text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                      {formatDecimal(row.lfBiasa)} <span className="text-[10px] font-sans">pnp/trip</span>
+                      <div className="text-[10px] text-slate-400">({formatNumber(row.armBiasa)} trip)</div>
+                    </td>
+                    <td className="py-2.5 px-3 text-right text-slate-800 dark:text-slate-200 font-semibold whitespace-nowrap">
+                      {formatDecimal(row.lfPuncak)} <span className="text-[10px] font-sans">pnp/trip</span>
+                      <div className="text-[10px] text-slate-400">({formatNumber(row.pnpPuncak)} pnp)</div>
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-bold text-purple-700 dark:text-purple-400 text-sm whitespace-nowrap">
+                      +{row.pctTambah}%
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-bold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">
+                      +{formatNumber(row.addArm)} <span className="text-[10px] font-normal text-slate-400">trip/hari</span>
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                      {formatNumber(row.totalArm)} <span className="text-[10px] font-normal text-slate-400">trip/hari</span>
+                    </td>
+                    <td className="py-2.5 px-3 text-center font-sans whitespace-nowrap">
+                      <span className={`px-2.5 py-0.5 rounded font-semibold text-[10px] whitespace-nowrap ${row.statusBadge}`}>
+                        {row.statusText}
+                      </span>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={8} className="py-8 px-4 text-center font-sans text-slate-400">
+                    Tidak ada simpul transportasi yang cocok dengan kombinasi filter saat ini.
                   </td>
                 </tr>
-              ))}
+              )}
             </tbody>
           </table>
         </div>

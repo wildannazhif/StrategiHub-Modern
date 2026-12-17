@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { EChartWrapper } from '@/components/charts/EChartWrapper';
 import { LebaranDailyEntry, SurgeSummary, MonthlySummaryEntry } from '@/types/mobility';
 import { COLOR, MODA_DISPLAY_NAME, formatNumber, formatPercent } from '@/lib/constants';
@@ -35,28 +35,32 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
   const isPnp = selectedMetric === 'pnp';
   const selectedDay = lebaranDaily[selectedDayIdx] || lebaranDaily[0];
 
-  // Helper to extract metric value for a mode on a given day
-  const getLebaranValue = (d: any, m: string) => {
-    if (!d) return 0;
-    if (selectedMetric === 'pnp') {
-      const key = selectedDirection === 'brg' ? `pbrg_${m}` : selectedDirection === 'dat' ? `pdat_${m}` : m;
-      return Number(d[key]) || Number(d[m]) || 0;
-    } else {
+  // Helper to extract metric value for a mode on a given day (strict directional key via ??)
+  const getLebaranValue = useCallback(
+    (d: any, m: string) => {
+      if (!d) return 0;
+      if (selectedMetric === 'pnp') {
+        const key = selectedDirection === 'brg' ? `pbrg_${m}` : selectedDirection === 'dat' ? `pdat_${m}` : m;
+        return Number(d[key] ?? d[m]) || 0;
+      }
       const key = selectedDirection === 'brg' ? `abrg_${m}` : selectedDirection === 'dat' ? `adat_${m}` : `arm_${m}`;
-      return Number(d[key]) || Number(d[`arm_${m}`]) || 0;
-    }
-  };
+      return Number(d[key] ?? d[`arm_${m}`]) || 0;
+    },
+    [selectedMetric, selectedDirection],
+  );
 
-  const getLebaranTotal = (d: any) => {
-    if (!d) return 0;
-    if (selectedMetric === 'pnp') {
-      const key = selectedDirection === 'brg' ? 'pbrg_TOTAL' : selectedDirection === 'dat' ? 'pdat_TOTAL' : 'TOTAL';
-      return Number(d[key]) || Number(d.TOTAL) || 0;
-    } else {
+  const getLebaranTotal = useCallback(
+    (d: any) => {
+      if (!d) return 0;
+      if (selectedMetric === 'pnp') {
+        const key = selectedDirection === 'brg' ? 'pbrg_TOTAL' : selectedDirection === 'dat' ? 'pdat_TOTAL' : 'TOTAL';
+        return Number(d[key] ?? d.TOTAL) || 0;
+      }
       const key = selectedDirection === 'brg' ? 'abrg_TOTAL' : selectedDirection === 'dat' ? 'adat_TOTAL' : 'arm_TOTAL';
-      return Number(d[key]) || Number(d.arm_TOTAL) || 0;
-    }
-  };
+      return Number(d[key] ?? d.arm_TOTAL) || 0;
+    },
+    [selectedMetric, selectedDirection],
+  );
 
   // Dynamic banner stats based on active Filter
   const comboKey = `${selectedMetric}_${selectedDirection}`;
@@ -141,12 +145,12 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
         axisLabel: {
           color: textColor,
           fontSize: 10,
-          formatter: (v: number) => (v >= 1000000 ? `${(v / 1000000).toFixed(1)}M` : `${Math.round(v / 1000)}k`),
+          formatter: (v: number) => (v >= 1000000 ? `${(v / 1000000).toFixed(1)}M` : v >= 1000 ? `${Math.round(v / 1000)}k` : `${v}`),
         },
       },
       series,
     };
-  }, [lebaranDaily, isDarkMode, chartMode, selectedMetric, selectedDirection]);
+  }, [lebaranDaily, isDarkMode, chartMode, selectedMetric, selectedDirection, isPnp, getLebaranValue, getLebaranTotal]);
 
   // Dynamic surge calculations for the heatmap table
   // Baseline: median harian 1 Jan – 12 Mar 2026 (71 hari) per moda/metrik/arah.
@@ -199,7 +203,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
         surgeBalik2,
       };
     });
-  }, [lebaranDaily, dailyTimeline, surgeSummary, selectedMetric, selectedDirection]);
+  }, [lebaranDaily, dailyTimeline, surgeSummary, getLebaranValue, getLebaranTotal]);
 
   // Heatmap styling calculation (interpolates color based on surge percentage)
   const getHeatmapStyle = (percent: number) => {
@@ -237,7 +241,9 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
     });
     const totalRow = dynamicSurgeData.find((r) => r.modaKey === 'TOTAL');
     return { modesRows: rows, totalRow };
-  }, [dynamicSurgeData, isDarkMode]);
+  }, [dynamicSurgeData]);
+
+  const effectivePeakBalikSurge = sortedHeatmapRows.totalRow?.surgeBalik1 ?? peakBalikSurge;
 
   return (
     <div className="space-y-6">
@@ -258,7 +264,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
             </p>
           </div>
           <div className="text-xs font-mono text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/80 px-3 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900 whitespace-nowrap">
-            Rekor Arus Balik: {formatNumber(peakBalikVal)} {isPnp ? 'Pnp' : 'Armada'} ({formatPercent(peakBalikSurge)} Surge)
+            Rekor Arus Balik: {formatNumber(peakBalikVal)} {isPnp ? 'Pnp' : 'Armada'} ({formatPercent(effectivePeakBalikSurge, 1)} vs Median)
           </div>
         </div>
 
@@ -436,21 +442,21 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
                         className="rounded-md px-1 py-2.5 text-center font-mono font-bold text-xs"
                         title={`${MODA_DISPLAY_NAME[row.modaKey]}; Puncak Mudik: ${formatNumber(row.mudikVal)}; Baseline: ${formatNumber(row.baseline)}`}
                       >
-                        +{row.surgeMudik.toFixed(1)}%
+                        {formatPercent(row.surgeMudik, 1)}
                       </td>
                       <td
                         style={getHeatmapStyle(row.surgeBalik1)}
                         className="rounded-md px-1 py-2.5 text-center font-mono font-bold text-xs"
                         title={`${MODA_DISPLAY_NAME[row.modaKey]}; Puncak Balik 1: ${formatNumber(row.balik1Val)}; Baseline: ${formatNumber(row.baseline)}`}
                       >
-                        +{row.surgeBalik1.toFixed(1)}%
+                        {formatPercent(row.surgeBalik1, 1)}
                       </td>
                       <td
                         style={getHeatmapStyle(row.surgeBalik2)}
                         className="rounded-md px-1 py-2.5 text-center font-mono font-bold text-xs"
                         title={`${MODA_DISPLAY_NAME[row.modaKey]}; Puncak Balik 2: ${formatNumber(row.balik2Val)}; Baseline: ${formatNumber(row.baseline)}`}
                       >
-                        +{row.surgeBalik2.toFixed(1)}%
+                        {formatPercent(row.surgeBalik2, 1)}
                       </td>
                     </tr>
                   ))}
@@ -465,21 +471,21 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
                         className="rounded-md px-1 py-2.5 text-center font-mono font-black text-xs border-t-2 border-slate-300 dark:border-slate-700"
                         title={`Semua Moda; Puncak Mudik: ${formatNumber(sortedHeatmapRows.totalRow.mudikVal)}; Baseline: ${formatNumber(sortedHeatmapRows.totalRow.baseline)}`}
                       >
-                        +{sortedHeatmapRows.totalRow.surgeMudik.toFixed(1)}%
+                        {formatPercent(sortedHeatmapRows.totalRow.surgeMudik, 1)}
                       </td>
                       <td
                         style={getHeatmapStyle(sortedHeatmapRows.totalRow.surgeBalik1)}
                         className="rounded-md px-1 py-2.5 text-center font-mono font-black text-xs border-t-2 border-slate-300 dark:border-slate-700"
                         title={`Semua Moda; Puncak Balik 1: ${formatNumber(sortedHeatmapRows.totalRow.balik1Val)}; Baseline: ${formatNumber(sortedHeatmapRows.totalRow.baseline)}`}
                       >
-                        +{sortedHeatmapRows.totalRow.surgeBalik1.toFixed(1)}%
+                        {formatPercent(sortedHeatmapRows.totalRow.surgeBalik1, 1)}
                       </td>
                       <td
                         style={getHeatmapStyle(sortedHeatmapRows.totalRow.surgeBalik2)}
                         className="rounded-md px-1 py-2.5 text-center font-mono font-black text-xs border-t-2 border-slate-300 dark:border-slate-700"
                         title={`Semua Moda; Puncak Balik 2: ${formatNumber(sortedHeatmapRows.totalRow.balik2Val)}; Baseline: ${formatNumber(sortedHeatmapRows.totalRow.baseline)}`}
                       >
-                        +{sortedHeatmapRows.totalRow.surgeBalik2.toFixed(1)}%
+                        {formatPercent(sortedHeatmapRows.totalRow.surgeBalik2, 1)}
                       </td>
                     </tr>
                   )}
@@ -545,19 +551,19 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
                       {formatNumber(item.mudikVal)}
                     </td>
                     <td className="py-2.5 px-3 text-right font-bold text-purple-700 dark:text-purple-400">
-                      +{item.surgeMudik.toFixed(1)}%
+                      {formatPercent(item.surgeMudik, 1)}
                     </td>
                     <td className="py-2.5 px-3 text-right font-bold text-rose-700 dark:text-rose-400">
                       {formatNumber(item.balik1Val)}
                     </td>
                     <td className="py-2.5 px-3 text-right font-bold text-rose-700 dark:text-rose-400">
-                      +{item.surgeBalik1.toFixed(1)}%
+                      {formatPercent(item.surgeBalik1, 1)}
                     </td>
                     <td className="py-2.5 px-3 text-right text-slate-600 dark:text-slate-400">
                       {formatNumber(item.balik2Val)}
                     </td>
                     <td className="py-2.5 px-3 text-right font-bold text-slate-700 dark:text-slate-300">
-                      +{item.surgeBalik2.toFixed(1)}%
+                      {formatPercent(item.surgeBalik2, 1)}
                     </td>
                   </tr>
                 );

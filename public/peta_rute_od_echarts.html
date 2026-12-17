@@ -187,8 +187,8 @@
             <span class="pill-badge pill-badge-emerald">
               ⚡ GPU Canvas ECharts • Bebas Kedip
             </span>
-            <span class="pill-badge pill-badge-sky">
-              227 Bandara Aktif • Animasi Rute
+            <span id="airport-count-badge" class="pill-badge pill-badge-sky">
+              232 Bandara Aktif • Animasi Rute
             </span>
           </div>
           <h2 style="font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 3px;">
@@ -481,8 +481,8 @@
             type: 'scatter',
             coordinateSystem: 'geo',
             zlevel: 4,
-            symbolSize: function(val) {
-              return pinnedAirport === val[2] ? 14 : 10;
+            symbolSize: function(val, params) {
+              return pinnedAirport && params && params.name === pinnedAirport ? 15 : 10;
             },
             data: topHubsScatterData
           }
@@ -564,7 +564,11 @@
       currentScheme = s;
       document.getElementById('btn-scheme-exc').className = s === 'EXCLUDE' ? 'btn-seg active' : 'btn-seg';
       document.getElementById('btn-scheme-inc').className = s === 'INCLUDE' ? 'btn-seg active' : 'btn-seg';
-      renderEChartsMap();
+      if (pinnedAirport) {
+        pinAirport(pinnedAirport);
+      } else {
+        renderEChartsMap();
+      }
     }
 
     function setMetric(m) {
@@ -601,6 +605,12 @@
         );
         window.parent.postMessage({ type: 'map_resize', height: h }, '*');
       }, 50);
+    }
+
+    // Sync airport count badge dynamically
+    const aptBadge = document.getElementById('airport-count-badge');
+    if (aptBadge && mapData && mapData.airports) {
+      aptBadge.textContent = `${Object.keys(mapData.airports).length} Bandara Aktif • Animasi Rute`;
     }
 
     // Initial render

@@ -41,16 +41,24 @@ export const TimelineWorkspace: React.FC<TimelineWorkspaceProps> = ({
   const provincesList = useMemo(() => {
     const comboKey = `${selectedMetric}_${selectedDirection}`;
     const activePmd = provinceGrowthData?.[comboKey] || provinceGrowthData;
-    const list = Object.keys(activePmd?.by_province || {}).sort();
+    const ignored = new Set(['ALL', 'Seluruh Provinsi', 'Tidak Terdefinisi']);
+    const list = Object.keys(activePmd?.by_province || {})
+      .filter((k) => !ignored.has(k))
+      .sort();
     return list.length > 0 ? list : ['Jawa Timur', 'Jawa Barat', 'Jawa Tengah', 'DKI Jakarta', 'Banten', 'Sumatera Utara', 'Bali'];
   }, [provinceGrowthData, selectedMetric, selectedDirection]);
+
+  const effectiveProv = useMemo(
+    () => (provincesList.includes(selectedProv) ? selectedProv : provincesList[0] || 'Jawa Timur'),
+    [provincesList, selectedProv],
+  );
 
   // Current Province Data (Dynamic to active Filter: Penumpang/Armada x Berangkat/Datang/Total)
   const currentProvData = useMemo(() => {
     const comboKey = `${selectedMetric}_${selectedDirection}`;
     const activePmd = provinceGrowthData?.[comboKey] || provinceGrowthData;
-    return (activePmd?.by_province || {})[selectedProv] || null;
-  }, [provinceGrowthData, selectedProv, selectedMetric, selectedDirection]);
+    return (activePmd?.by_province || {})[effectiveProv] || null;
+  }, [provinceGrowthData, effectiveProv, selectedMetric, selectedDirection]);
 
   // Filtered timeline data
   const filteredTimeline = useMemo(() => {
@@ -194,7 +202,7 @@ export const TimelineWorkspace: React.FC<TimelineWorkspaceProps> = ({
         backgroundColor: isDarkMode ? '#0f172a' : '#ffffff',
         borderColor: isDarkMode ? '#334155' : '#e2e8f0',
         textStyle: { color: isDarkMode ? '#f8fafc' : '#0f172a', fontSize: 12 },
-        valueFormatter: (value: any) => `${formatNumber(value)} orang`,
+        valueFormatter: (value: any) => `${formatNumber(value)} ${selectedMetric === 'pnp' ? 'orang' : 'trip'}`,
       },
       legend: {
         bottom: 0,
@@ -220,12 +228,12 @@ export const TimelineWorkspace: React.FC<TimelineWorkspaceProps> = ({
         axisLabel: {
           color: textColor,
           fontSize: 10,
-          formatter: (v: number) => (v >= 1000000 ? `${(v / 1000000).toFixed(1)}M` : `${Math.round(v / 1000)}k`),
+          formatter: (v: number) => (v >= 1000000 ? `${(v / 1000000).toFixed(1)}M` : v >= 1000 ? `${Math.round(v / 1000)}k` : `${v}`),
         },
       },
       series,
     };
-  }, [currentProvData, selectedProvModa, isDarkMode]);
+  }, [currentProvData, selectedProvModa, selectedMetric, isDarkMode]);
 
   return (
     <div className="space-y-6">
@@ -339,7 +347,7 @@ export const TimelineWorkspace: React.FC<TimelineWorkspaceProps> = ({
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <select
-              value={selectedProv}
+              value={effectiveProv}
               onChange={(e) => setSelectedProv(e.target.value)}
               className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold"
             >

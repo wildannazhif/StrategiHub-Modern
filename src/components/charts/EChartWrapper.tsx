@@ -31,19 +31,23 @@ export const EChartWrapper: React.FC<EChartWrapperProps> = ({
     const chart = chartInstance.current;
 
     if (loading) {
-      chart.showLoading('default', {
-        text: 'Memuat data...',
-        color: '#1a5287',
-        textColor: '#64748b',
-        maskColor: 'rgba(255, 255, 255, 0.6)',
-      });
-    } else {
+      if (!chart.isDisposed()) {
+        chart.showLoading('default', {
+          text: 'Memuat data...',
+          color: '#1a5287',
+          textColor: '#64748b',
+          maskColor: 'rgba(255, 255, 255, 0.6)',
+        });
+      }
+    } else if (!chart.isDisposed()) {
       chart.hideLoading();
       chart.setOption(options, true);
     }
 
     const resizeObserver = new ResizeObserver(() => {
-      chart.resize();
+      if (chartInstance.current && !chartInstance.current.isDisposed()) {
+        chartInstance.current.resize();
+      }
     });
     resizeObserver.observe(chartRef.current);
 

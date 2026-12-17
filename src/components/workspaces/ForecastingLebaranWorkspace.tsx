@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { EChartWrapper } from '@/components/charts/EChartWrapper';
 import { COLOR, MODA_DISPLAY_NAME, formatNumber, formatDecimal, formatPercent } from '@/lib/constants';
 import { Flame, Award, MapPin, BarChart3, Calendar, ChevronDown, ChevronUp } from 'lucide-react';
@@ -11,14 +11,17 @@ interface ForecastingLebaranWorkspaceProps {
   timeline2025?: any[];
   timeline?: any[];
   isDarkMode: boolean;
+  isLoadingProvince?: boolean;
+  provinceLoadError?: string | null;
+  onRetryProvinceLoad?: () => void;
 }
 
 const ALL_PROVINCES = [
-  'Bali', 'Banten', 'Bengkulu', 'D.I Aceh', 'D.I Yogyakarta', 'DKI Jakarta',
+  'Bali', 'Bangka Belitung', 'Banten', 'Bengkulu', 'D.I Aceh', 'D.I. Yogyakarta', 'DKI Jakarta',
   'Gorontalo', 'Jambi', 'Jawa Barat', 'Jawa Tengah', 'Jawa Timur',
   'Kalimantan Barat', 'Kalimantan Selatan', 'Kalimantan Tengah', 'Kalimantan Timur', 'Kalimantan Utara',
-  'Kepulauan Bangka Belitung', 'Kepulauan Riau', 'Lampung', 'Maluku', 'Maluku Utara',
-  'Nusa Tenggara Barat', 'Nusa Tenggara Timur', 'Papua', 'Papua Barat', 'Papua Barat Daya',
+  'Kepulauan Riau', 'Lampung', 'Maluku', 'Maluku Utara',
+  'NTB', 'NTT', 'Papua', 'Papua Barat', 'Papua Barat Daya',
   'Papua Pegunungan', 'Papua Selatan', 'Papua Tengah', 'Riau',
   'Sulawesi Barat', 'Sulawesi Selatan', 'Sulawesi Tengah', 'Sulawesi Tenggara', 'Sulawesi Utara',
   'Sumatera Barat', 'Sumatera Selatan', 'Sumatera Utara'
@@ -30,6 +33,9 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
   timeline2025 = [],
   timeline = [],
   isDarkMode,
+  isLoadingProvince = false,
+  provinceLoadError = null,
+  onRetryProvinceLoad,
 }) => {
   // State
   const [selectedProv, setSelectedProv] = useState<string>('ALL');
@@ -188,21 +194,56 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
     });
   }, [futurePoints, futureDates, selectedMetric, selectedModa, isOperating]);
 
-  // 3. 2026 Realisasi Map for Comparison
-  const map2026 = useMemo(() => {
-    const map: Record<string, number> = {};
-    const pKey = `pbrg_${selectedModa}`;
-    const aKey = `abrg_${selectedModa}`;
-    (timeline || []).forEach((r: any) => {
-      const md = r.date.slice(5);
-      if (selectedMetric === 'pnp') {
-        map[md] = Number(r[pKey]) || Number(r[selectedModa]) || 0;
-      } else {
-        map[md] = Number(r[aKey]) || Number(r[`arm_${selectedModa}`]) || 0;
+  // 3. Lebaran Reference Date Mapping & Directional-Strict Baseline Lookup
+  const lebaranRefDateBy2027 = useMemo(() => {
+    const map = new Map<string, string>();
+    (forecastData?.lebaran_17days_comparison || []).forEach((r: any) => {
+      if (r?.date_2027 && r?.date_2026) {
+        map.set(r.date_2027, r.date_2026);
       }
     });
     return map;
-  }, [timeline, selectedMetric, selectedModa]);
+  }, [forecastData]);
+
+  const natHistByDate = useMemo(() => {
+    const map = new Map<string, any>();
+    [...(timeline2025 || []), ...(timeline || [])].forEach((r: any) => {
+      if (r?.date) map.set(r.date, r);
+    });
+    return map;
+  }, [timeline2025, timeline]);
+
+  const provHistIndexByDate = useMemo(() => {
+    const map = new Map<string, number>();
+    const dates: string[] = provData?.history_2026?.dates || [];
+    dates.forEach((d, idx) => map.set(d, idx));
+    return map;
+  }, [provData]);
+
+  const getLebaranHistBaseline = useCallback(
+    (forecastDateStr: string): number => {
+      if (!isOperating || !forecastDateStr || forecastDateStr.length < 10) return 0;
+      const mappedPosko = lebaranRefDateBy2027.get(forecastDateStr);
+      const refDate = mappedPosko || `${Number(forecastDateStr.slice(0, 4)) - 1}${forecastDateStr.slice(4)}`;
+      const pKey = `pbrg_${selectedModa}`;
+      const aKey = `abrg_${selectedModa}`;
+
+      if (isAllProv) {
+        const row = natHistByDate.get(refDate);
+        if (!row) return 0;
+        return selectedMetric === 'pnp'
+          ? (Number(row[pKey] ?? row[selectedModa]) || 0)
+          : (Number(row[aKey] ?? row[`arm_${selectedModa}`]) || 0);
+      }
+
+      const h = provData?.history_2026;
+      const idx = provHistIndexByDate.get(refDate);
+      if (!h || idx === undefined) return 0;
+      const arr = selectedMetric === 'pnp' ? (h[pKey] || h[selectedModa] || []) : (h[aKey] || h[`arm_${selectedModa}`] || []);
+      return Number(arr[idx] ?? 0) || 0;
+    },
+    [isOperating, isAllProv, lebaranRefDateBy2027, natHistByDate, provData, provHistIndexByDate, selectedModa, selectedMetric],
+  );
 
   // 4. Executive Summary KPI Cards
   const kpis = useMemo(() => {
@@ -225,42 +266,46 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
       if (d >= '2027-03-02' && d <= '2027-03-18') {
         fc17Tot += val;
 
-        const oppVal = selectedMetric === 'pnp'
-          ? (Number(p[aKey]) || Number(p[`arm_${selectedModa}`]) || 0)
-          : (Number(p[pKey]) || Number(p[selectedModa]) || 0);
+        const oppVal = !isOperating
+          ? 0
+          : selectedMetric === 'pnp'
+          ? (Number(p[aKey] ?? p[`arm_${selectedModa}`]) || 0)
+          : (Number(p[pKey] ?? p[selectedModa]) || 0);
         if (oppVal > oppPeakVal) oppPeakVal = oppVal;
       }
       if (d === '2027-03-07') {
         mudikVal = val;
       }
-      if (d === '2027-03-14') {
+      if (d === '2027-03-13') {
         balikVal = val;
       }
     });
 
-    if (isAllProv) {
-      (timeline || []).forEach((r: any) => {
-        if (r.date >= '2026-03-13' && r.date <= '2026-03-29') {
-          const val26 = selectedMetric === 'pnp'
-            ? (Number(r[pKey]) || Number(r[selectedModa]) || 0)
-            : (Number(r[aKey]) || Number(r[`arm_${selectedModa}`]) || 0);
-          base26Tot += val26;
-          if (r.date === '2026-03-18') mudik26 = val26;
-          if (r.date === '2026-03-24') balik26 = val26;
-        }
-      });
-    } else {
-      const h = provData?.history_2026;
-      if (h && h.dates) {
-        const vals = selectedMetric === 'pnp' ? (h[pKey] || h[selectedModa] || []) : (h[aKey] || h[`arm_${selectedModa}`] || []);
-        h.dates.forEach((dStr: string, i: number) => {
-          if (dStr >= '2026-03-13' && dStr <= '2026-03-29') {
-            const v = Number(vals[i]) || 0;
-            base26Tot += v;
-            if (dStr === '2026-03-18') mudik26 = v;
-            if (dStr === '2026-03-24') balik26 = v;
+    if (isOperating) {
+      if (isAllProv) {
+        (timeline || []).forEach((r: any) => {
+          if (r.date >= '2026-03-13' && r.date <= '2026-03-29') {
+            const val26 = selectedMetric === 'pnp'
+              ? (Number(r[pKey] ?? r[selectedModa]) || 0)
+              : (Number(r[aKey] ?? r[`arm_${selectedModa}`]) || 0);
+            base26Tot += val26;
+            if (r.date === '2026-03-18') mudik26 = val26;
+            if (r.date === '2026-03-24') balik26 = val26;
           }
         });
+      } else {
+        const h = provData?.history_2026;
+        if (h && h.dates) {
+          const vals = selectedMetric === 'pnp' ? (h[pKey] || h[selectedModa] || []) : (h[aKey] || h[`arm_${selectedModa}`] || []);
+          h.dates.forEach((dStr: string, i: number) => {
+            if (dStr >= '2026-03-13' && dStr <= '2026-03-29') {
+              const v = Number(vals[i]) || 0;
+              base26Tot += v;
+              if (dStr === '2026-03-18') mudik26 = v;
+              if (dStr === '2026-03-24') balik26 = v;
+            }
+          });
+        }
       }
     }
 
@@ -281,11 +326,11 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
       yoyBalik,
       oppPeakVal,
     };
-  }, [futurePoints, futureValues, timeline, selectedMetric, selectedModa, isAllProv, provData]);
+  }, [futurePoints, futureValues, timeline, selectedMetric, selectedModa, isOperating, isAllProv, provData]);
 
   // 5. ECharts Configuration (Continuous Time Series)
   const chartOptions = useMemo(() => {
-    const isDark = (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) || isDarkMode;
+    const isDark = isDarkMode;
     const textColor = isDark ? '#cbd5e1' : '#475569';
     const splitLineColor = isDark ? '#1e293b' : '#f1f5f9';
 
@@ -399,7 +444,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
             lineStyle: { color: '#f59e0b', type: 'dotted', width: 1.5 },
             data: [
               { xAxis: '2027-03-07', name: 'Mudik H-3 (7 Mar)' },
-              { xAxis: '2027-03-14', name: 'Balik H+3 (14 Mar)' },
+              { xAxis: '2027-03-13', name: 'Balik H+3 (13 Mar)' },
             ],
           },
         },
@@ -438,7 +483,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
             lineStyle: { color: '#f59e0b', type: 'dotted', width: 1.5 },
             data: [
               { xAxis: '2027-03-07', name: 'Mudik H-3 (7 Mar)' },
-              { xAxis: '2027-03-14', name: 'Balik H+3 (14 Mar)' },
+              { xAxis: '2027-03-13', name: 'Balik H+3 (13 Mar)' },
             ],
           },
         },
@@ -507,7 +552,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
       },
       series,
     };
-  }, [trainDates, trainValues, trainLabel, futureDates, futureValues, horizonView, championModel, selectedModa, selectedMetric, isDarkMode]);
+  }, [trainDates, trainValues, trainLabel, futureDates, futureValues, horizonView, selectedModa, selectedMetric, isDarkMode]);
 
   // 6. Lebaran 17-Day Bar Chart Option
   const lebaranBarChartOption = useMemo(() => {
@@ -564,7 +609,18 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
       const h = provData?.history_2026;
       const hDates: string[] = h?.dates || [];
       const hVals: number[] = selectedMetric === 'pnp' ? (h?.[pKey] || h?.[selectedModa] || []) : (h?.[aKey] || h?.[`arm_${selectedModa}`] || []);
-      const fpList: any[] = provData?.future_points || [];
+      const fpList: any[] = futurePoints;
+
+      const readNatYear = (r: any, yr: '2024' | '2025' | '2026') => {
+        if (selectedModa === 'TOTAL') {
+          return selectedMetric === 'pnp'
+            ? (Number(r[`pbrg_${yr}`] ?? r[`pnp_${yr}`]) || 0)
+            : (Number(r[`abrg_${yr}`] ?? r[`arm_${yr}`]) || 0);
+        }
+        return selectedMetric === 'pnp'
+          ? (Number(r[`pbrg_${selectedModa}_${yr}`] ?? r[`${selectedModa}_${yr}`]) || 0)
+          : (Number(r[`abrg_${selectedModa}_${yr}`] ?? r[`arm_${selectedModa}_${yr}`]) || 0);
+      };
 
       val26 = rawList.map((r: any) => {
         if (!isOperating) return 0;
@@ -576,25 +632,25 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
         if (!isOperating) return 0;
         const pPoint = fpList.find((p: any) => p.date === r.date_2027);
         if (!pPoint) return 0;
-        return selectedMetric === 'pnp' ? (Number(pPoint[pKey]) || Number(pPoint[selectedModa]) || 0) : (Number(pPoint[aKey]) || Number(pPoint[`arm_${selectedModa}`]) || 0);
+        return selectedMetric === 'pnp'
+          ? (Number(pPoint[pKey] ?? pPoint[selectedModa]) || 0)
+          : (Number(pPoint[aKey] ?? pPoint[`arm_${selectedModa}`]) || 0);
       });
 
       val24 = rawList.map((r: any, idx: number) => {
         if (!isOperating) return 0;
-        const nat26 = selectedMetric === 'pnp' ? (Number(r.pbrg_2026) || 1) : (Number(r.abrg_2026) || 1);
+        const nat26 = readNatYear(r, '2026');
         const prov26 = val26[idx];
-        const ratio = nat26 > 0 ? (prov26 / nat26) : 0;
-        const nat24 = selectedMetric === 'pnp' ? (Number(r.pbrg_2024) || 0) : (Number(r.abrg_2024) || 0);
-        return Math.round(nat24 * ratio);
+        const ratio = nat26 > 0 && prov26 > 0 ? prov26 / nat26 : 0;
+        return Math.round(readNatYear(r, '2024') * ratio);
       });
 
       val25 = rawList.map((r: any, idx: number) => {
         if (!isOperating) return 0;
-        const nat26 = selectedMetric === 'pnp' ? (Number(r.pbrg_2026) || 1) : (Number(r.abrg_2026) || 1);
+        const nat26 = readNatYear(r, '2026');
         const prov26 = val26[idx];
-        const ratio = nat26 > 0 ? (prov26 / nat26) : 0;
-        const nat25 = selectedMetric === 'pnp' ? (Number(r.pbrg_2025) || 0) : (Number(r.abrg_2025) || 0);
-        return Math.round(nat25 * ratio);
+        const ratio = nat26 > 0 && prov26 > 0 ? prov26 / nat26 : 0;
+        return Math.round(readNatYear(r, '2025') * ratio);
       });
     }
 
@@ -714,7 +770,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
       },
       series,
     };
-  }, [forecastData, isAllProv, provData, selectedModa, selectedMetric, isOperating, isDarkMode]);
+  }, [forecastData, isAllProv, futurePoints, provData, selectedModa, selectedMetric, isOperating, isDarkMode]);
 
   // 17-Day Comparison Summary Totals (Matching exact bar chart values)
   const lebaran17Totals = useMemo(() => {
@@ -779,13 +835,13 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
     // Per-province
     const h = provData?.history_2026;
     const hDates: string[] = h?.dates || [];
-    const fpList: any[] = provData?.future_points || [];
+    const fpList: any[] = futurePoints;
 
     // Calculate totalFc for provincial share
     let provTotalFc = 0;
     fpList.forEach((p: any) => {
       if (p.date >= '2027-03-02' && p.date <= '2027-03-18') {
-        provTotalFc += selectedMetric === 'pnp' ? (Number(p.pbrg_TOTAL) || Number(p.TOTAL) || 0) : (Number(p.abrg_TOTAL) || Number(p.arm_TOTAL) || 0);
+        provTotalFc += selectedMetric === 'pnp' ? (Number(p.pbrg_TOTAL ?? p.TOTAL) || 0) : (Number(p.abrg_TOTAL ?? p.arm_TOTAL) || 0);
       }
     });
 
@@ -806,7 +862,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
 
         fpList.forEach((p: any) => {
           if (p.date >= '2027-03-02' && p.date <= '2027-03-18') {
-            fc2027 += selectedMetric === 'pnp' ? (Number(p[pKey]) || Number(p[m]) || 0) : (Number(p[aKey]) || Number(p[`arm_${m}`]) || 0);
+            fc2027 += selectedMetric === 'pnp' ? (Number(p[pKey] ?? p[m]) || 0) : (Number(p[aKey] ?? p[`arm_${m}`]) || 0);
           }
         });
       }
@@ -825,7 +881,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
         isOperating: isOp,
       };
     });
-  }, [forecastData, isAllProv, activeModes, selectedMetric, provData]);
+  }, [forecastData, isAllProv, futurePoints, activeModes, selectedMetric, provData]);
 
   // 8. Daily Projection Rows
   const dailyRows = useMemo(() => {
@@ -864,9 +920,9 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
               <select
                 value={selectedProv}
                 onChange={(e) => setSelectedProv(e.target.value)}
-                className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-emerald-500 shadow-2xs"
+                className="min-w-[215px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-emerald-500 shadow-2xs"
               >
-                <option value="ALL">🇮🇩 Seluruh Provinsi (Nasional)</option>
+                <option value="ALL">Seluruh Provinsi (Nasional)</option>
                 {ALL_PROVINCES.map((p) => (
                   <option key={p} value={p}>
                     {p}
@@ -993,6 +1049,30 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
         </div>
       </div>
 
+      {!isAllProv && !provData && (
+        provinceLoadError ? (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 p-4 text-xs text-rose-800 dark:text-rose-200">
+            <span>Gagal memuat data proyeksi untuk {selectedProv}: {provinceLoadError}</span>
+            {onRetryProvinceLoad && (
+              <button
+                type="button"
+                onClick={onRetryProvinceLoad}
+                className="px-3 py-1.5 rounded-md font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors self-start sm:self-auto"
+              >
+                Muat Ulang Data Provinsi
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="flex items-center gap-2 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/30 p-4 text-xs text-emerald-800 dark:text-emerald-200">
+            <span className="w-3.5 h-3.5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin inline-block" />
+            <span>
+              {isLoadingProvince ? `Memuat data historis & proyeksi provinsi ${selectedProv}...` : `Menyiapkan data provinsi ${selectedProv}...`}
+            </span>
+          </div>
+        )
+      )}
+
       {/* 2. EXECUTIVE PROJECTIONS SUMMARY (4 CARDS) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total Volume Posko Lebaran */}
@@ -1034,7 +1114,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
           <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
             <span>Puncak Balik Lebaran (H+3)</span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300">
-              Minggu, 14 Mar
+              Sabtu, 13 Mar
             </span>
           </div>
           <div className="text-2xl font-black font-mono tracking-tight text-rose-600 dark:text-rose-400 mt-1">
@@ -1049,7 +1129,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
         {/* Card 4: Kebutuhan Armada Puncak */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-            <span>Kebutuhan Armada Puncak</span>
+            <span>{selectedMetric === 'pnp' ? 'Kebutuhan Armada Puncak' : 'Penumpang Hari Puncak'}</span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
               Siaga Operasi
             </span>
@@ -1316,7 +1396,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
               MAE & Directional Accuracy
             </span>
             <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">
-              {formatNumber(championModel.mae)} <span className="text-xs font-normal text-slate-500">{selectedMetric === 'pnp' ? 'pnp' : 'trip'} ({formatDecimal(championModel.dir_acc || 93.8, 1)}%)</span>
+              {formatNumber(championModel.mae)} <span className="text-xs font-normal text-slate-500">{selectedMetric === 'pnp' ? 'pnp' : 'trip'} ({formatDecimal(championModel.dir_acc ?? 93.8, 1)}%)</span>
             </div>
           </div>
         </div>
@@ -1444,17 +1524,16 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
                 const val = !isOperating
                   ? 0
                   : selectedMetric === 'pnp'
-                  ? (Number(r[selectedModa]) || 0)
-                  : (Number(r[`arm_${selectedModa}`]) || 0);
+                  ? (Number(r[`pbrg_${selectedModa}`] ?? r[selectedModa]) || 0)
+                  : (Number(r[`abrg_${selectedModa}`] ?? r[`arm_${selectedModa}`]) || 0);
 
-                const md = r.date.slice(5);
-                const val26 = map2026[md] || (isAllProv ? (selectedMetric === 'pnp' ? r.pbrg_TOTAL_2026 : r.abrg_TOTAL_2026) : 0) || 0;
+                const val26 = getLebaranHistBaseline(r.date);
                 const yoy = val26 > 0 ? ((val / val26 - 1) * 100) : 0;
 
                 const isWeekend = r.day_name === 'Sabtu' || r.day_name === 'Minggu';
                 const isMudikPeak = r.date === '2027-03-07';
-                const isBalikPeak = r.date === '2027-03-14';
-                const isHariH = r.date === '2027-03-10' || r.date === '2027-03-11';
+                const isBalikPeak = r.date === '2027-03-13';
+                const isHariH = r.date === '2027-03-10';
 
                 const statusBadge = isMudikPeak ? (
                   <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { EChartWrapper } from '@/components/charts/EChartWrapper';
 import { COLOR, MODA_DISPLAY_NAME, formatNumber, formatDecimal, formatPercent } from '@/lib/constants';
 import { TrendingUp, Award, MapPin, BarChart3, Calendar } from 'lucide-react';
@@ -12,14 +12,17 @@ interface ForecastingWorkspaceProps {
   timeline2025?: any[];
   timeline?: any[];
   isDarkMode: boolean;
+  isLoadingProvince?: boolean;
+  provinceLoadError?: string | null;
+  onRetryProvinceLoad?: () => void;
 }
 
 const ALL_PROVINCES = [
-  'Bali', 'Banten', 'Bengkulu', 'D.I Aceh', 'D.I Yogyakarta', 'DKI Jakarta',
+  'Bali', 'Bangka Belitung', 'Banten', 'Bengkulu', 'D.I Aceh', 'D.I. Yogyakarta', 'DKI Jakarta',
   'Gorontalo', 'Jambi', 'Jawa Barat', 'Jawa Tengah', 'Jawa Timur',
   'Kalimantan Barat', 'Kalimantan Selatan', 'Kalimantan Tengah', 'Kalimantan Timur', 'Kalimantan Utara',
-  'Kepulauan Bangka Belitung', 'Kepulauan Riau', 'Lampung', 'Maluku', 'Maluku Utara',
-  'Nusa Tenggara Barat', 'Nusa Tenggara Timur', 'Papua', 'Papua Barat', 'Papua Barat Daya',
+  'Kepulauan Riau', 'Lampung', 'Maluku', 'Maluku Utara',
+  'NTB', 'NTT', 'Papua', 'Papua Barat', 'Papua Barat Daya',
   'Papua Pegunungan', 'Papua Selatan', 'Papua Tengah', 'Riau',
   'Sulawesi Barat', 'Sulawesi Selatan', 'Sulawesi Tengah', 'Sulawesi Tenggara', 'Sulawesi Utara',
   'Sumatera Barat', 'Sumatera Selatan', 'Sumatera Utara'
@@ -67,8 +70,14 @@ const NATARU_COMPARISON_DATES = Array.from({ length: 21 }, (_, offset) => {
   };
 });
 
-function readNataruValue(row: NataruSourceRow | undefined, key: string): number {
-  return Number(row?.[key]) || 0;
+function readNataruValue(row: NataruSourceRow | undefined, primaryKey: string, fallbackKey?: string): number {
+  const val = row?.[primaryKey] ?? (fallbackKey ? row?.[fallbackKey] : undefined);
+  return Number(val) || 0;
+}
+
+function prevYearDate(dateStr: string): string {
+  if (!dateStr || dateStr.length < 10) return dateStr;
+  return `${Number(dateStr.slice(0, 4)) - 1}${dateStr.slice(4)}`;
 }
 
 function buildNataruComparisonRows(
@@ -93,21 +102,21 @@ function buildNataruComparisonRows(
       tag,
       day_month: dayMonth,
       short_label: `${dayMonth} (${tag})`,
-      pnp_2024: readNataruValue(actual2024, 'pbrg_TOTAL'),
-      pnp_2025: readNataruValue(actual2025, 'pbrg_TOTAL'),
-      pnp_2026_forecast: readNataruValue(projected2026, 'pbrg_TOTAL'),
-      arm_2024: readNataruValue(actual2024, 'abrg_TOTAL'),
-      arm_2025: readNataruValue(actual2025, 'abrg_TOTAL'),
-      arm_2026_forecast: readNataruValue(projected2026, 'abrg_TOTAL'),
+      pnp_2024: readNataruValue(actual2024, 'pbrg_TOTAL', 'TOTAL'),
+      pnp_2025: readNataruValue(actual2025, 'pbrg_TOTAL', 'TOTAL'),
+      pnp_2026_forecast: readNataruValue(projected2026, 'pbrg_TOTAL', 'TOTAL'),
+      arm_2024: readNataruValue(actual2024, 'abrg_TOTAL', 'arm_TOTAL'),
+      arm_2025: readNataruValue(actual2025, 'abrg_TOTAL', 'arm_TOTAL'),
+      arm_2026_forecast: readNataruValue(projected2026, 'abrg_TOTAL', 'arm_TOTAL'),
     };
 
     NATARU_COMPARISON_MODES.forEach((mode) => {
-      row[`${mode}_2024`] = readNataruValue(actual2024, `pbrg_${mode}`);
-      row[`arm_${mode}_2024`] = readNataruValue(actual2024, `abrg_${mode}`);
-      row[`${mode}_2025`] = readNataruValue(actual2025, `pbrg_${mode}`);
-      row[`arm_${mode}_2025`] = readNataruValue(actual2025, `abrg_${mode}`);
-      row[mode] = readNataruValue(projected2026, `pbrg_${mode}`);
-      row[`arm_${mode}`] = readNataruValue(projected2026, `abrg_${mode}`);
+      row[`${mode}_2024`] = readNataruValue(actual2024, `pbrg_${mode}`, mode);
+      row[`arm_${mode}_2024`] = readNataruValue(actual2024, `abrg_${mode}`, `arm_${mode}`);
+      row[`${mode}_2025`] = readNataruValue(actual2025, `pbrg_${mode}`, mode);
+      row[`arm_${mode}_2025`] = readNataruValue(actual2025, `abrg_${mode}`, `arm_${mode}`);
+      row[mode] = readNataruValue(projected2026, `pbrg_${mode}`, mode);
+      row[`arm_${mode}`] = readNataruValue(projected2026, `abrg_${mode}`, `arm_${mode}`);
     });
 
     return row;
@@ -120,6 +129,9 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
   timeline2025 = [],
   timeline = [],
   isDarkMode,
+  isLoadingProvince = false,
+  provinceLoadError = null,
+  onRetryProvinceLoad,
 }) => {
   // State
   const [selectedProv, setSelectedProv] = useState<string>('ALL');
@@ -181,33 +193,25 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
         list = provData?.benchmarks || forecastData?.benchmarks || [];
       }
     }
-    // Baris champion di tabel benchmark disamakan ke champion_model backend
+    // Baris champion nasional disamakan ke champion_model backend
     // (bundle lama memuat MAPE 2,86 / RMSE 32.884 yang mustahil: RMSE < MAE).
     const champ = forecastData?.champion_model;
     const normalized = (list || []).map((b: any) =>
-      champ && selectedModa === 'TOTAL' && b.model_code === champ.code
+      isAllProv && champ && selectedModa === 'TOTAL' && b.model_code === champ.code
         ? { ...b, mape: champ.mape, rmse: champ.rmse, mae: champ.mae, wape: champ.wape, dir_acc: champ.dir_acc }
         : b
     );
     return normalized.slice(0, 5);
   }, [isAllProv, provData, forecastData, selectedModa]);
 
-  // Peak values for 2024 and 2025 Nataru (Strictly Penumpang Berangkat & Armada Berangkat)
-  const val24_peak = useMemo(() => {
-    const row = (timeline2024 || []).find((r: any) => r.date === '2024-12-24');
-    if (!row) return 0;
-    return selectedMetric === 'pnp'
-      ? (Number(row[`pbrg_${selectedModa}`]) || Number(row[selectedModa]) || 0)
-      : (Number(row[`abrg_${selectedModa}`]) || Number(row[`arm_${selectedModa}`]) || 0);
-  }, [timeline2024, selectedModa, selectedMetric]);
-
-  const val25_peak = useMemo(() => {
-    const row = (timeline2025 || []).find((r: any) => r.date === '2025-12-24');
-    if (!row) return 0;
-    return selectedMetric === 'pnp'
-      ? (Number(row[`pbrg_${selectedModa}`]) || Number(row[selectedModa]) || 0)
-      : (Number(row[`abrg_${selectedModa}`]) || Number(row[`arm_${selectedModa}`]) || 0);
-  }, [timeline2025, selectedModa, selectedMetric]);
+  // Historical lookup map (year-aware & strictly departing one-way)
+  const natOneWayByDate = useMemo(() => {
+    const map = new Map<string, NataruSourceRow>();
+    [...(timeline2024 || []), ...(timeline2025 || []), ...(timeline || [])].forEach((r: any) => {
+      if (r?.date) map.set(r.date, r);
+    });
+    return map;
+  }, [timeline2024, timeline2025, timeline]);
 
   // 1. Train Series (Strictly focused on Penumpang Berangkat & Armada Berangkat)
   const { trainDates, trainValues, trainLabel } = useMemo(() => {
@@ -303,32 +307,80 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
     });
   }, [futurePoints, futureDates, selectedMetric, selectedModa, isOperating]);
 
-  // 3. 2025 Baseline Map (Strictly Penumpang Berangkat & Armada Berangkat)
-  const map2025 = useMemo(() => {
-    const map: Record<string, number> = {};
-    const pKey = `pbrg_${selectedModa}`;
-    const aKey = `abrg_${selectedModa}`;
-    if (isAllProv) {
-      (timeline2025 || []).forEach((r: any) => {
-        const md = r.date.slice(5);
-        if (selectedMetric === 'pnp') {
-          map[md] = Number(r[pKey]) || Number(r[selectedModa]) || 0;
-        } else {
-          map[md] = Number(r[aKey]) || Number(r[`arm_${selectedModa}`]) || 0;
-        }
-      });
-    } else {
-      futurePoints.forEach((p: any) => {
-        const md = p.date.slice(5);
-        if (selectedMetric === 'pnp') {
-          map[md] = Number(p.pbrg_TOTAL_2025) || Number(p.TOTAL_2025) || 0;
-        } else {
-          map[md] = Number(p.abrg_TOTAL_2025) || Number(p.arm_2025) || 0;
-        }
-      });
-    }
+  // 3. Year-Aware & Directional-Strict Baseline Helpers (Penumpang & Armada Berangkat)
+  const provHistIndexByDate = useMemo(() => {
+    const map = new Map<string, number>();
+    const dates: string[] = provData?.history_2026?.dates || [];
+    dates.forEach((d, idx) => map.set(d, idx));
     return map;
-  }, [isAllProv, timeline2025, futurePoints, selectedMetric, selectedModa]);
+  }, [provData]);
+
+  const provShareByMode = useMemo(() => {
+    const shares = {
+      pnp: {} as Record<string, number>,
+      arm: {} as Record<string, number>,
+    };
+    const h = provData?.history_2026;
+    if (!h?.dates?.length) return shares;
+
+    NATARU_COMPARISON_MODES.forEach((m) => {
+      let provPnp = 0;
+      let natPnp = 0;
+      let provArm = 0;
+      let natArm = 0;
+
+      h.dates.forEach((d: string, i: number) => {
+        const natRow = natOneWayByDate.get(d);
+        if (!natRow) return;
+        provPnp += Number(h[`pbrg_${m}`]?.[i] ?? 0) || 0;
+        natPnp += Number(natRow[`pbrg_${m}`] ?? natRow[m]) || 0;
+        provArm += Number(h[`abrg_${m}`]?.[i] ?? 0) || 0;
+        natArm += Number(natRow[`abrg_${m}`] ?? natRow[`arm_${m}`]) || 0;
+      });
+
+      shares.pnp[m] = natPnp > 0 ? provPnp / natPnp : 0;
+      shares.arm[m] = natArm > 0 ? provArm / natArm : 0;
+    });
+
+    return shares;
+  }, [provData, natOneWayByDate]);
+
+  const getHistBaseline = useCallback(
+    (histDateStr: string, moda: string, metric: 'pnp' | 'arm'): number => {
+      const natRow = natOneWayByDate.get(histDateStr);
+      const readNat = (r: NataruSourceRow | undefined, m: string): number => {
+        if (!r) return 0;
+        const primary = metric === 'pnp' ? `pbrg_${m}` : `abrg_${m}`;
+        const fallback = metric === 'pnp' ? m : `arm_${m}`;
+        return Number(r[primary] ?? r[fallback]) || 0;
+      };
+
+      if (isAllProv) {
+        return readNat(natRow, moda);
+      }
+      if (!provData) return 0;
+
+      // Exact realisasi provinsi pada 1 Jan – 31 Okt 2026 (termasuk 1–6 Jan 2026)
+      const h = provData.history_2026;
+      const idx = provHistIndexByDate.get(histDateStr);
+      if (h && idx !== undefined) {
+        if (moda !== 'TOTAL' && !activeModes.includes(moda)) return 0;
+        const key = metric === 'pnp' ? `pbrg_${moda}` : `abrg_${moda}`;
+        return Number(h[key]?.[idx] ?? 0) || 0;
+      }
+
+      if (!natRow) return 0;
+      if (moda === 'TOTAL') {
+        return NATARU_COMPARISON_MODES.reduce((sum, m) => {
+          if (!activeModes.includes(m)) return sum;
+          return sum + Math.round(readNat(natRow, m) * (provShareByMode[metric][m] || 0));
+        }, 0);
+      }
+      if (!activeModes.includes(moda)) return 0;
+      return Math.round(readNat(natRow, moda) * (provShareByMode[metric][moda] || 0));
+    },
+    [isAllProv, provData, provHistIndexByDate, natOneWayByDate, activeModes, provShareByMode],
+  );
 
   // 4. Summary KPI Cards
   const kpis = useMemo(() => {
@@ -343,17 +395,18 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
     futurePoints.forEach((p: any, idx: number) => {
       const d = p.date;
       const val = futureValues[idx] || 0;
-      const md = d.slice(5);
-      const val25 = map2025[md] || 0;
+      const val25 = !isOperating ? 0 : getHistBaseline(prevYearDate(d), selectedModa, selectedMetric);
 
       if (d >= '2026-12-18' && d <= '2027-01-04') {
         fc18Tot += val;
         base25Tot += val25;
 
         // Opposing metric for this specific moda
-        const oppVal = selectedMetric === 'pnp'
-          ? (Number(p[`arm_${selectedModa}`]) || 0)
-          : (Number(p[selectedModa]) || 0);
+        const oppVal = !isOperating
+          ? 0
+          : selectedMetric === 'pnp'
+          ? (Number(p[`abrg_${selectedModa}`] ?? p[`arm_${selectedModa}`]) || 0)
+          : (Number(p[`pbrg_${selectedModa}`] ?? p[selectedModa]) || 0);
         if (oppVal > oppPeakVal) oppPeakVal = oppVal;
       }
       if (d === '2026-12-24') {
@@ -383,11 +436,11 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
       yoyNy,
       oppPeakVal,
     };
-  }, [futurePoints, futureValues, map2025, selectedMetric, selectedModa]);
+  }, [futurePoints, futureValues, isOperating, getHistBaseline, selectedMetric, selectedModa]);
 
   // 5. ECharts Configuration (Zero CI bounds, explicit Data Latih vs Hasil Forecasting)
   const chartOptions = useMemo(() => {
-    const isDark = (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) || isDarkMode;
+    const isDark = isDarkMode;
     const textColor = isDark ? '#cbd5e1' : '#475569';
     const splitLineColor = isDark ? '#1e293b' : '#f1f5f9';
 
@@ -565,7 +618,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
         axisLabel: {
           color: textColor,
           fontSize: 10,
-          formatter: (v: number) => (v >= 1000000 ? `${(v / 1000000).toFixed(1)}M` : `${Math.round(v / 1000)}k`),
+          formatter: (v: number) => (v >= 1000000 ? `${(v / 1000000).toFixed(1)}M` : v >= 1000 ? `${Math.round(v / 1000)}k` : `${v}`),
         },
       },
       dataZoom: [
@@ -583,7 +636,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
       ],
       series,
     };
-  }, [horizonView, trainDates, trainValues, trainLabel, futureDates, futureValues, selectedModa, selectedMetric, isDarkMode, kpis, isAllProv, val24_peak, val25_peak]);
+  }, [horizonView, trainDates, trainValues, trainLabel, futureDates, futureValues, selectedModa, selectedMetric, isDarkMode]);
 
   // 6. Multimodal Comparison Rows (18 Days Nataru)
   const comparisonRows = useMemo(() => {
@@ -592,7 +645,9 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
     let total2026Sum = 0;
     futurePoints.forEach((p: any) => {
       if (p.date >= '2026-12-18' && p.date <= '2027-01-04') {
-        total2026Sum += selectedMetric === 'pnp' ? (Number(p.TOTAL) || 0) : (Number(p.arm_TOTAL) || 0);
+        total2026Sum += selectedMetric === 'pnp'
+          ? (Number(p.pbrg_TOTAL ?? p.TOTAL) || 0)
+          : (Number(p.abrg_TOTAL ?? p.arm_TOTAL) || 0);
       }
     });
 
@@ -603,20 +658,16 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
 
       futurePoints.forEach((p: any) => {
         if (p.date >= '2026-12-18' && p.date <= '2027-01-04') {
-          const val = selectedMetric === 'pnp' ? (Number(p[m]) || 0) : (Number(p[`arm_${m}`]) || 0);
+          const val = !isModeOperating
+            ? 0
+            : selectedMetric === 'pnp'
+            ? (Number(p[`pbrg_${m}`] ?? p[m]) || 0)
+            : (Number(p[`abrg_${m}`] ?? p[`arm_${m}`]) || 0);
           fcSum += val;
 
-          const md = p.date.slice(5);
-          if (isAllProv) {
-            const r25 = (timeline2025 || []).find((r: any) => r.date.slice(5) === md);
-            if (r25) {
-              base25Sum += selectedMetric === 'pnp'
-                ? (Number(r25[m]) || Number(r25[`pbrg_${m}`]) || 0)
-                : (Number(r25[`arm_${m}`]) || Number(r25[`abrg_${m}`]) || 0);
-            }
-          } else {
-            base25Sum += selectedMetric === 'pnp' ? (Number(p.TOTAL_2025) || 0) : (Number(p.arm_2025) || 0);
-          }
+          base25Sum += isModeOperating
+            ? getHistBaseline(prevYearDate(p.date), m, selectedMetric)
+            : 0;
         }
       });
 
@@ -633,7 +684,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
         share,
       };
     });
-  }, [futurePoints, activeModes, selectedMetric, isAllProv, timeline2025]);
+  }, [futurePoints, activeModes, selectedMetric, getHistBaseline]);
 
   // 7. 100-Day Daily Breakdown Table Rows
   const dailyRows = useMemo(() => {
@@ -661,52 +712,20 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
 
     const val24 = rawList.map((r: any) => {
       if (!isOperating) return 0;
-      if (isAllProv) {
-        if (selectedModa === 'TOTAL') {
-          return selectedMetric === 'pnp' ? (r.pnp_2024 || r.pbrg_2024 || 0) : (r.arm_2024 || r.abrg_2024 || 0);
-        }
-        return selectedMetric === 'pnp' ? (r[`${selectedModa}_2024`] || 0) : (r[`arm_${selectedModa}_2024`] || 0);
-      }
-      // For province level: calculate proportional share based on provincial 2025 baseline
-      const pPoint = (provData?.scenarios?.moderat || []).find((p: any) => p.date === r.date_2026);
-      if (pPoint) {
-        const base25 = selectedMetric === 'pnp' ? (Number(pPoint.pbrg_TOTAL_2025 || pPoint.TOTAL_2025) || 0) : (Number(pPoint.abrg_TOTAL_2025 || pPoint.arm_2025) || 0);
-        const nat25 = selectedMetric === 'pnp' ? (r.pnp_2025 || 1) : (r.arm_2025 || 1);
-        const ratio = nat25 > 0 ? (base25 / nat25) : 0.05;
-        const nat24 = selectedMetric === 'pnp' ? (r.pnp_2024 || 0) : (r.arm_2024 || 0);
-        return Math.round(nat24 * ratio);
-      }
-      return 0;
+      return getHistBaseline(r.date_2024, selectedModa, selectedMetric);
     });
 
     const val25 = rawList.map((r: any) => {
       if (!isOperating) return 0;
-      if (isAllProv) {
-        if (selectedModa === 'TOTAL') {
-          return selectedMetric === 'pnp' ? (r.pnp_2025 || r.pbrg_2025 || 0) : (r.arm_2025 || r.abrg_2025 || 0);
-        }
-        return selectedMetric === 'pnp' ? (r[`${selectedModa}_2025`] || 0) : (r[`arm_${selectedModa}_2025`] || 0);
-      }
-      const pPoint = (provData?.scenarios?.moderat || []).find((p: any) => p.date === r.date_2026);
-      if (pPoint) {
-        return selectedMetric === 'pnp' ? (Number(pPoint.pbrg_TOTAL_2025 || pPoint.TOTAL_2025) || 0) : (Number(pPoint.abrg_TOTAL_2025 || pPoint.arm_2025) || 0);
-      }
-      return 0;
+      return getHistBaseline(r.date_2025, selectedModa, selectedMetric);
     });
 
     const val26 = rawList.map((r: any) => {
       if (!isOperating) return 0;
-      if (isAllProv) {
-        if (selectedModa === 'TOTAL') {
-          return selectedMetric === 'pnp' ? (r.pnp_2026_forecast || r.pbrg_2026 || 0) : (r.arm_2026_forecast || r.abrg_2026 || 0);
-        }
-        return selectedMetric === 'pnp' ? (r[selectedModa] || r[`pbrg_${selectedModa}`] || 0) : (r[`arm_${selectedModa}`] || r[`abrg_${selectedModa}`] || 0);
+      if (selectedModa === 'TOTAL') {
+        return selectedMetric === 'pnp' ? (r.pnp_2026_forecast || 0) : (r.arm_2026_forecast || 0);
       }
-      const pPoint = (provData?.scenarios?.moderat || []).find((p: any) => p.date === r.date_2026);
-      if (pPoint) {
-        return selectedMetric === 'pnp' ? (Number(pPoint[selectedModa] || pPoint[`pbrg_${selectedModa}`]) || 0) : (Number(pPoint[`arm_${selectedModa}`] || pPoint[`abrg_${selectedModa}`]) || 0);
-      }
-      return 0;
+      return selectedMetric === 'pnp' ? (r[selectedModa] || 0) : (r[`arm_${selectedModa}`] || 0);
     });
 
     const series = [
@@ -803,12 +822,12 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
         axisLabel: {
           color: textColor,
           fontSize: 10,
-          formatter: (v: number) => (v >= 1000000 ? `${(v / 1000000).toFixed(1)}M` : `${Math.round(v / 1000)}k`),
+          formatter: (v: number) => (v >= 1000000 ? `${(v / 1000000).toFixed(1)}M` : v >= 1000 ? `${Math.round(v / 1000)}k` : `${v}`),
         },
       },
       series,
     };
-  }, [nataruComparisonRows, isDarkMode, isAllProv, isOperating, selectedModa, selectedMetric, provData]);
+  }, [nataruComparisonRows, isDarkMode, isOperating, selectedModa, selectedMetric, getHistBaseline]);
 
   // 21-Day Comparison Summary Totals (Matching exact bar chart values)
   const nataru21Totals = useMemo(() => {
@@ -853,9 +872,9 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
           <select
             value={selectedProv}
             onChange={(e) => setSelectedProv(e.target.value)}
-            className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-2xs"
+            className="min-w-[215px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-2xs"
           >
-            <option value="ALL">🇮🇩 Seluruh Provinsi (Nasional)</option>
+            <option value="ALL">Seluruh Provinsi (Nasional)</option>
             {ALL_PROVINCES.filter((p) => p !== 'ALL').map((p) => (
               <option key={p} value={p}>
                 {p}
@@ -891,7 +910,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
             }`}
           >
-            <span>↗</span> Penumpang Berangkat (pbrg)
+            <span>↗</span> Penumpang Berangkat
           </button>
           <button
             onClick={() => setSelectedMetric('arm')}
@@ -901,7 +920,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
             }`}
           >
-            <span>🚌</span> Armada Berangkat (abrg)
+            <span>🚌</span> Armada Berangkat
           </button>
           </div>
           </div>
@@ -977,6 +996,30 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
           </div>
           </div>
 
+      {!isAllProv && !provData && (
+        provinceLoadError ? (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 p-4 text-xs text-rose-800 dark:text-rose-200">
+            <span>Gagal memuat data proyeksi untuk {selectedProv}: {provinceLoadError}</span>
+            {onRetryProvinceLoad && (
+              <button
+                type="button"
+                onClick={onRetryProvinceLoad}
+                className="px-3 py-1.5 rounded-md font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors self-start sm:self-auto"
+              >
+                Muat Ulang Data Provinsi
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="flex items-center gap-2 rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/70 dark:bg-indigo-950/30 p-4 text-xs text-indigo-800 dark:text-indigo-200">
+            <span className="w-3.5 h-3.5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin inline-block" />
+            <span>
+              {isLoadingProvince ? `Memuat data historis & proyeksi provinsi ${selectedProv}...` : `Menyiapkan data provinsi ${selectedProv}...`}
+            </span>
+          </div>
+        )
+      )}
+
       {/* 2. EXECUTIVE PROJECTIONS SUMMARY (4 CARDS) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total Volume Nataru */}
@@ -1042,7 +1085,9 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
             {formatNumber(kpis.oppPeakVal)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1">
-            {selectedMetric === 'pnp' ? `Trip armada ${MODA_DISPLAY_NAME[selectedModa]} beroperasi` : `Total pergerakan ${MODA_DISPLAY_NAME[selectedModa]}`}
+            {selectedMetric === 'pnp'
+              ? `Trip armada ${selectedModa === 'TOTAL' ? 'multimoda' : MODA_DISPLAY_NAME[selectedModa]} beroperasi`
+              : `Total pergerakan ${selectedModa === 'TOTAL' ? 'multimoda' : MODA_DISPLAY_NAME[selectedModa]}`}
           </div>
         </div>
       </div>
@@ -1275,7 +1320,7 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
               MAE & Directional Accuracy
             </span>
             <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">
-              {formatNumber(championModel.mae)} <span className="text-xs font-normal text-slate-500">{selectedMetric === 'pnp' ? 'pnp' : 'trip'} ({formatDecimal(championModel.dir_acc || 89.3, 1)}%)</span>
+              {formatNumber(championModel.mae)} <span className="text-xs font-normal text-slate-500">{selectedMetric === 'pnp' ? 'pnp' : 'trip'} ({formatDecimal(championModel.dir_acc ?? 89.3, 1)}%)</span>
             </div>
           </div>
         </div>
@@ -1403,11 +1448,10 @@ export const ForecastingWorkspace: React.FC<ForecastingWorkspaceProps> = ({
                 const val = !isOperating
                   ? 0
                   : selectedMetric === 'pnp'
-                  ? (Number(r[selectedModa]) || 0)
-                  : (Number(r[`arm_${selectedModa}`]) || 0);
+                  ? (Number(r[`pbrg_${selectedModa}`] ?? r[selectedModa]) || 0)
+                  : (Number(r[`abrg_${selectedModa}`] ?? r[`arm_${selectedModa}`]) || 0);
 
-                const md = r.date.slice(5);
-                const val25 = map2025[md] || (isAllProv ? (selectedMetric === 'pnp' ? r.TOTAL_2025 : r.arm_2025) : 0) || 0;
+                const val25 = !isOperating ? 0 : getHistBaseline(prevYearDate(r.date), selectedModa, selectedMetric);
                 const yoy = val25 > 0 ? ((val / val25 - 1) * 100) : 0;
 
                 const isWeekend = r.day_name === 'Sabtu' || r.day_name === 'Minggu';

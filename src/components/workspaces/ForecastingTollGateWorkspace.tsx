@@ -383,7 +383,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
         },
       ],
     };
-  }, [chartHistory, forecast, forecastData.meta.forecast_start, forecastData.meta.nataru_end, forecastData.meta.nataru_start, horizonView, isDarkMode, kpis.peak]);
+  }, [chartHistory, forecast, forecastData.meta.forecast_start, forecastData.meta.nataru_end, forecastData.meta.nataru_start, isDarkMode, kpis.peak]);
 
   const nataruBarOptions = useMemo(() => {
     const futureNataru = forecast.filter(
@@ -627,6 +627,8 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
             <p className="text-xs text-slate-500 mt-0.5">Perbandingan 21 hari operasional pada {scopeLabel} dengan evaluasi backtest model Ensemble Gabungan.</p>
           </div>
           <button
+            type="button"
+            aria-expanded={!isComparisonMinimized}
             onClick={() => setIsComparisonMinimized((value) => !value)}
             className="px-2.5 py-1 rounded text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors flex items-center gap-1"
           >
@@ -718,7 +720,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
 
         <p className="text-xs text-slate-600 dark:text-slate-400 font-mono leading-relaxed">
           <strong className="text-violet-600 dark:text-violet-400 font-sans">Partisi & Fitur:</strong>{' '}
-          Backtest: uji one-step Nataru 2025 (168 observasi) • Bobot Ensemble Gabungan difit dari backtest yang sama (in-sample) • Induk LightGBM Global: latih 1 Des 2024 – 16 Des 2025 (3.048 observasi, uji) & refit s.d. 15 Nov 2026 (5.720 observasi, forecast); 50 fitur F1 + bobot sampel H-1 ×6 • Induk Hybrid Ensemble: 26 fitur, latih s.d. 30 Nov 2026 (5.840 observasi). Imputasi bertingkat tier-1 s.d tier-4 dengan integritas {formatDecimal(forecastData.meta.original_sensor_pct, 2)}% data riil sensor.
+          Backtest: uji one-step Nataru 2025 (168 observasi) • Bobot Ensemble Gabungan difit dari backtest yang sama (in-sample) • Induk LightGBM Global: latih 1 Des 2024 – 16 Des 2025 (3.048 observasi, uji) & refit s.d. 15 Nov 2026 (5.720 observasi, forecast); 50 fitur F1 + bobot sampel H-1 ×6 • Induk Hybrid Ensemble: 26 fitur, latih s.d. 30 Nov 2026 (5.840 observasi). Imputasi bertingkat (tier-1 s.d. tier-3 + aturan one-way valid) dengan integritas {formatDecimal(forecastData.meta.original_sensor_pct, 2)}% data riil sensor.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -741,7 +743,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
 
         {showBenchmarkTable && (
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-violet-200 dark:border-violet-800 space-y-3">
-            <h5 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">Hasil Hyperparameter Tuning LightGBM ({scopeLabel})</h5>
+            <h5 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">Hasil Benchmark Tuning Model &amp; Ensemble (Agregat 8 Gerbang Global)</h5>
             <div className="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-lg max-h-[420px] overflow-y-auto">
               <table className="w-full text-xs text-left font-mono">
                 <thead className="sticky top-0 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">

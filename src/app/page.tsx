@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Sidebar, TabId } from '@/components/layout/Sidebar';
 import { OverviewKpiCards } from '@/components/kpi/OverviewKpiCards';
@@ -23,13 +23,23 @@ import { getBasePath } from '@/lib/constants';
 
 // Versi file data di public/data. Naikkan setiap kali file data berubah,
 // agar browser mengambil versi baru; selama versi sama, file dilayani dari cache.
-const DATA_VERSION = '2026-12-17.1';
+const DATA_VERSION = '2026-12-17.2';
 
 export default function Home() {
   const [data, setData] = useState<MobilityDataBundle | null>(null);
   const [benchmarkResults, setBenchmarkResults] = useState<Record<string, any>>({});
   const [tollGateData, setTollGateData] = useState<TollGateForecastData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const [bundleError, setBundleError] = useState<string | null>(null);
+  const [reloadNonce, setReloadNonce] = useState<number>(0);
+  const [provinceLoading, setProvinceLoading] = useState<{ nataru: boolean; lebaran: boolean }>({
+    nataru: false,
+    lebaran: false,
+  });
+  const [provinceError, setProvinceError] = useState<{ nataru: string | null; lebaran: string | null }>({
+    nataru: null,
+    lebaran: null,
+  });
   const [activeTab, setActiveTab] = useState<TabId>('timeline');
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [isDarkMode, setIsDarkMode] = useState<boolean>(true); // Default to Dark Mode matching user preference
@@ -52,82 +62,106 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function loadData() {
+      setLoading(true);
+      setBundleError(null);
       try {
         const base = getBasePath();
         const [bundleRes, benchRes, tollRes] = await Promise.all([
-          fetch(`${base}/data/mobility_data_bundle.json?v=${DATA_VERSION}`),
-          fetch(`${base}/data/benchmark_forecast_results.json?v=${DATA_VERSION}`),
-          fetch(`${base}/data/toll_gate_forecast.json?v=${DATA_VERSION}`),
+          fetch(`${base}/data/mobility_data_bundle.json?v=${DATA_VERSION}`, { signal: controller.signal }),
+          fetch(`${base}/data/benchmark_forecast_results.json?v=${DATA_VERSION}`, { signal: controller.signal }),
+          fetch(`${base}/data/toll_gate_forecast.json?v=${DATA_VERSION}`, { signal: controller.signal }),
         ]);
 
-        if (bundleRes.ok) {
-          const bundleJson = await bundleRes.json();
-          setData(bundleJson);
+        if (!bundleRes.ok) {
+          throw new Error(`HTTP ${bundleRes.status} saat memuat bundle data utama`);
         }
+
+        const bundleJson = await bundleRes.json();
+        if (controller.signal.aborted) return;
+        setData(bundleJson);
 
         if (benchRes.ok) {
           const benchJson = await benchRes.json();
-          setBenchmarkResults(benchJson);
+          if (!controller.signal.aborted) setBenchmarkResults(benchJson);
         }
 
         if (tollRes.ok) {
           const tollJson: TollGateForecastData = await tollRes.json();
-          setTollGateData(tollJson);
+          if (!controller.signal.aborted) setTollGateData(tollJson);
         }
-      } catch (err) {
+      } catch (err: any) {
+        if (controller.signal.aborted || err?.name === 'AbortError') return;
         console.error('Failed to load mobility data bundle:', err);
+        setBundleError(err instanceof Error ? err.message : 'Gagal memuat data dashboard.');
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
 
     loadData();
-  }, []);
+    return () => controller.abort();
+  }, [reloadNonce]);
 
-  // Lazy-load blob by_province forecast (masing-masing >10 MB) hanya saat
+  // Lazy-load blob by_province forecast (masing-masing >9 MB) hanya saat
   // tab forecast-nya dibuka; tidak ikut diunduh pada loading awal.
   const provinceFetchRef = useRef<{ nataru: boolean; lebaran: boolean }>({ nataru: false, lebaran: false });
+
+  const loadProvinceSplit = useCallback((kind: 'nataru' | 'lebaran') => {
+    if (provinceFetchRef.current[kind]) return;
+    provinceFetchRef.current[kind] = true;
+    setProvinceLoading((prev) => ({ ...prev, [kind]: true }));
+    setProvinceError((prev) => ({ ...prev, [kind]: null }));
+
+    const base = getBasePath();
+    const fileName = kind === 'nataru'
+      ? 'forecast_nataru_by_province.json'
+      : 'forecast_lebaran_by_province.json';
+
+    fetch(`${base}/data/${fileName}?v=${DATA_VERSION}`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((byProvince) => {
+        setData((prev) => {
+          if (!prev) return prev;
+          if (kind === 'nataru') {
+            return { ...prev, forecast_nataru: { ...prev.forecast_nataru, by_province: byProvince } };
+          }
+          return {
+            ...prev,
+            forecast_lebaran: { ...(prev as any).forecast_lebaran, by_province: byProvince },
+          } as MobilityDataBundle;
+        });
+      })
+      .catch((err) => {
+        provinceFetchRef.current[kind] = false;
+        const msg = err instanceof Error ? err.message : 'Gagal mengambil data provinsi';
+        setProvinceError((prev) => ({ ...prev, [kind]: msg }));
+        console.error(`Failed to load ${fileName}:`, err);
+      })
+      .finally(() => {
+        setProvinceLoading((prev) => ({ ...prev, [kind]: false }));
+      });
+  }, []);
+
   useEffect(() => {
     if (!data) return;
-    const base = getBasePath();
 
-    if (activeTab === 'forecasting' && !data.forecast_nataru.by_province && !provinceFetchRef.current.nataru) {
-      provinceFetchRef.current.nataru = true;
-      fetch(`${base}/data/forecast_nataru_by_province.json?v=${DATA_VERSION}`)
-        .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-        .then((byProvince) => {
-          setData((prev) =>
-            prev ? { ...prev, forecast_nataru: { ...prev.forecast_nataru, by_province: byProvince } } : prev
-          );
-        })
-        .catch((err) => {
-          provinceFetchRef.current.nataru = false;
-          console.error('Failed to load forecast_nataru_by_province:', err);
-        });
+    if (activeTab === 'forecasting' && !data.forecast_nataru.by_province && !provinceError.nataru) {
+      loadProvinceSplit('nataru');
     }
 
     if (
       activeTab === 'forecasting_lebaran' &&
       !(data as any).forecast_lebaran?.by_province &&
-      !provinceFetchRef.current.lebaran
+      !provinceError.lebaran
     ) {
-      provinceFetchRef.current.lebaran = true;
-      fetch(`${base}/data/forecast_lebaran_by_province.json?v=${DATA_VERSION}`)
-        .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-        .then((byProvince) => {
-          setData((prev) =>
-            prev
-              ? ({ ...prev, forecast_lebaran: { ...(prev as any).forecast_lebaran, by_province: byProvince } } as MobilityDataBundle)
-              : prev
-          );
-        })
-        .catch((err) => {
-          provinceFetchRef.current.lebaran = false;
-          console.error('Failed to load forecast_lebaran_by_province:', err);
-        });
+      loadProvinceSplit('lebaran');
     }
-  }, [activeTab, data]);
+  }, [activeTab, data, loadProvinceSplit, provinceError.nataru, provinceError.lebaran]);
 
   // Sync theme class on <html>
   useEffect(() => {
@@ -145,21 +179,54 @@ export default function Home() {
   }, [activeTab]);
 
   const toggleTheme = () => {
-    setIsDarkMode((prev) => !prev);
+    setIsDarkMode((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('sh_theme', next ? 'dark' : 'light');
+      } catch {
+        // Ignore storage quota / privacy mode errors
+      }
+      return next;
+    });
   };
 
   const toggleSidebar = () => {
     setIsSidebarOpen((prev) => !prev);
   };
 
-  if (loading || !data) {
+  if (loading) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center p-6 text-slate-800 dark:text-slate-200">
         <div className="w-12 h-12 rounded-xl bg-sky-900 text-white flex items-center justify-center font-bold text-lg mb-4 animate-pulse">
           SH
         </div>
         <h2 className="text-base font-bold tracking-tight">Memuat StrategiHub Analytics 2026...</h2>
-        <p className="text-xs text-slate-400 mt-1 font-mono">Verifikasi 235.219 Baris Bersih & Model Peramalan</p>
+        <p className="text-xs text-slate-400 mt-1 font-mono">Verifikasi 235.219 Baris Bersih &amp; Model Peramalan</p>
+      </div>
+    );
+  }
+
+  if (!data || bundleError) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center p-6 text-slate-800 dark:text-slate-200">
+        <div className="max-w-md w-full rounded-xl border border-rose-200 dark:border-rose-900/60 bg-white dark:bg-slate-900 p-6 text-center space-y-3 shadow-sm">
+          <div className="w-10 h-10 mx-auto rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold">
+            !
+          </div>
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            Data Dashboard Gagal Dimuat
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            {bundleError || 'Berkas mobility_data_bundle.json tidak tersedia.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => setReloadNonce((n) => n + 1)}
+            className="px-4 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white transition-colors"
+          >
+            Coba Muat Ulang
+          </button>
+        </div>
       </div>
     );
   }
@@ -280,6 +347,7 @@ export default function Home() {
               <MatrixWorkspace
                 meta={data.meta}
                 monthly={data.monthly_summary}
+                timeline={data.daily_timeline}
               />
             )}
 
@@ -299,6 +367,9 @@ export default function Home() {
                 timeline2025={data.timeline_2025}
                 timeline={data.daily_timeline}
                 isDarkMode={isDarkMode}
+                isLoadingProvince={provinceLoading.lebaran}
+                provinceLoadError={provinceError.lebaran}
+                onRetryProvinceLoad={() => loadProvinceSplit('lebaran')}
               />
             )}
 
@@ -310,6 +381,9 @@ export default function Home() {
                 timeline2025={data.timeline_2025}
                 timeline={data.daily_timeline}
                 isDarkMode={isDarkMode}
+                isLoadingProvince={provinceLoading.nataru}
+                provinceLoadError={provinceError.nataru}
+                onRetryProvinceLoad={() => loadProvinceSplit('nataru')}
               />
             )}
 

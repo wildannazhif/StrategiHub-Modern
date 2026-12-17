@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState, useMemo, useCallback } from 'react';
+import Image from 'next/image';
 import {
   COLOR,
   MODA_DISPLAY_NAME,
@@ -104,20 +105,25 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
     const geoJsonData = provincesGeoJson;
 
   // Helper to extract node volume based on metric & direction
-  const getNodeVol = (n: any) => {
+  const getNodeVol = useCallback((n: any) => {
     if (selectedMetric === 'pnp') {
       return selectedDirection === 'brg' ? (n.p_brg ?? n.pnp) : selectedDirection === 'dat' ? (n.p_dat ?? n.pnp) : (n.pnp ?? n.pnp_tot);
     } else {
       return selectedDirection === 'brg' ? (n.a_brg ?? n.arm) : selectedDirection === 'dat' ? (n.a_dat ?? n.arm) : (n.arm ?? n.arm_tot);
     }
-  };
+  }, [selectedMetric, selectedDirection]);
+
+  const validCoordsNodes = useMemo(
+    () =>
+      nodes.filter(
+        (n) => n.lat !== null && n.lon !== null && n.lat !== undefined && n.lon !== undefined && !isNaN(Number(n.lat))
+      ),
+    [nodes]
+  );
 
   // Filter & rank nodes according to scale (Titik tidak membesar: min 3.2px, max 7.5px)
   const { filteredNodes, totalPoolVol } = useMemo(() => {
-    // Candidates with valid coordinates
-    const pool = nodes.filter(
-      (n) => n.lat !== null && n.lon !== null && n.lat !== undefined && n.lon !== undefined && !isNaN(Number(n.lat))
-    );
+    const pool = validCoordsNodes;
 
     let list = pool.filter((n) => selectedModas.includes(n.m || n.moda));
 
@@ -164,7 +170,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
     }
 
     return { filteredNodes: finalNodes, totalPoolVol: poolVol };
-  }, [nodes, selectedModas, selectedMetric, selectedDirection, selectedScale, searchTerm]);
+  }, [validCoordsNodes, selectedModas, selectedScale, searchTerm, getNodeVol]);
 
   // Dynamic Provincial Mobility Aggregation (For Choropleth Heatmap, dynamically responds to modes & metric)
   const { provStats, maxProvVol, nationalVol, maxProvRatio } = useMemo(() => {
@@ -194,9 +200,8 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
         stats[pNorm] = { vol: 0, pbrg: 0, pop, ratio: 0, count: 0, modas: {} };
       }
       const val = Number(getNodeVol(n)) || 0;
-      const pbrgVal = Number(n.p_brg ?? n.pnp ?? 0) || 0;
       stats[pNorm].vol += val;
-      stats[pNorm].pbrg += pbrgVal;
+      stats[pNorm].pbrg += val;
       stats[pNorm].count += 1;
       stats[pNorm].modas[moda] = (stats[pNorm].modas[moda] || 0) + val;
       natVol += val;
@@ -211,7 +216,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
     });
 
     return { provStats: stats, maxProvVol: maxVol, nationalVol: natVol, maxProvRatio: maxRatio };
-  }, [nodes, selectedModas, selectedMetric, selectedDirection]);
+  }, [nodes, selectedModas, getNodeVol]);
 
   // Leaflet Map Initialization and Layer Management
   // 1. LEAFLET MAP INITIALIZATION (Runs once on mount, persistent lifecycle)
@@ -297,15 +302,11 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
     };
   }, []);
 
-  // 1b. TILE DASAR MENGIKUTI TEMA: gelap memakai CARTO dark_matter agar
-  // tidak bentrok dengan UI gelap, terang memakai OpenStreetMap standar.
+  // 1b. TILE DASAR MENGIKUTI TEMA: selalu memakai OpenStreetMap gratis (tanpa API key)
+  // dan menerapkan filter CSS gelap di `.sh-dark-map` saat Dark Mode aktif.
   useEffect(() => {
     if (!mapReady || !tileLayerRef.current) return;
-    if (isDarkMode) {
-      tileLayerRef.current.setUrl('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png');
-    } else {
-      tileLayerRef.current.setUrl('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
-    }
+    tileLayerRef.current.setUrl('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
   }, [mapReady, isDarkMode]);
 
   // 2. CHOROPLETH HEATMAP LAYER (Permanently maintained, updates only on data/metric/theme/indicator change)
@@ -378,6 +379,9 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
               geoLayer.resetStyle(this);
             });
 
+            const perCapUnit = selectedMetric === 'pnp' ? 'pnp/jiwa' : 'trip/jiwa';
+            const perCapLabel = `${selectedMetric === 'pnp' ? 'Penumpang' : 'Trip Armada'} (${selectedDirection === 'brg' ? 'Berangkat' : selectedDirection === 'dat' ? 'Datang' : 'Dua Arah'})`;
+
             const tooltipHtml =
               heatmapIndicator === 'per_capita'
                 ? `
@@ -387,10 +391,10 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
                   <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold border border-indigo-200">BPS</span>
                 </div>
                 <div class="text-[11px] text-slate-800">
-                  Rasio Mobilitas: <strong class="text-indigo-600 font-mono font-bold">${formatDecimal(stat.ratio, 3)}</strong> trip/jiwa
+                  Rasio Mobilitas: <strong class="text-indigo-600 font-mono font-bold">${formatDecimal(stat.ratio, 3)}</strong> ${perCapUnit}
                 </div>
                 <div class="text-[10.5px] text-slate-600 flex justify-between">
-                  <span>Penumpang Berangkat:</span>
+                  <span>${perCapLabel}:</span>
                   <strong class="font-mono text-slate-800">${formatNumber(stat.pbrg)}</strong>
                 </div>
                 <div class="text-[10.5px] text-slate-600 flex justify-between">
@@ -421,11 +425,6 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
         choroGroup.addLayer(geoLayer);
       }
 
-      // Keep markers above the choropleth polygon fills
-      if (markerGroupRef.current) {
-        markerGroupRef.current.bringToFront();
-      }
-
       if (mapInstanceRef.current) {
         mapInstanceRef.current.invalidateSize();
       }
@@ -443,6 +442,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
     maxProvRatio,
     nationalVol,
     selectedMetric,
+    selectedDirection,
     isDarkMode,
     showHeatmap,
     heatmapIndicator,
@@ -515,6 +515,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
             ? `<img src="${customIconUrl}" class="w-4 h-4 rounded-xs shrink-0" alt="${modaKey}" />`
             : `<span class="w-2.5 h-2.5 rounded-full" style="background-color: ${color}"></span>`;
 
+          const dirTextPopup = selectedDirection === 'brg' ? 'Berangkat' : selectedDirection === 'dat' ? 'Datang' : 'Total';
           const popupHtml = `
             <div class="p-1 space-y-1.5 max-w-[220px]">
               <div class="flex items-center gap-1.5 border-b border-slate-200 pb-1">
@@ -527,7 +528,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
               </div>
               <div class="p-2 rounded bg-slate-50 space-y-1 text-[11px] font-mono">
                 <div class="flex justify-between font-bold text-indigo-700">
-                  <span>${selectedMetric === 'pnp' ? 'Total Penumpang:' : 'Total Armada:'}</span>
+                  <span>${selectedMetric === 'pnp' ? 'Penumpang' : 'Armada'} (${dirTextPopup}):</span>
                   <span>${formatNumber(nodeVal)}</span>
                 </div>
                 <div class="text-[10px] text-slate-500 flex justify-between">
@@ -545,6 +546,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
           // Fallback to circleMarker if no customIconUrl
           if (!customIconUrl) {
             const circle = L.circleMarker([lat, lon], {
+              pane: 'markerPane',
               radius: radius,
               fillColor: color,
               color: isTop10 ? '#f59e0b' : '#ffffff',
@@ -555,7 +557,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
 
             circle.on('mouseover', function (this: any) {
               this.setStyle({ weight: 2.2, fillOpacity: 1.0, radius: radius + 2.0 });
-              this.bringToFront();
+              if (typeof this.bringToFront === 'function') this.bringToFront();
             });
             circle.on('mouseout', function (this: any) {
               this.setStyle({ weight: isTop10 ? 1.8 : 0.8, fillOpacity: 0.92, radius: radius });
@@ -612,9 +614,6 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
           }
         });
       }
-
-      // Ensure markers remain strictly on top of choropleth
-      markerGroup.bringToFront();
     };
 
     renderMarkers();
@@ -622,7 +621,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
     return () => {
       isCancelled = true;
     };
-  }, [mapReady, filteredNodes, showNodes, selectedMetric, totalPoolVol, mapZoom, searchTerm, selectedScale]);
+  }, [mapReady, filteredNodes, showNodes, selectedMetric, selectedDirection, totalPoolVol, mapZoom, searchTerm, selectedScale, getNodeVol]);
 
   return (
     <div className="space-y-6">
@@ -648,7 +647,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
             </span>
             <span className="px-2.5 py-1 bg-indigo-50 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 rounded border border-indigo-200 dark:border-indigo-800 font-semibold">
               {heatmapIndicator === 'per_capita'
-                ? '👥 Rasio Pnp / Penduduk BPS (38 Prov)'
+                ? `👥 Rasio ${selectedMetric === 'pnp' ? 'Pnp' : 'Trip'} / Penduduk BPS (38 Prov)`
                 : '🔥 Heatmap 38 Provinsi'}
             </span>
           </div>
@@ -707,7 +706,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
                   title="Heatmap rasio penumpang berangkat terhadap jumlah penduduk provinsi (BPS)"
                 >
                   <Users className="w-3.5 h-3.5" />
-                  <span>Pnp Berangkat / Penduduk</span>
+                  <span>Per Kapita / Penduduk</span>
                 </button>
               </div>
             )}
@@ -749,13 +748,13 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
         {/* LEAFLET CANVAS (Isolated stacking context so Leaflet controls never bleed through sidebar) */}
         <div className="lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-2xs relative isolate z-0">
-          <div ref={mapContainerRef} style={{ height: '580px', width: '100%' }} />
+          <div ref={mapContainerRef} className={isDarkMode ? 'sh-dark-map' : ''} style={{ height: '580px', width: '100%' }} />
 
           {/* V1 EXACT INTERACTIVE MAP LEGEND (HEATMAP BAR + SIMPUL MODA FILTER CLICKS) */}
           <div
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
-            className="absolute bottom-3 left-3 z-[500] bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-[11px] shadow-lg space-y-2.5 w-64 max-w-[270px]"
+            className="absolute bottom-3 left-3 z-[500] bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-[11px] shadow-lg space-y-2.5 w-64 max-w-[270px] max-h-[530px] overflow-y-auto"
           >
             {/* Heatmap Gradient Bar (Always visible) */}
             <div>
@@ -768,18 +767,20 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
               <div className="space-y-1 text-[10px]">
                 <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
                   <span>
-                    {heatmapIndicator === 'per_capita' ? 'Pnp Berangkat / Penduduk' : 'Intensitas:'}
+                    {heatmapIndicator === 'per_capita'
+                      ? `${selectedMetric === 'pnp' ? 'Pnp' : 'Trip'} / Penduduk`
+                      : 'Intensitas vs Puncak:'}
                   </span>
                   <span className="font-semibold text-slate-700 dark:text-slate-300">Rendah ➔ Puncak</span>
                 </div>
                 <div className="h-2 w-full rounded-sm bg-gradient-to-r from-sky-400 via-cyan-400 via-emerald-400 via-amber-400 to-rose-600" />
                 <div className="flex justify-between text-[9px] text-slate-400 font-mono">
-                  {heatmapIndicator === 'per_capita' ? (
+                  {heatmapIndicator === 'per_capita' && maxProvRatio > 0 ? (
                     <>
-                      <span>&lt;0,3</span>
-                      <span>0,6</span>
-                      <span>1,2</span>
-                      <span>2,5+</span>
+                      <span>&lt;{formatDecimal(maxProvRatio * 0.05, 2)}</span>
+                      <span>{formatDecimal(maxProvRatio * 0.15, 2)}</span>
+                      <span>{formatDecimal(maxProvRatio * 0.35, 2)}</span>
+                      <span>{formatDecimal(maxProvRatio * 0.65, 2)}+</span>
                     </>
                   ) : (
                     <>
@@ -820,7 +821,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
               <div className="space-y-1 text-[10px]">
                 {(['UDARA', 'KA', 'BUS', 'ASDP', 'LAUT'] as const).map((m) => {
                   const isActive = selectedModas.includes(m);
-                  const count = nodes.filter((n) => (n.m || n.moda) === m).length;
+                  const count = validCoordsNodes.filter((n) => (n.m || n.moda) === m).length;
                   return (
                     <button
                       key={m}
@@ -838,9 +839,12 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
                     >
                       <div className="flex items-center gap-1.5 min-w-0">
                         {(MODA_CUSTOM_ICONS as any)[m] ? (
-                          <img
+                          <Image
                             src={(MODA_CUSTOM_ICONS as any)[m]}
                             alt={m}
+                            width={14}
+                            height={14}
+                            unoptimized
                             className={`w-3.5 h-3.5 rounded shrink-0 shadow-2xs transition-all ${
                               !isActive ? 'grayscale' : ''
                             }`}
@@ -898,9 +902,12 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
                     <span className="text-[10px] text-slate-400 font-sans">Moda:</span>
                     <div className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 mt-0.5">
                       {(MODA_CUSTOM_ICONS as any)[selectedNode.m || selectedNode.moda] ? (
-                        <img
+                        <Image
                           src={(MODA_CUSTOM_ICONS as any)[selectedNode.m || selectedNode.moda]}
                           alt=""
+                          width={16}
+                          height={16}
+                          unoptimized
                           className="w-4 h-4 rounded shrink-0 shadow-2xs"
                         />
                       ) : (
@@ -945,8 +952,14 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
                     </span>
                   </div>
                   <div className="pt-1.5 border-t border-slate-200/40 dark:border-slate-700/40 text-[11px] flex justify-between text-slate-500">
-                    <span>Datang: {formatNumber(selectedNode.p_dat || 0)}</span>
-                    <span>Berangkat: {formatNumber(selectedNode.p_brg || 0)}</span>
+                    <span>
+                      Datang ({selectedMetric === 'pnp' ? 'Pnp' : 'Trip'}):{' '}
+                      {formatNumber(selectedMetric === 'pnp' ? (selectedNode.p_dat || 0) : (selectedNode.a_dat || 0))}
+                    </span>
+                    <span>
+                      Berangkat ({selectedMetric === 'pnp' ? 'Pnp' : 'Trip'}):{' '}
+                      {formatNumber(selectedMetric === 'pnp' ? (selectedNode.p_brg || 0) : (selectedNode.a_brg || 0))}
+                    </span>
                   </div>
                 </div>
 

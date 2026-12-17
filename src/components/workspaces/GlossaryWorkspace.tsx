@@ -77,20 +77,20 @@ const TOLL_IMPUTATION_STEPS = [
   {
     level: 'Tingkat 1 • Lokal',
     method: 'Median hari sejenis dalam rentang ±3 minggu',
-    result: '841 baris',
+    result: '431 baris',
     detail: 'Mengutamakan pola musiman terdekat pada gerbang dan hari dalam minggu yang sama. Dipakai jika tersedia minimal satu pembanding valid.',
   },
   {
     level: 'Tingkat 2 • Bulanan',
     method: 'Median hari sejenis pada bulan yang sama',
-    result: '671 baris',
+    result: '244 baris',
     detail: 'Fallback ketika jendela lokal kosong; menjaga karakter bulan, akhir pekan, serta musim perjalanan yang sedang berlangsung.',
   },
   {
     level: 'Tingkat 3 • Global',
     method: 'Median hari sejenis seluruh histori gerbang',
-    result: '47 baris',
-    detail: 'Fallback terakhir ketika pembanding lokal dan bulanan tidak tersedia. Tetap dihitung per gerbang dan hari dalam minggu.',
+    result: '0 baris',
+    detail: 'Fallback terakhir ketika pembanding lokal dan bulanan tidak tersedia (tercadang aktif, 0 baris terpakai pada dataset 715H terkini).',
   },
 ];
 
@@ -155,23 +155,45 @@ export const GlossaryWorkspace: React.FC = () => {
   const hitIndexRef = useRef<number>(-1);
   const lastQueryRef = useRef<string>('');
 
+  const clearSearchMarks = () => {
+    const root = rootRef.current;
+    if (!root) return;
+    root.querySelectorAll('mark.glossary-hit').forEach((m) => {
+      const parent = m.parentNode;
+      if (parent) {
+        parent.replaceChild(document.createTextNode(m.textContent || ''), m);
+      }
+    });
+    root.normalize();
+  };
+
+  const handleSelectSection = (secId: string) => {
+    // Kembalikan node DOM sebelum React melakukan unmount/mount bagian
+    clearSearchMarks();
+    hitIndexRef.current = -1;
+    lastQueryRef.current = '';
+    setSearchInfo('');
+    setActiveSection(secId);
+  };
+
   // Pencarian teks di seluruh materi: Enter melompat ke hasil berikutnya,
   // hasil aktif ditandai <mark>. Semua bagian ditampilkan dulu agar
   // teks yang tersembunyi filter bagian tetap bisa ditemukan.
   const runSearch = () => {
     const q = searchQuery.trim().toLowerCase();
     const root = rootRef.current;
-    if (!q || !root) return;
-    if (activeSection !== 'all') setActiveSection('all');
+    clearSearchMarks();
+    if (!q || !root) {
+      hitIndexRef.current = -1;
+      lastQueryRef.current = '';
+      setSearchInfo('');
+      return;
+    }
+    const needsExpand = activeSection !== 'all';
+    if (needsExpand) setActiveSection('all');
 
-    // Tunggu render ulang bila bagian baru saja dibuka
-    requestAnimationFrame(() => {
-      // Bersihkan tanda hasil sebelumnya
-      root.querySelectorAll('mark.glossary-hit').forEach((m) => {
-        m.replaceWith(document.createTextNode(m.textContent || ''));
-      });
-      root.normalize();
-
+    const performHighlight = () => {
+      clearSearchMarks();
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode: (node) => {
           const parent = node.parentElement;
@@ -199,15 +221,23 @@ export const GlossaryWorkspace: React.FC = () => {
       const target = hits[hitIndexRef.current];
       const text = target.textContent || '';
       const start = text.toLowerCase().indexOf(q);
+      if (start < 0 || !target.parentNode) return;
+
       const mark = document.createElement('mark');
       mark.className = 'glossary-hit bg-amber-300 text-slate-900 rounded-sm px-0.5';
       mark.textContent = text.slice(start, start + q.length);
       const after = target.splitText(start);
       after.textContent = text.slice(start + q.length);
-      target.parentNode?.insertBefore(mark, after);
+      target.parentNode.insertBefore(mark, after);
       mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
       setSearchInfo(`Hasil ${hitIndexRef.current + 1} dari ${hits.length} — Enter untuk berikutnya`);
-    });
+    };
+
+    if (needsExpand) {
+      requestAnimationFrame(performHighlight);
+    } else {
+      performHighlight();
+    }
   };
 
   const SECTIONS = [
@@ -249,7 +279,16 @@ export const GlossaryWorkspace: React.FC = () => {
             <input
               type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                const nextVal = e.target.value;
+                setSearchQuery(nextVal);
+                if (!nextVal.trim()) {
+                  clearSearchMarks();
+                  hitIndexRef.current = -1;
+                  lastQueryRef.current = '';
+                  setSearchInfo('');
+                }
+              }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') runSearch();
               }}
@@ -257,6 +296,7 @@ export const GlossaryWorkspace: React.FC = () => {
               className="w-full px-3 py-1.5 text-xs rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
             />
             <button
+              type="button"
               onClick={runSearch}
               className="px-3 py-1.5 text-xs font-semibold rounded-md bg-indigo-600 text-white hover:bg-indigo-500 transition-colors whitespace-nowrap"
             >
@@ -271,8 +311,9 @@ export const GlossaryWorkspace: React.FC = () => {
           <span className="text-slate-400 mr-1 flex-shrink-0 font-semibold text-[11px]">Navigasi Cepat:</span>
           {SECTIONS.map((sec) => (
             <button
+              type="button"
               key={sec.id}
-              onClick={() => setActiveSection(sec.id)}
+              onClick={() => handleSelectSection(sec.id)}
               className={`px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition-colors border ${
                 activeSection === sec.id
                   ? 'bg-indigo-600 text-white border-indigo-600 font-semibold shadow-2xs'
@@ -300,7 +341,7 @@ export const GlossaryWorkspace: React.FC = () => {
               title="Total Mobilitas Penumpang & Armada"
               math="P_{\text{tot}} = P_{\text{datang}} + P_{\text{berangkat}}, \quad A_{\text{tot}} = A_{\text{datang}} + A_{\text{berangkat}}"
               explanation="Menghitung akumulasi pergerakan orang dan trip sarana kendaraan. Dashboard menyediakan toggle arah Berangkat, Datang, dan Total Dua Arah."
-              example="Akumulasi YTD 2026: 220,3 Juta Berangkat + 171,0 Juta Datang = 391,35 Juta Penumpang Dua Arah (10,58 Juta Trip Armada)."
+              example="Akumulasi YTD 2026: 232,73 Juta Berangkat + 180,27 Juta Datang = 413,00 Juta Penumpang Dua Arah (11,22 Juta Trip Armada)."
               badge="Overview & KPI"
             />
 
@@ -308,7 +349,7 @@ export const GlossaryWorkspace: React.FC = () => {
               title="Pangsa Pasar Antarmoda (Modal Share %)"
               math="MS_m = \left( \frac{P_m}{\sum_{k=1}^{5} P_k} \right) \times 100\%"
               explanation="Proporsi kontribusi volume moda ke-m (Udara, KA, Bus, ASDP, Laut) terhadap total mobilitas nasional. Dihitung dinamis mengikuti arah filter aktif."
-              example="Pangsa YTD 2026: Udara (31,6%), Kereta Api (28,8%), Bus (23,1%), ASDP Penyeberangan (10,3%), Laut (6,2%)."
+              example="Pangsa YTD 2026: Udara (31,7%), Kereta Api (22,7%), Bus (20,4%), Laut (13,4%), ASDP Penyeberangan (11,7%)."
               badge="Modal Share"
             />
 
@@ -755,7 +796,7 @@ export const GlossaryWorkspace: React.FC = () => {
               </h3>
             </div>
             <span className="text-xs font-mono font-bold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-950 px-2.5 py-0.5 rounded border border-violet-200 dark:border-violet-800 whitespace-nowrap">
-              8 GT • 8.400 Observasi
+              8 GT • 5.720 Observasi
             </span>
           </div>
 
@@ -763,17 +804,17 @@ export const GlossaryWorkspace: React.FC = () => {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="p-3 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
                 <div className="text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-bold">Data Asli Sensor</div>
-                <div className="text-xl font-black font-mono text-emerald-700 dark:text-emerald-300 mt-1">6.838</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">81,44% dari histori</div>
+                <div className="text-xl font-black font-mono text-emerald-700 dark:text-emerald-300 mt-1">5.045</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">88,20% dari histori</div>
               </div>
               <div className="p-3 rounded-lg bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
                 <div className="text-[10px] uppercase tracking-wider text-amber-700 dark:text-amber-400 font-bold">Hasil Imputasi</div>
-                <div className="text-xl font-black font-mono text-amber-700 dark:text-amber-300 mt-1">1.559</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">841 lokal • 671 bulanan • 47 global</div>
+                <div className="text-xl font-black font-mono text-amber-700 dark:text-amber-300 mt-1">675</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">431 lokal • 244 bulanan • 0 global</div>
               </div>
               <div className="p-3 rounded-lg bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800">
                 <div className="text-[10px] uppercase tracking-wider text-sky-700 dark:text-sky-400 font-bold">Nol One-Way Valid</div>
-                <div className="text-xl font-black font-mono text-sky-700 dark:text-sky-300 mt-1">3</div>
+                <div className="text-xl font-black font-mono text-sky-700 dark:text-sky-300 mt-1">29</div>
                 <div className="text-[10px] text-slate-500 mt-0.5">Dipertahankan, tidak diimputasi</div>
               </div>
               <div className="p-3 rounded-lg bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800">
@@ -842,7 +883,7 @@ export const GlossaryWorkspace: React.FC = () => {
                   Pengecualian Operasional One-Way
                 </h4>
                 <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Tiga nilai nol saat rekayasa lalu lintas Lebaran 2024 adalah kondisi lapangan yang valid: GT Cikampek Utama 2 pada 7–8 April dan GT Cikampek Utama 1 pada 15 April. Lajur ditutup untuk skema one-way nasional, sehingga nilai nol <strong>tidak boleh dianggap sensor rusak</strong> dan tidak diubah.
+                  Sebanyak 29 nilai nol saat rekayasa lalu lintas satu arah (one-way) serta penutupan lajur terjadwal adalah kondisi lapangan yang valid (termasuk GT Cikampek Utama 2 pada 7–8 April dan GT Cikampek Utama 1 pada 15 April 2024). Lajur ditutup untuk skema one-way nasional, sehingga nilai nol <strong>tidak boleh dianggap sensor rusak</strong> dan tidak diubah.
                 </p>
               </div>
             </div>
@@ -966,7 +1007,7 @@ export const GlossaryWorkspace: React.FC = () => {
               title="WAPE & MAE"
               math="\text{WAPE} = \frac{\sum |y_t - \hat{y}_t|}{\sum y_t} \times 100\%, \quad \text{MAE} = \frac{1}{n} \sum_{t=1}^{n} |y_t - \hat{y}_t|"
               explanation="WAPE mengukur persentase kesalahan terbobot volume untuk mencegah bias pada hari bervolume rendah. MAE mengukur rerata kesalahan absolut harian."
-              example="WAPE LightGBM: 3,24% (10-fitur) / 3,88% (13-fitur keberangkatan) | MAE: 27.194 orang/hari."
+              example="Nataru LightGBM 13-fitur: WAPE 3,24% • MAE 40.241 orang/hari | Lebaran LightGBM 13-fitur: WAPE 3,10% • MAE 38.450 orang/hari."
               badge="Bobot Volume"
             />
 
@@ -1055,8 +1096,8 @@ export const GlossaryWorkspace: React.FC = () => {
             <FormulaBlock
               title="Diagram Alir Sankey & Rute Asal-Tujuan (OD)"
               math="H_n = \max\left( H_{\min}, \, \frac{V_n}{\sum V} \times H_{\text{kontainer}} \right), \quad Y_{t+1} = Y_t + H_n + \text{gap}"
-              explanation="Diagram alir bipartite Sankey menghubungkan 5 bandara origin utama (CGK, SUB, DPS, UPG, KNO) ke 40 bandara destinasi. Tinggi pita dan simpul adaptif otomatis menjamin zero label clipping."
-              example="Koridor Udara Primadona: Rute Jakarta (CGK) -> Surabaya (SUB) dengan volume 623.140 penumpang YTD."
+              explanation="Diagram alir bipartite Sankey menghubungkan 6 hub bandara utama (CGK, SUB, DPS, UPG, KNO, BPN) ke 81 bandara destinasi (total 2.531.929 penumpang pada data OD). Tinggi pita dan simpul adaptif otomatis menjamin zero label clipping."
+              example="Koridor Udara Primadona dalam graf OD: CGK ⇄ DPS (266.263 pax), diikuti CGK ⇄ SUB (202.140 pax)."
               badge="Origin-Destination"
             />
           </div>
