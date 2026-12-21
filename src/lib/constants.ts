@@ -27,8 +27,20 @@ export const MODA_BADGE_CLASS: Record<string, string> = {
 };
 
 export function getBasePath(): string {
+  if (process.env.NEXT_PUBLIC_BASE_PATH) {
+    return process.env.NEXT_PUBLIC_BASE_PATH;
+  }
   if (typeof window === 'undefined') return '';
-  if (window.location.pathname.startsWith('/StrategiHub-Modern')) {
+  if (
+    window.location.pathname === '/StrategiHub-Modern/dev' ||
+    window.location.pathname.startsWith('/StrategiHub-Modern/dev/')
+  ) {
+    return '/StrategiHub-Modern/dev';
+  }
+  if (
+    window.location.pathname === '/StrategiHub-Modern' ||
+    window.location.pathname.startsWith('/StrategiHub-Modern/')
+  ) {
     return '/StrategiHub-Modern';
   }
   return '';

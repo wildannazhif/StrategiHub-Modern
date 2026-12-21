@@ -2,7 +2,7 @@ name: Build and Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, dev ]
   workflow_dispatch:
 
 permissions:
@@ -31,15 +31,28 @@ jobs:
       - name: Build Next.js Static Export
         run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /StrategiHub-Modern
+          NEXT_PUBLIC_BASE_PATH: ${{ github.ref_name == 'dev' && '/StrategiHub-Modern/dev' || '/StrategiHub-Modern' }}
 
       - name: Add .nojekyll
         run: touch out/.nojekyll
 
-      - name: Deploy to gh-pages Branch
+      - name: Deploy Main to gh-pages Root
+        if: github.ref_name != 'dev'
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./out
           publish_branch: gh-pages
+          keep_files: true
+          force_orphan: false
+
+      - name: Deploy Dev to gh-pages Subfolder
+        if: github.ref_name == 'dev'
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./out
+          publish_branch: gh-pages
+          destination_dir: dev
+          keep_files: true
           force_orphan: false
