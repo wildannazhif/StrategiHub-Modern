@@ -443,8 +443,8 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
             },
             lineStyle: { color: '#f59e0b', type: 'dotted', width: 1.5 },
             data: [
-              { xAxis: '2027-03-07', name: 'Mudik H-3 (7 Mar)' },
-              { xAxis: '2027-03-13', name: 'Balik H+3 (13 Mar)' },
+              { xAxis: '2027-03-07', name: 'Mudik H-3 (7 Mar)', label: { position: 'insideEndTop' } },
+              { xAxis: '2027-03-13', name: 'Balik H+3 (13 Mar)', label: { position: 'insideMiddleTop' } },
             ],
           },
         },
@@ -482,8 +482,8 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
             },
             lineStyle: { color: '#f59e0b', type: 'dotted', width: 1.5 },
             data: [
-              { xAxis: '2027-03-07', name: 'Mudik H-3 (7 Mar)' },
-              { xAxis: '2027-03-13', name: 'Balik H+3 (13 Mar)' },
+              { xAxis: '2027-03-07', name: 'Mudik H-3 (7 Mar)', label: { position: 'insideEndTop' } },
+              { xAxis: '2027-03-13', name: 'Balik H+3 (13 Mar)', label: { position: 'insideMiddleTop' } },
             ],
           },
         },
@@ -533,7 +533,10 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
         axisLabel: {
           color: textColor,
           fontSize: 10,
-          formatter: (v: string) => v.slice(5),
+          interval: xAxisData.length > 500 ? 60 : xAxisData.length > 150 ? 14 : 7,
+          showMinLabel: true,
+          showMaxLabel: true,
+          formatter: (v: string) => (xAxisData.length > 500 ? v.slice(0, 7) : v.slice(5)),
         },
       },
       yAxis: {
@@ -895,7 +898,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
   return (
     <div className="space-y-6">
       {/* 1. HEADER & CONTROLS TOOLBAR */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
             <div className="flex items-center gap-2">
@@ -920,7 +923,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
               <select
                 value={selectedProv}
                 onChange={(e) => setSelectedProv(e.target.value)}
-                className="min-w-[215px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-emerald-500 shadow-2xs"
+                className="min-w-[215px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-emerald-500 shadow-sm"
               >
                 <option value="ALL">Seluruh Provinsi (Nasional)</option>
                 {ALL_PROVINCES.map((p) => (
@@ -937,7 +940,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
               <select
                 value={selectedModa}
                 onChange={(e) => setSelectedModa(e.target.value)}
-                className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-emerald-500 shadow-2xs"
+                className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-emerald-500 shadow-sm"
               >
                 <option value="TOTAL">Semua Moda (Total Multimoda)</option>
                 {(['UDARA', 'KA', 'BUS', 'ASDP', 'LAUT'] as const).map((m) => (
@@ -954,7 +957,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
                 onClick={() => setSelectedMetric('pnp')}
                 className={`px-3 py-1.5 rounded-md font-medium transition-colors flex items-center gap-1.5 ${
                   selectedMetric === 'pnp'
-                    ? 'bg-emerald-600 text-white shadow-2xs font-semibold'
+                    ? 'bg-emerald-600 text-white shadow-sm font-semibold'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                 }`}
               >
@@ -964,7 +967,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
                 onClick={() => setSelectedMetric('arm')}
                 className={`px-3 py-1.5 rounded-md font-medium transition-colors flex items-center gap-1.5 ${
                   selectedMetric === 'arm'
-                    ? 'bg-emerald-600 text-white shadow-2xs font-semibold'
+                    ? 'bg-emerald-600 text-white shadow-sm font-semibold'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                 }`}
               >
@@ -981,7 +984,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
                   onClick={() => setHorizonView('all_train_plus_forecast')}
                   className={`px-3 py-1.5 rounded-md font-semibold transition-colors ${
                     horizonView === 'all_train_plus_forecast'
-                      ? 'bg-emerald-600 text-white shadow-2xs'
+                      ? 'bg-emerald-600 text-white shadow-sm'
                       : 'text-emerald-800 dark:text-emerald-300 hover:text-emerald-950 dark:hover:text-white'
                   }`}
                 >
@@ -991,7 +994,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
                   onClick={() => setHorizonView('train_2026_plus_forecast')}
                   className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
                     horizonView === 'train_2026_plus_forecast'
-                      ? 'bg-emerald-600 text-white shadow-2xs font-semibold'
+                      ? 'bg-emerald-600 text-white shadow-sm font-semibold'
                       : 'text-emerald-800 dark:text-emerald-300 hover:text-emerald-950 dark:hover:text-white'
                   }`}
                 >
@@ -1003,7 +1006,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
                 onClick={() => setHorizonView('train_2026_plus_forecast')}
                 className={`px-3 py-1.5 rounded-md font-semibold transition-colors ${
                   horizonView !== 'forecast_only'
-                    ? 'bg-emerald-600 text-white shadow-2xs'
+                    ? 'bg-emerald-600 text-white shadow-sm'
                     : 'text-emerald-800 dark:text-emerald-300'
                 }`}
               >
@@ -1015,7 +1018,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
               onClick={() => setHorizonView('forecast_only')}
               className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
                 horizonView === 'forecast_only'
-                  ? 'bg-emerald-600 text-white shadow-2xs font-semibold'
+                  ? 'bg-emerald-600 text-white shadow-sm font-semibold'
                   : 'text-emerald-800 dark:text-emerald-300 hover:text-emerald-950 dark:hover:text-white'
               }`}
             >
@@ -1076,61 +1079,61 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
       {/* 2. EXECUTIVE PROJECTIONS SUMMARY (4 CARDS) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total Volume Posko Lebaran */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-            <span>Proyeksi Lebaran 2027 (17 Hari) {isAllProv ? '(Nasional)' : `(${selectedProv})`}</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1">
+            <span>Proyeksi 17H {isAllProv ? '(Nasional)' : `(${selectedProv})`}</span>
+            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0">
               2 Mar – 18 Mar
             </span>
           </div>
           <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">
             {formatNumber(kpis.fc17Tot)}
           </div>
-          <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
-            <span>Rerata: <strong className="text-slate-800 dark:text-slate-200">{formatNumber(kpis.avg17)}</strong> /hari</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-bold">{formatPercent(kpis.yoyTot)} vs 2026</span>
+          <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between gap-2">
+            <span>Rerata: <strong className="text-slate-800 dark:text-slate-200">{formatNumber(kpis.avg17)}</strong>/hari</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-bold whitespace-nowrap">{formatPercent(kpis.yoyTot)} vs 2026</span>
           </div>
         </div>
 
         {/* Card 2: Puncak Mudik Lebaran */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-            <span>Puncak Mudik Lebaran (H-3)</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1">
+            <span>Puncak Mudik (H-3)</span>
+            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 whitespace-nowrap shrink-0">
               Minggu, 7 Mar
             </span>
           </div>
           <div className="text-2xl font-black font-mono tracking-tight text-amber-700 dark:text-amber-400 mt-1">
             {formatNumber(kpis.mudikVal)}
           </div>
-          <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
+          <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between gap-2">
             <span>vs 2026: <strong className="text-slate-700 dark:text-slate-300">{formatNumber(kpis.mudik26)}</strong></span>
-            <span className="text-amber-600 dark:text-amber-400 font-bold">{formatPercent(kpis.yoyMudik)} YoY</span>
+            <span className="text-amber-600 dark:text-amber-400 font-bold whitespace-nowrap">{formatPercent(kpis.yoyMudik)} YoY</span>
           </div>
         </div>
 
         {/* Card 3: Puncak Balik Lebaran */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-            <span>Puncak Balik Lebaran (H+3)</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1">
+            <span>Puncak Balik (H+3)</span>
+            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 whitespace-nowrap shrink-0">
               Sabtu, 13 Mar
             </span>
           </div>
           <div className="text-2xl font-black font-mono tracking-tight text-rose-600 dark:text-rose-400 mt-1">
             {formatNumber(kpis.balikVal)}
           </div>
-          <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
+          <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between gap-2">
             <span>vs 2026: <strong className="text-slate-700 dark:text-slate-300">{formatNumber(kpis.balik26)}</strong></span>
-            <span className="text-rose-600 dark:text-rose-400 font-bold">{formatPercent(kpis.yoyBalik)} YoY</span>
+            <span className="text-rose-600 dark:text-rose-400 font-bold whitespace-nowrap">{formatPercent(kpis.yoyBalik)} YoY</span>
           </div>
         </div>
 
         {/* Card 4: Kebutuhan Armada Puncak */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1">
             <span>{selectedMetric === 'pnp' ? 'Kebutuhan Armada Puncak' : 'Penumpang Hari Puncak'}</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0">
               Siaga Operasi
             </span>
           </div>
@@ -1144,7 +1147,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
       </div>
 
       {/* 3. TIME SERIES CHART (1.035 DAYS HISTORY + 138 DAYS PROJECTION) */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100 dark:border-slate-800">
           <div>
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">
@@ -1167,7 +1170,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
       </div>
 
       {/* 4. 17-DAY LEBARAN HISTORICAL COMPARISON BAR CHART */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100 dark:border-slate-800">
           <div>
             <div className="flex items-center gap-2">
@@ -1206,28 +1209,30 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
 
         {!isLebaranBarMinimized && (
           <>
-            {/* 5 Summary Cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1">
+            {/* 4-Year Historical Strip (No duplicate Puncak Mudik card) */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
               <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 font-mono text-xs">
-                <span className="text-slate-400 font-sans text-[11px] block">Total Lebaran 2024 (17H):</span>
-                <div className="font-bold text-slate-500 dark:text-slate-400 text-sm mt-0.5">
+                <span className="text-slate-400 font-sans text-[11px] block">Lebaran 2024 (17H)</span>
+                <div className="font-bold text-slate-600 dark:text-slate-300 text-sm mt-0.5">
                   {formatNumber(lebaran17Totals.tot24)}
                 </div>
                 <span className="text-[10px] text-slate-400 font-sans">{isAllProv ? 'Realisasi 2024' : 'Estimasi Proporsional'}</span>
               </div>
 
               <div className="p-2.5 rounded-lg bg-sky-50/70 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900 font-mono text-xs">
-                <span className="text-sky-700 dark:text-sky-400 font-sans text-[11px] block font-semibold">Total Lebaran 2025 (17H):</span>
+                <span className="text-sky-700 dark:text-sky-400 font-sans text-[11px] block font-semibold">Lebaran 2025 (17H)</span>
                 <div className="font-bold text-sky-800 dark:text-sky-300 text-sm mt-0.5">
                   {formatNumber(lebaran17Totals.tot25)}
                 </div>
                 <span className="text-[10px] text-sky-700 dark:text-sky-400 font-sans font-semibold">
-                  {isAllProv ? 'Realisasi 2025 (+4,7%)' : 'Estimasi Proporsional'}
+                  {isAllProv
+                    ? `Realisasi 2025${lebaran17Totals.tot24 > 0 ? ` (${formatPercent((lebaran17Totals.tot25 / lebaran17Totals.tot24 - 1) * 100)})` : ''}`
+                    : 'Estimasi Proporsional'}
                 </span>
               </div>
 
               <div className="p-2.5 rounded-lg bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 font-mono text-xs">
-                <span className="text-amber-700 dark:text-amber-400 font-sans text-[11px] block font-semibold">Total Lebaran 2026 (17H):</span>
+                <span className="text-amber-700 dark:text-amber-400 font-sans text-[11px] block font-semibold">Lebaran 2026 (17H)</span>
                 <div className="font-bold text-amber-800 dark:text-amber-300 text-sm mt-0.5">
                   {formatNumber(lebaran17Totals.tot26)}
                 </div>
@@ -1237,21 +1242,13 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
               </div>
 
               <div className="p-2.5 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 font-mono text-xs">
-                <span className="text-emerald-600 dark:text-emerald-400 font-sans text-[11px] block font-semibold">Proyeksi Lebaran 2027 (17H):</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-sans text-[11px] block font-semibold">Proyeksi 2027 (17H)</span>
                 <div className="font-bold text-emerald-700 dark:text-emerald-300 text-sm mt-0.5">
                   {formatNumber(lebaran17Totals.tot27)}
                 </div>
                 <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-sans font-semibold">
                   Model Terbaik {lebaran17Totals.tot26 > 0 ? `(${formatPercent((lebaran17Totals.tot27 / lebaran17Totals.tot26 - 1) * 100)} YoY)` : ''}
                 </span>
-              </div>
-
-              <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 font-mono text-xs col-span-2 sm:col-span-1">
-                <span className="text-slate-400 font-sans text-[11px] block">Puncak Mudik (H-3):</span>
-                <div className="font-bold text-rose-600 dark:text-rose-400 text-sm mt-0.5">
-                  7 Mar • {formatNumber(lebaran17Totals.mudikVal)}
-                </div>
-                <span className="text-[10px] text-rose-600/80 font-sans">Puncak Arus Mudik</span>
               </div>
             </div>
 
@@ -1265,7 +1262,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
       </div>
 
       {/* 5. MODAL SHARE & 5-MODA COMPARISON TABLE */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
         <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
           <div>
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">
@@ -1339,7 +1336,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
       </div>
 
       {/* 6. MODEL SPECIFICATION & TOP 5 BENCHMARK RANKING TABLE */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
             <div className="flex items-center gap-2">
@@ -1474,7 +1471,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
       </div>
 
       {/* 7. DAILY PROJECTION TABLE (138 DAYS BREAKDOWN) */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100 dark:border-slate-800">
           <div>
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">
@@ -1497,7 +1494,7 @@ export const ForecastingLebaranWorkspace: React.FC<ForecastingLebaranWorkspacePr
                 onClick={() => setTableRange(f.id as any)}
                 className={`px-2.5 py-1 rounded-md font-medium border ${
                   tableRange === f.id
-                    ? 'bg-emerald-600 text-white border-emerald-600 font-semibold shadow-2xs'
+                    ? 'bg-emerald-600 text-white border-emerald-600 font-semibold shadow-sm'
                     : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800'
                 }`}
               >

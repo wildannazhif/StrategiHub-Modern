@@ -284,7 +284,7 @@ export const LoadFactorWorkspace: React.FC<LoadFactorWorkspaceProps> = ({
   return (
     <div className="space-y-6">
       {/* HEADER & FILTER */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
@@ -302,7 +302,7 @@ export const LoadFactorWorkspace: React.FC<LoadFactorWorkspaceProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <span className="text-xs font-medium text-slate-500">Wilayah:</span>
             <select
               value={selectedProvince}
@@ -311,84 +311,31 @@ export const LoadFactorWorkspace: React.FC<LoadFactorWorkspaceProps> = ({
             >
               {provinces.map((p) => (
                 <option key={p} value={p}>
-                  {p === 'ALL' ? '🇮🇩 Nasional (Seluruh Provinsi)' : p}
+                  {p === 'ALL' ? 'Nasional (Seluruh Provinsi)' : p}
                 </option>
               ))}
             </select>
           </div>
         </div>
-
-        {/* 5 MODA METRIC CARDS */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-          {(['UDARA', 'KA', 'BUS', 'ASDP', 'LAUT'] as const).map((m) => {
-            const stat = computedStats[m] || {};
-            const isHighSurge = (stat.surge || 0) > 60;
-            return (
-              <div
-                key={m}
-                className="p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40"
-              >
-                <div className="text-[11px] font-semibold text-slate-500 flex items-center justify-between">
-                  <span>{MODA_DISPLAY_NAME[m]}</span>
-                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: COLOR[m] }} />
-                </div>
-                <div className="text-base font-bold font-mono text-slate-900 dark:text-white mt-1">
-                  {stat.isOperating === false ? (
-                    <span className="text-xs font-normal text-slate-400 italic">Tidak Beroperasi</span>
-                  ) : isPnp ? (
-                    <>
-                      {formatDecimal(stat.peak || stat.baseline || 0)}{' '}
-                      <span className="text-[10px] font-normal text-slate-400">pnp/trip</span>
-                    </>
-                  ) : (
-                    <>
-                      {formatNumber(stat.peak || stat.baseline || 0)}{' '}
-                      <span className="text-[10px] font-normal text-slate-400">trip/hari</span>
-                    </>
-                  )}
-                </div>
-                <div className="text-[10px] font-mono mt-1 flex items-center justify-between">
-                  <span className="text-slate-400">
-                    Base:{' '}
-                    {stat.isOperating === false
-                      ? '-'
-                      : isPnp
-                      ? formatDecimal(stat.baseline || 0)
-                      : formatNumber(stat.baseline || 0)}
-                  </span>
-                  {stat.isOperating !== false && (
-                    <span
-                      className={`font-bold ${
-                        isHighSurge ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'
-                      }`}
-                    >
-                      {formatPercent(stat.surge || 0)}
-                    </span>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
       </div>
 
-      {/* 2-COLUMN ROW: CHART (LEFT) + TABEL EVALUASI UTILISASI ARMADA (RIGHT) (Exact V1 Parity) */}
+      {/* 2-COLUMN ROW: CHART (LEFT) + TABEL EVALUASI UTILISASI ARMADA (RIGHT) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* LEFT COLUMN (lg:col-span-6): RASIO KEPADATAN PENUMPANG PER ARMADA (CHART) */}
-        <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+        <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-              <div>
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div className="min-w-0">
                 <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-tight">
                   {isPnp ? 'Rasio Kepadatan Penumpang per Armada' : 'Kapasitas Operasional & Volume Armada'}
                 </h4>
                 <p className="text-[11px] text-slate-500 mt-0.5">
                   {isPnp
-                    ? 'Penumpang per trip armada pada kondisi Normal vs Puncak Arus Mudik vs Puncak Arus Balik'
-                    : 'Trip armada per hari pada kondisi Normal vs Puncak Arus Mudik vs Puncak Arus Balik'}
+                    ? 'Penumpang per trip armada pada kondisi Normal vs Puncak Mudik vs Puncak Balik'
+                    : 'Trip armada per hari pada kondisi Normal vs Puncak Mudik vs Puncak Balik'}
                 </p>
               </div>
-              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              <span className="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap shrink-0">
                 {isPnp ? 'Pnp / Armada' : 'Trip / Hari'}
               </span>
             </div>
@@ -399,14 +346,14 @@ export const LoadFactorWorkspace: React.FC<LoadFactorWorkspaceProps> = ({
           </div>
         </div>
 
-        {/* RIGHT COLUMN (lg:col-span-6): TABEL EVALUASI UTILISASI ARMADA (EXACT V1) */}
-        <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+        {/* RIGHT COLUMN (lg:col-span-6): TABEL EVALUASI UTILISASI ARMADA */}
+        <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
               <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-tight">
                 Tabel Evaluasi Utilisasi Armada
               </h4>
-              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              <span className="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap shrink-0">
                 {selectedProvince === 'ALL' ? 'Nasional' : selectedProvince}
               </span>
             </div>

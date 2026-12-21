@@ -147,7 +147,21 @@ export const TimelineWorkspace: React.FC<TimelineWorkspaceProps> = ({
         type: 'category',
         data: dates,
         axisLine: { lineStyle: { color: isDarkMode ? '#334155' : '#cbd5e1' } },
-        axisLabel: { color: textColor, fontSize: 10, rotate: filteredTimeline.length > 50 ? 45 : 0 },
+        axisLabel: {
+          color: textColor,
+          fontSize: 10,
+          rotate: 0,
+          interval: filteredTimeline.length > 150 ? 29 : filteredTimeline.length > 45 ? 6 : 1,
+          showMinLabel: true,
+          showMaxLabel: true,
+          formatter: (val: string) => {
+            if (!val || val.length < 10) return val;
+            const mNames = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const m = parseInt(val.slice(5, 7), 10);
+            const d = parseInt(val.slice(8, 10), 10);
+            return `${d} ${mNames[m] || val.slice(5, 7)}`;
+          },
+        },
       },
       yAxis: {
         type: 'value',
@@ -238,7 +252,7 @@ export const TimelineWorkspace: React.FC<TimelineWorkspaceProps> = ({
   return (
     <div className="space-y-6">
       {/* TOOLBAR CONTROLS (Clean, no duplicate Filter buttons) */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 sm:p-4 shadow-2xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 sm:p-4 shadow-sm space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* View Mode: 5 Moda vs Total Multimoda */}
           <div className="flex items-center rounded-xl p-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
@@ -246,7 +260,7 @@ export const TimelineWorkspace: React.FC<TimelineWorkspaceProps> = ({
               onClick={() => setChartViewMode('modes')}
               className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
                 chartViewMode === 'modes'
-                  ? 'bg-sky-600 text-white shadow-xs font-bold'
+                  ? 'bg-sky-600 text-white shadow-sm font-bold'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -256,7 +270,7 @@ export const TimelineWorkspace: React.FC<TimelineWorkspaceProps> = ({
               onClick={() => setChartViewMode('total')}
               className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
                 chartViewMode === 'total'
-                  ? 'bg-sky-600 text-white shadow-xs font-bold'
+                  ? 'bg-sky-600 text-white shadow-sm font-bold'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -311,7 +325,7 @@ export const TimelineWorkspace: React.FC<TimelineWorkspaceProps> = ({
       </div>
 
       {/* 1. KRONOLOGI HARIAN CHART */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h3 className="font-bold text-slate-900 dark:text-white text-base">
@@ -331,7 +345,7 @@ export const TimelineWorkspace: React.FC<TimelineWorkspaceProps> = ({
       </div>
 
       {/* 2. TREN & PERTUMBUHAN PROVINSI WORKSPACE (V1 1:1 Parity) */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
@@ -410,7 +424,7 @@ export const TimelineWorkspace: React.FC<TimelineWorkspaceProps> = ({
       </div>
 
       {/* 3. TABEL RINGKASAN AKUMULASI BULANAN PER MODA (Jan – Okt 2026 • 1:1 Paritas V1) */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div>
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">

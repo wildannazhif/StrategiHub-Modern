@@ -187,7 +187,7 @@ export const MatrixWorkspace: React.FC<MatrixWorkspaceProps> = ({ meta, monthly,
   return (
     <div className="space-y-6">
       {/* HEADER */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
@@ -208,20 +208,20 @@ export const MatrixWorkspace: React.FC<MatrixWorkspaceProps> = ({ meta, monthly,
         </div>
       </div>
 
-      {/* MATRIX TABLE CONTAINER (min-w-[1020px] and px-4 padding on all columns to guarantee ZERO overlap) */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-5 shadow-2xs">
+      {/* MATRIX TABLE CONTAINER (Fits comfortably inside 1440px desktop with sidebar open) */}
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-4 shadow-sm">
         <div className="overflow-x-auto w-full">
-          <table className="w-full min-w-[1040px] text-xs text-left border-collapse">
+          <table className="w-full min-w-[860px] text-xs text-left border-collapse">
             <thead>
-              <tr className="border-b-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                <th className="py-3 px-4 font-bold min-w-[280px]">Indikator Kinerja Operasional</th>
-                <th className="py-3 px-3 font-semibold text-center min-w-[80px]">Satuan</th>
-                <th className="py-3 px-4 font-semibold text-right min-w-[125px]">✈ Udara</th>
-                <th className="py-3 px-4 font-semibold text-right min-w-[125px]">🚆 Kereta Api</th>
-                <th className="py-3 px-4 font-semibold text-right min-w-[125px]">🚌 Jalan (Bus)</th>
-                <th className="py-3 px-4 font-semibold text-right min-w-[125px]">⛴ ASDP Feri</th>
-                <th className="py-3 px-4 font-semibold text-right min-w-[125px]">🚢 Laut</th>
-                <th className="py-3 px-5 font-bold text-right min-w-[155px] bg-slate-100/90 dark:bg-slate-800/90 text-slate-900 dark:text-white border-l-2 border-slate-200 dark:border-slate-700">
+              <tr className="border-b-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                <th className="py-2.5 px-3 font-bold min-w-[215px]">Indikator Kinerja</th>
+                <th className="py-2.5 px-2 font-semibold text-center min-w-[60px]">Satuan</th>
+                <th className="py-2.5 px-2.5 font-semibold text-right min-w-[92px]">✈ Udara</th>
+                <th className="py-2.5 px-2.5 font-semibold text-right min-w-[92px]">🚆 Kereta</th>
+                <th className="py-2.5 px-2.5 font-semibold text-right min-w-[92px]">🚌 Bus</th>
+                <th className="py-2.5 px-2.5 font-semibold text-right min-w-[92px]">⛴ ASDP</th>
+                <th className="py-2.5 px-2.5 font-semibold text-right min-w-[92px]">🚢 Laut</th>
+                <th className="py-2.5 px-3 font-bold text-right min-w-[115px] bg-slate-100/90 dark:bg-slate-800/90 text-slate-900 dark:text-white border-l-2 border-slate-200 dark:border-slate-700">
                   Total Nasional
                 </th>
               </tr>
@@ -240,29 +240,29 @@ export const MatrixWorkspace: React.FC<MatrixWorkspaceProps> = ({ meta, monthly,
                       : ''
                   }`}
                 >
-                  <td className="py-3 px-4 font-sans font-medium text-slate-800 dark:text-slate-200">
+                  <td className="py-2.5 px-3 font-sans font-medium text-slate-800 dark:text-slate-200">
                     <div className="font-semibold text-slate-900 dark:text-white">{ind.name}</div>
                     <div className="text-[10px] font-mono text-slate-400 mt-0.5">{ind.formula}</div>
                   </td>
-                  <td className="py-3 px-3 text-center font-sans text-slate-500 text-[11px] whitespace-nowrap">
+                  <td className="py-2.5 px-2 text-center font-sans text-slate-500 text-[11px] whitespace-nowrap">
                     {ind.unit}
                   </td>
-                  <td className="py-3 px-4 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                  <td className="py-2.5 px-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
                     {ind.getValue('UDARA')}
                   </td>
-                  <td className="py-3 px-4 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                  <td className="py-2.5 px-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
                     {ind.getValue('KA')}
                   </td>
-                  <td className="py-3 px-4 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                  <td className="py-2.5 px-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
                     {ind.getValue('BUS')}
                   </td>
-                  <td className="py-3 px-4 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                  <td className="py-2.5 px-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
                     {ind.getValue('ASDP')}
                   </td>
-                  <td className="py-3 px-4 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                  <td className="py-2.5 px-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
                     {ind.getValue('LAUT')}
                   </td>
-                  <td className="py-3 px-5 text-right whitespace-nowrap font-bold text-slate-900 dark:text-white bg-slate-50/80 dark:bg-slate-800/70 border-l-2 border-slate-200 dark:border-slate-700">
+                  <td className="py-2.5 px-3 text-right whitespace-nowrap font-bold text-slate-900 dark:text-white bg-slate-50/80 dark:bg-slate-800/70 border-l-2 border-slate-200 dark:border-slate-700">
                     {ind.getTotal()}
                   </td>
                 </tr>

@@ -626,7 +626,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
   return (
     <div className="space-y-6">
       {/* 1. HEADER & CONTROLS TOOLBAR */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
@@ -662,7 +662,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
                 onClick={() => setShowHeatmap(!showHeatmap)}
                 className={`px-2.5 py-1 rounded-md font-semibold flex items-center gap-1 transition-colors ${
                   showHeatmap
-                    ? 'bg-orange-600 text-white shadow-2xs'
+                    ? 'bg-orange-600 text-white shadow-sm'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -673,7 +673,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
                 onClick={() => setShowNodes(!showNodes)}
                 className={`px-2.5 py-1 rounded-md font-semibold flex items-center gap-1 transition-colors ${
                   showNodes
-                    ? 'bg-sky-700 text-white shadow-2xs'
+                    ? 'bg-sky-700 text-white shadow-sm'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -689,7 +689,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
                   onClick={() => setHeatmapIndicator('volume')}
                   className={`px-2.5 py-1 rounded-md font-semibold flex items-center gap-1 transition-colors ${
                     heatmapIndicator === 'volume'
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs'
+                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                   }`}
                   title="Heatmap berdasarkan volume total"
@@ -700,7 +700,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
                   onClick={() => setHeatmapIndicator('per_capita')}
                   className={`px-2.5 py-1 rounded-md font-semibold flex items-center gap-1 transition-colors ${
                     heatmapIndicator === 'per_capita'
-                      ? 'bg-indigo-600 text-white shadow-2xs'
+                      ? 'bg-indigo-600 text-white shadow-sm'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                   }`}
                   title="Heatmap rasio penumpang berangkat terhadap jumlah penduduk provinsi (BPS)"
@@ -746,65 +746,55 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
 
       {/* 2. MAP & NODE INSPECTOR */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-        {/* LEAFLET CANVAS (Isolated stacking context so Leaflet controls never bleed through sidebar) */}
-        <div className="lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-2xs relative isolate z-0">
-          <div ref={mapContainerRef} className={isDarkMode ? 'sh-dark-map' : ''} style={{ height: '580px', width: '100%' }} />
+        {/* LEAFLET CANVAS + HORIZONTAL LEGEND BAR BELOW (Never covers Sumatra/Malaka Strait) */}
+        <div className="lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm flex flex-col isolate z-0">
+          <div ref={mapContainerRef} className={isDarkMode ? 'sh-dark-map' : ''} style={{ height: '540px', width: '100%' }} />
 
-          {/* V1 EXACT INTERACTIVE MAP LEGEND (HEATMAP BAR + SIMPUL MODA FILTER CLICKS) */}
-          <div
-            onPointerDown={(e) => e.stopPropagation()}
-            onClick={(e) => e.stopPropagation()}
-            className="absolute bottom-3 left-3 z-[500] bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-[11px] shadow-lg space-y-2.5 w-64 max-w-[270px] max-h-[530px] overflow-y-auto"
-          >
-            {/* Heatmap Gradient Bar (Always visible) */}
-            <div>
-              <div className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 mb-1 text-[11px]">
-                <span className="w-2.5 h-2.5 rounded-sm bg-gradient-to-r from-sky-400 via-emerald-400 to-rose-500" />
-                <span>
-                  {heatmapIndicator === 'per_capita' ? 'Heatmap per Kapita:' : 'Heatmap Wilayah:'}
+          {/* COMPACT LEGEND & MODA FILTER BAR BELOW MAP */}
+          <div className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/95 px-4 py-3 grid grid-cols-1 md:grid-cols-12 gap-4 items-center text-[11px]">
+            {/* Heatmap Gradient Bar */}
+            <div className="md:col-span-4 space-y-1">
+              <div className="font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-sm bg-gradient-to-r from-sky-400 via-emerald-400 to-rose-500" />
+                  <span>{heatmapIndicator === 'per_capita' ? 'Heatmap per Kapita' : 'Heatmap Wilayah'}</span>
+                </span>
+                <span className="text-[10px] font-normal text-slate-500 dark:text-slate-400">
+                  {heatmapIndicator === 'per_capita'
+                    ? `${selectedMetric === 'pnp' ? 'Pnp' : 'Trip'} / Jiwa`
+                    : 'Rendah ➔ Puncak'}
                 </span>
               </div>
-              <div className="space-y-1 text-[10px]">
-                <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-                  <span>
-                    {heatmapIndicator === 'per_capita'
-                      ? `${selectedMetric === 'pnp' ? 'Pnp' : 'Trip'} / Penduduk`
-                      : 'Intensitas vs Puncak:'}
-                  </span>
-                  <span className="font-semibold text-slate-700 dark:text-slate-300">Rendah ➔ Puncak</span>
-                </div>
-                <div className="h-2 w-full rounded-sm bg-gradient-to-r from-sky-400 via-cyan-400 via-emerald-400 via-amber-400 to-rose-600" />
-                <div className="flex justify-between text-[9px] text-slate-400 font-mono">
-                  {heatmapIndicator === 'per_capita' && maxProvRatio > 0 ? (
-                    <>
-                      <span>&lt;{formatDecimal(maxProvRatio * 0.05, 2)}</span>
-                      <span>{formatDecimal(maxProvRatio * 0.15, 2)}</span>
-                      <span>{formatDecimal(maxProvRatio * 0.35, 2)}</span>
-                      <span>{formatDecimal(maxProvRatio * 0.65, 2)}+</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>&lt;5%</span>
-                      <span>15%</span>
-                      <span>35%</span>
-                      <span>65%+</span>
-                    </>
-                  )}
-                </div>
+              <div className="h-2 w-full rounded-sm bg-gradient-to-r from-sky-400 via-cyan-400 via-emerald-400 via-amber-400 to-rose-600" />
+              <div className="flex justify-between text-[9px] text-slate-500 dark:text-slate-400 font-mono">
+                {heatmapIndicator === 'per_capita' && maxProvRatio > 0 ? (
+                  <>
+                    <span>&lt;{formatDecimal(maxProvRatio * 0.05, 2)}</span>
+                    <span>{formatDecimal(maxProvRatio * 0.15, 2)}</span>
+                    <span>{formatDecimal(maxProvRatio * 0.35, 2)}</span>
+                    <span>{formatDecimal(maxProvRatio * 0.65, 2)}+</span>
+                  </>
+                ) : (
+                  <>
+                    <span>&lt;5%</span>
+                    <span>15%</span>
+                    <span>35%</span>
+                    <span>65%+</span>
+                  </>
+                )}
               </div>
             </div>
 
             {/* Simpul per Moda Legend & Interactive Filter */}
-            <div className="border-t border-slate-200 dark:border-slate-800 pt-2">
-              <div className="flex items-center justify-between mb-1.5">
-                <div className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 text-[11px]">
+            <div className="md:col-span-8 md:border-l md:border-slate-200 dark:md:border-slate-800 md:pl-4 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span>Filter Moda Simpul:</span>
-                </div>
+                  <span>Filter Moda Simpul ({formatNumber(validCoordsNodes.length)} titik)</span>
+                </span>
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
+                  onClick={() => {
                     if (selectedModas.length === 5) {
                       setSelectedModas([]);
                     } else {
@@ -812,13 +802,12 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
                     }
                   }}
                   className="text-[10px] font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
-                  title={selectedModas.length === 5 ? 'Nonaktifkan Semua' : 'Aktifkan Semua'}
                 >
-                  {selectedModas.length === 5 ? 'Nonaktifkan' : 'Semua'}
+                  {selectedModas.length === 5 ? 'Nonaktifkan Semua' : 'Tampilkan Semua'}
                 </button>
               </div>
 
-              <div className="space-y-1 text-[10px]">
+              <div className="flex flex-wrap gap-1.5 text-[10px]">
                 {(['UDARA', 'KA', 'BUS', 'ASDP', 'LAUT'] as const).map((m) => {
                   const isActive = selectedModas.includes(m);
                   const count = validCoordsNodes.filter((n) => (n.m || n.moda) === m).length;
@@ -826,49 +815,30 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
                     <button
                       key={m}
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        toggleModa(m);
-                      }}
-                      className={`w-full flex items-center justify-between gap-1.5 px-2 py-1 rounded transition-all text-left ${
+                      onClick={() => toggleModa(m)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border transition-all ${
                         isActive
-                          ? 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700'
-                          : 'opacity-40 hover:opacity-75 text-slate-400 dark:text-slate-500 hover:bg-slate-100/50 dark:hover:bg-slate-800/50'
+                          ? 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 shadow-sm'
+                          : 'opacity-45 bg-slate-100 dark:bg-slate-900 border-transparent text-slate-400 dark:text-slate-500 line-through'
                       }`}
-                      title={`${isActive ? 'Klik untuk nonaktifkan' : 'Klik untuk aktifkan'} ${MODA_DISPLAY_NAME[m]}`}
                     >
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        {(MODA_CUSTOM_ICONS as any)[m] ? (
-                          <Image
-                            src={(MODA_CUSTOM_ICONS as any)[m]}
-                            alt={m}
-                            width={14}
-                            height={14}
-                            unoptimized
-                            className={`w-3.5 h-3.5 rounded shrink-0 shadow-2xs transition-all ${
-                              !isActive ? 'grayscale' : ''
-                            }`}
-                          />
-                        ) : (
-                          <span
-                            className="w-2.5 h-2.5 rounded-full shrink-0 border border-white dark:border-slate-800"
-                            style={{ backgroundColor: (COLOR as any)[m] }}
-                          />
-                        )}
-                        <span className={`text-[10px] font-medium truncate ${!isActive ? 'line-through' : ''}`}>
-                          {MODA_DISPLAY_NAME[m]}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-1.5 shrink-0 font-mono text-[9px]">
-                        <span className="text-slate-500 dark:text-slate-400">({count})</span>
+                      {(MODA_CUSTOM_ICONS as any)[m] ? (
+                        <Image
+                          src={(MODA_CUSTOM_ICONS as any)[m]}
+                          alt={m}
+                          width={13}
+                          height={13}
+                          unoptimized
+                          className={`w-3.5 h-3.5 rounded shrink-0 ${!isActive ? 'grayscale' : ''}`}
+                        />
+                      ) : (
                         <span
-                          className={`w-4 text-center font-bold text-[10px] ${
-                            isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'
-                          }`}
-                        >
-                          {isActive ? '✓' : '✕'}
-                        </span>
-                      </div>
+                          className="w-2.5 h-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: (COLOR as any)[m] }}
+                        />
+                      )}
+                      <span className="font-semibold">{MODA_DISPLAY_NAME[m]}</span>
+                      <span className="font-mono text-slate-500 dark:text-slate-400">({count})</span>
                     </button>
                   );
                 })}
@@ -878,7 +848,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
         </div>
 
         {/* NODE INSPECTOR SIDEBAR */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
               <Info className="w-4 h-4 text-sky-600" />
@@ -908,7 +878,7 @@ export const SpatialMapWorkspace: React.FC<SpatialMapWorkspaceProps> = ({
                           width={16}
                           height={16}
                           unoptimized
-                          className="w-4 h-4 rounded shrink-0 shadow-2xs"
+                          className="w-4 h-4 rounded shrink-0 shadow-sm"
                         />
                       ) : (
                         <span

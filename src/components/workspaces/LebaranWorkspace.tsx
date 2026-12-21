@@ -67,7 +67,6 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
   const bannerStats = metricsSummary?.[comboKey];
   const balikDay = useMemo(() => lebaranDaily.find((d) => d.date === '2026-03-24') || lebaranDaily[0], [lebaranDaily]);
   const peakBalikVal = bannerStats?.peak_val ?? getLebaranTotal(balikDay);
-  const peakBalikSurge = bannerStats?.peak_surge_pct ?? 103.2;
 
   // 17-day line chart
   const lebaranLineChartOption = useMemo(() => {
@@ -243,8 +242,6 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
     return { modesRows: rows, totalRow };
   }, [dynamicSurgeData]);
 
-  const effectivePeakBalikSurge = sortedHeatmapRows.totalRow?.surgeBalik1 ?? peakBalikSurge;
-
   return (
     <div className="space-y-6">
       {/* HEADER BANNER */}
@@ -264,7 +261,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
             </p>
           </div>
           <div className="text-xs font-mono text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/80 px-3 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900 whitespace-nowrap">
-            Rekor Arus Balik: {formatNumber(peakBalikVal)} {isPnp ? 'Pnp' : 'Armada'} ({formatPercent(effectivePeakBalikSurge, 1)} vs Median)
+            Posko 17H • Puncak Balik H+3: <strong>{formatNumber(peakBalikVal)}</strong> {isPnp ? 'pnp' : 'trip'}
           </div>
         </div>
 
@@ -282,7 +279,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
                   onClick={() => setSelectedDayIdx(idx)}
                   className={`flex-1 py-1.5 px-1 rounded text-center transition-all border ${
                     isSelected
-                      ? 'bg-rose-600 text-white font-bold border-rose-700 shadow-xs'
+                      ? 'bg-rose-600 text-white font-bold border-rose-700 shadow-sm'
                       : isPeak
                       ? 'bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-800 font-semibold'
                       : isHariH
@@ -301,7 +298,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
 
       {/* SELECTED DAY DETAIL CARD (Dynamic to active Filter) */}
       {selectedDay && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded text-xs font-bold font-mono bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
@@ -351,7 +348,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
       {/* 2-COLUMN ROW: LINE CHART (LEFT) + SURGE HEATMAP PANEL (RIGHT) (Exact V1 Parity) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* LEFT COLUMN (lg:col-span-6): DINAMIKA HARIAN 5 MODA ANGKUTAN LEBARAN 2026 */}
-        <div className="lg:col-span-6 min-w-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+        <div className="lg:col-span-6 min-w-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
               <div>
@@ -369,7 +366,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
                   onClick={() => setChartMode('modes')}
                   className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                     chartMode === 'modes'
-                      ? 'bg-rose-600 text-white shadow-2xs font-semibold'
+                      ? 'bg-rose-600 text-white shadow-sm font-semibold'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                   }`}
                 >
@@ -379,7 +376,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
                   onClick={() => setChartMode('total')}
                   className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                     chartMode === 'total'
-                      ? 'bg-rose-600 text-white shadow-2xs font-semibold'
+                      ? 'bg-rose-600 text-white shadow-sm font-semibold'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                   }`}
                 >
@@ -399,7 +396,7 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
         </div>
 
         {/* RIGHT COLUMN (lg:col-span-6): PERSENTASE LONJAKAN (%) TERHADAP BASELINE NORMAL (MEDIAN 1 JAN - 12 MAR 2026) */}
-        <section className="lg:col-span-6 min-w-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+        <section className="lg:col-span-6 min-w-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col justify-between">
           <div>
             <div className="pb-2.5 border-b border-slate-100 dark:border-slate-800">
               <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-tight">
@@ -501,18 +498,18 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
         </section>
       </div>
 
-      {/* FULL-WIDTH DENSE SURGE DATA TABLE (Exact V1 Parity) */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs">
+      {/* FULL-WIDTH DENSE SURGE DATA TABLE */}
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
             <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-tight">
-              Tabel Komparasi Angka Lonjakan Puncak Lebaran
+              Rincian Volume Harian Puncak vs Median Pra-Lebaran
             </h4>
             <p className="text-xs text-slate-500 mt-0.5">
-              Perbandingan baseline harian normal (Median 1 Jan – 12 Mar 2026) dengan volume puncak arus mudik dan arus balik — {isPnp ? 'Penumpang' : 'Armada'} ({selectedDirection === 'brg' ? 'Keberangkatan' : selectedDirection === 'dat' ? 'Kedatangan' : 'Dua Arah'})
+              Volume riil ({isPnp ? 'Penumpang' : 'Armada'} • {selectedDirection === 'brg' ? 'Keberangkatan' : selectedDirection === 'dat' ? 'Kedatangan' : 'Dua Arah'}) dibandingkan median 1 Jan – 12 Mar 2026 (selisih absolut &amp; puncak). Persentase lonjakan (%) tercantum di Heatmap atas.
             </p>
           </div>
-          <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+          <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 whitespace-nowrap">
             Unit: {isPnp ? 'Penumpang' : 'Trip Armada'}
           </span>
         </div>
@@ -520,20 +517,20 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
         <div className="overflow-x-auto mt-3">
           <table className="w-full text-xs text-left">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                <th className="py-2.5 px-3 font-semibold">Moda Transportasi</th>
-                <th className="py-2.5 px-3 text-right font-semibold">Baseline Normal (Median 1 Jan – 12 Mar)</th>
-                <th className="py-2.5 px-3 text-right font-semibold text-purple-700 dark:text-purple-400">Puncak Mudik (18 Mar / H-3)</th>
-                <th className="py-2.5 px-3 text-right font-semibold text-purple-700 dark:text-purple-400">Lonjakan (%)</th>
-                <th className="py-2.5 px-3 text-right font-semibold text-rose-700 dark:text-rose-400">Puncak Balik 1 (24 Mar / H+3)</th>
-                <th className="py-2.5 px-3 text-right font-semibold text-rose-700 dark:text-rose-400">Lonjakan (%)</th>
-                <th className="py-2.5 px-3 text-right font-semibold">Puncak Balik 2 (29 Mar / H+8)</th>
-                <th className="py-2.5 px-3 text-right font-semibold">Lonjakan (%)</th>
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 whitespace-nowrap">
+                <th className="py-2.5 px-3 font-semibold">Moda</th>
+                <th className="py-2.5 px-3 text-right font-semibold">Median Normal</th>
+                <th className="py-2.5 px-3 text-right font-semibold text-purple-700 dark:text-purple-400">Mudik (18 Mar)</th>
+                <th className="py-2.5 px-3 text-right font-semibold text-rose-700 dark:text-rose-400">Balik 1 (24 Mar)</th>
+                <th className="py-2.5 px-3 text-right font-semibold">Balik 2 (29 Mar)</th>
+                <th className="py-2.5 px-3 text-right font-semibold text-emerald-700 dark:text-emerald-400">Selisih Puncak vs Normal</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
               {dynamicSurgeData.map((item) => {
                 const isTotal = item.modaKey === 'TOTAL';
+                const maxPeak = Math.max(item.mudikVal, item.balik1Val, item.balik2Val);
+                const maxDelta = maxPeak - item.baseline;
                 return (
                   <tr
                     key={item.modaKey}
@@ -541,29 +538,23 @@ export const LebaranWorkspace: React.FC<LebaranWorkspaceProps> = ({
                       isTotal ? 'font-bold bg-slate-50/70 dark:bg-slate-800/60' : ''
                     }`}
                   >
-                    <td className="py-2.5 px-3 font-sans font-semibold text-slate-800 dark:text-slate-200">
+                    <td className="py-2.5 px-3 font-sans font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">
                       {MODA_DISPLAY_NAME[item.modaKey] || item.modaKey}
                     </td>
-                    <td className="py-2.5 px-3 text-right text-slate-600 dark:text-slate-400">
+                    <td className="py-2.5 px-3 text-right text-slate-600 dark:text-slate-400 whitespace-nowrap">
                       {formatNumber(item.baseline)}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-bold text-purple-700 dark:text-purple-400">
+                    <td className="py-2.5 px-3 text-right font-bold text-purple-700 dark:text-purple-400 whitespace-nowrap">
                       {formatNumber(item.mudikVal)}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-bold text-purple-700 dark:text-purple-400">
-                      {formatPercent(item.surgeMudik, 1)}
-                    </td>
-                    <td className="py-2.5 px-3 text-right font-bold text-rose-700 dark:text-rose-400">
+                    <td className="py-2.5 px-3 text-right font-bold text-rose-700 dark:text-rose-400 whitespace-nowrap">
                       {formatNumber(item.balik1Val)}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-bold text-rose-700 dark:text-rose-400">
-                      {formatPercent(item.surgeBalik1, 1)}
-                    </td>
-                    <td className="py-2.5 px-3 text-right text-slate-600 dark:text-slate-400">
+                    <td className="py-2.5 px-3 text-right text-slate-600 dark:text-slate-400 whitespace-nowrap">
                       {formatNumber(item.balik2Val)}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-bold text-slate-700 dark:text-slate-300">
-                      {formatPercent(item.surgeBalik2, 1)}
+                    <td className="py-2.5 px-3 text-right font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                      {maxDelta >= 0 ? `+${formatNumber(maxDelta)}` : formatNumber(maxDelta)}
                     </td>
                   </tr>
                 );

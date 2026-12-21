@@ -54,7 +54,7 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({ simpulLi
   return (
     <div className="space-y-6">
       {/* HEADER */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
@@ -64,7 +64,7 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({ simpulLi
               </h3>
             </div>
             <p className="text-xs text-slate-500 mt-1">
-              Menghitung rekomendasi penambahan armada angkutan agar rasio beban hari puncak setara dengan hari normal (Total: <strong>1.010 Simpul</strong>).
+              Menghitung rekomendasi penambahan armada angkutan agar rasio beban hari puncak setara dengan hari normal (Total: <strong>{formatNumber(simpulList.length)} Simpul</strong>).
             </p>
           </div>
         </div>
@@ -135,12 +135,12 @@ export const SimulatorWorkspace: React.FC<SimulatorWorkspaceProps> = ({ simpulLi
       </div>
 
       {/* TABLE (Cleaned: No Kapal Feri / Pelni text & No Rekomendasi Aksi Lapangan column) */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
         <div className="flex items-center justify-between text-xs text-slate-500">
           <span>
             {filteredList.length === 0
               ? 'Menampilkan 0 – 0 dari 0 simpul'
-              : `Menampilkan ${(currentPage - 1) * pageSize + 1} – ${Math.min(currentPage * pageSize, filteredList.length)} dari ${filteredList.length} simpul`}
+              : `Menampilkan ${formatNumber((currentPage - 1) * pageSize + 1)} – ${formatNumber(Math.min(currentPage * pageSize, filteredList.length))} dari ${formatNumber(filteredList.length)} simpul`}
           </span>
           <div className="flex items-center gap-2">
             <button

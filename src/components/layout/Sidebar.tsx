@@ -94,7 +94,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onSelectTab, isOpen
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 top-14 bg-slate-950/70 backdrop-blur-xs z-[1150] lg:hidden transition-opacity"
+          className="fixed inset-0 top-14 bg-slate-950/70 backdrop-blur-sm z-[1150] lg:hidden transition-opacity"
           aria-hidden="true"
         />
       )}
@@ -119,11 +119,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onSelectTab, isOpen
                   const isActive = activeTab === item.id;
                   return (
                     <button
+                      type="button"
                       key={item.id}
+                      tabIndex={isOpen ? 0 : -1}
                       onClick={() => onSelectTab(item.id)}
                       className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-all ${
                         isActive
-                          ? 'bg-sky-50 text-sky-900 dark:bg-sky-950/70 dark:text-sky-200 font-semibold shadow-xs border border-sky-100 dark:border-sky-900'
+                          ? 'bg-sky-50 text-sky-900 dark:bg-sky-950/70 dark:text-sky-200 font-semibold shadow-sm border border-sky-100 dark:border-sky-900'
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60'
                       }`}
                     >
@@ -135,7 +137,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onSelectTab, isOpen
                       </div>
                       {item.badge && (
                         <span
-                          className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-semibold ${
+                          className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-semibold ${
                             isActive
                               ? 'bg-sky-200/80 text-sky-900 dark:bg-sky-900 dark:text-sky-200'
                               : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'

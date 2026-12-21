@@ -370,14 +370,14 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
           },
           markLine: {
             symbol: 'none',
-            label: { formatter: 'Mulai Proyeksi', color: labelColor, fontSize: 9 },
+            label: { formatter: 'Mulai Proyeksi', color: labelColor, fontSize: 9, position: 'insideStartTop' },
             lineStyle: { color: '#a855f7', type: 'dashed' },
             data: [{ xAxis: forecastData.meta.forecast_start }],
           },
           markArea: {
             silent: true,
             itemStyle: { color: isDarkMode ? 'rgba(245,158,11,0.08)' : 'rgba(245,158,11,0.10)' },
-            label: { color: '#d97706', fontSize: 9, formatter: 'Posko Nataru 21H' },
+            label: { color: '#d97706', fontSize: 9, position: 'insideTop', formatter: 'Posko Nataru 21H' },
             data: [[{ xAxis: forecastData.meta.nataru_start }, { xAxis: forecastData.meta.nataru_end }]],
           },
         },
@@ -476,7 +476,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
 
   return (
     <div className="space-y-6">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
             <div className="flex items-center gap-2">
@@ -497,7 +497,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
               <select
                 value={selectedGateId}
                 onChange={(event) => setSelectedGateId(event.target.value)}
-                className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-violet-500 shadow-2xs"
+                className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-violet-500 shadow-sm"
               >
                 <option value="ALL">{directionFilter === 'KELUAR' ? 'Total 4 Gerbang Keluar' : directionFilter === 'MASUK' ? 'Total 4 Gerbang Masuk' : 'Semua Gerbang (Total 8 GT)'}</option>
                 {filteredGates.map((gate) => (
@@ -516,7 +516,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
                   key={option.id}
                   onClick={() => handleDirectionChange(option.id as DirectionFilter)}
                   className={`px-2.5 py-1 rounded-md font-medium border ${directionFilter === option.id
-                    ? 'bg-violet-600 text-white border-violet-600 font-semibold shadow-2xs'
+                    ? 'bg-violet-600 text-white border-violet-600 font-semibold shadow-sm'
                     : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800'}`}
                 >
                   {option.label}
@@ -538,7 +538,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
                 key={option.id}
                 onClick={() => setHorizonView(option.id as HorizonView)}
                 className={`px-3 py-1.5 rounded-md transition-colors ${horizonView === option.id
-                  ? 'bg-violet-600 text-white shadow-2xs font-semibold'
+                  ? 'bg-violet-600 text-white shadow-sm font-semibold'
                   : 'text-violet-800 dark:text-violet-300 hover:text-violet-950 dark:hover:text-white'}`}
               >
                 {option.label}
@@ -550,7 +550,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
         <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-slate-500">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-sky-500" />
-            <strong className="text-slate-700 dark:text-slate-300 font-sans">Model aktif: Ensemble Gabungan (LightGBM Global + Hybrid Ensemble)</strong> • Backtest MAPE 7,80% • Data latih 1 Des 2024 – 15 Nov 2026 (715H/GT • 5.720 observasi)
+            <strong className="text-slate-700 dark:text-slate-300 font-sans">Data Latih:</strong> 1 Des 2024 – 15 Nov 2026 (715H/GT • 5.720 observasi)
           </span>
           <span className="text-slate-300 dark:text-slate-700 hidden md:inline">•</span>
           <span className="flex items-center gap-1.5">
@@ -566,47 +566,47 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1">
             <span>Total Proyeksi 52 Hari</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300">{scopeLabel}</span>
+            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 whitespace-nowrap shrink-0">{scopeLabel}</span>
           </div>
           <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">{formatNumber(kpis.totalForecast)}</div>
           <div className="text-[11px] text-slate-500 mt-1">Rerata <strong className="text-slate-800 dark:text-slate-200">{formatNumber(kpis.average)}</strong> kendaraan/hari</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-            <span>Proyeksi Posko Nataru 21 Hari</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">17 Des – 6 Jan</span>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1">
+            <span>Proyeksi Posko 21 Hari</span>
+            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 whitespace-nowrap shrink-0">17 Des – 6 Jan</span>
           </div>
           <div className="text-2xl font-black font-mono tracking-tight text-amber-700 dark:text-amber-400 mt-1">{formatNumber(kpis.nataruTotal)}</div>
-          <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
+          <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between gap-2">
             <span>Rerata {formatNumber(kpis.nataruAverage)}/hari</span>
-            <span className={kpis.nataruYoy >= 0 ? 'font-bold text-emerald-600' : 'font-bold text-rose-600'}>{formatPercent(kpis.nataruYoy)} vs 2025</span>
+            <span className={`${kpis.nataruYoy >= 0 ? 'font-bold text-emerald-600' : 'font-bold text-rose-600'} whitespace-nowrap`}>{formatPercent(kpis.nataruYoy)} vs 2025</span>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1">
             <span>Puncak Volume Proyeksi</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300">Siaga Operasi</span>
+            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 whitespace-nowrap shrink-0">Siaga Operasi</span>
           </div>
           <div className="text-2xl font-black font-mono tracking-tight text-rose-600 dark:text-rose-400 mt-1">{formatNumber(kpis.peak?.value)}</div>
           <div className="text-[11px] text-slate-500 mt-1">{kpis.peak ? `${kpis.peak.day}, ${formatDateIndo(kpis.peak.date)}` : '-'}</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1">
             <span>Kualitas Data Sensor</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Audit {formatNumber(audit.totalDays)} baris</span>
+            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0">Audit {formatNumber(audit.totalDays)} baris</span>
           </div>
           <div className="text-2xl font-black font-mono tracking-tight text-emerald-700 dark:text-emerald-400 mt-1">{formatDecimal(audit.originalPct, 2)}%</div>
           <div className="text-[11px] text-slate-500 mt-1">{formatNumber(audit.originalValid)} data asli sensor • {formatNumber(audit.localImputation + audit.monthlyImputation)} imputasi</div>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100 dark:border-slate-800">
           <div>
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">Kurva Volume Harian & Proyeksi Gerbang Tol 2027 ({scopeLabel})</h4>
@@ -617,7 +617,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
         <div className="pt-2"><EChartWrapper options={timeSeriesOptions} style={{ height: '420px', width: '100%' }} /></div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100 dark:border-slate-800">
           <div>
             <div className="flex items-center gap-2">
@@ -637,26 +637,26 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
         </div>
         {!isComparisonMinimized && (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-              <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 font-mono text-xs">
-                <span className="text-slate-400 font-sans text-[11px] block">Realisasi Nataru 2024/2025:</span>
-                <div className="font-bold text-slate-600 dark:text-slate-300 text-sm mt-0.5">{formatNumber(nataruComparison.reduce((sum, point) => sum + point.actual_2024, 0))}</div>
-              </div>
-              <div className="p-2.5 rounded-lg bg-sky-50/70 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900 font-mono text-xs">
-                <span className="text-sky-700 dark:text-sky-400 font-sans text-[11px] block font-semibold">Realisasi Nataru 2025/2026:</span>
-                <div className="font-bold text-sky-800 dark:text-sky-300 text-sm mt-0.5">{formatNumber(kpis.actual2025)}</div>
-              </div>
-              <div className="p-2.5 rounded-lg bg-violet-50/70 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900 font-mono text-xs">
-                <span className="text-violet-700 dark:text-violet-400 font-sans text-[11px] block font-semibold">Proyeksi Nataru 2026/2027:</span>
-                <div className="font-bold text-violet-800 dark:text-violet-300 text-sm mt-0.5">{formatNumber(kpis.nataruTotal)}</div>
-              </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-xs font-mono">
+              <span className="text-slate-600 dark:text-slate-300">
+                <span className="font-sans text-slate-400">Realisasi 2024/25:</span>{' '}
+                <strong>{formatNumber(nataruComparison.reduce((sum, point) => sum + point.actual_2024, 0))}</strong>
+              </span>
+              <span className="text-sky-700 dark:text-sky-300">
+                <span className="font-sans text-sky-600/80 dark:text-sky-400">Realisasi 2025/26:</span>{' '}
+                <strong>{formatNumber(kpis.actual2025)}</strong>
+              </span>
+              <span className="text-violet-700 dark:text-violet-300">
+                <span className="font-sans text-violet-600/80 dark:text-violet-400">Proyeksi 2026/27:</span>{' '}
+                <strong>{formatNumber(kpis.nataruTotal)}</strong> ({formatPercent(kpis.nataruYoy)} YoY)
+              </span>
             </div>
             <div className="pt-2"><EChartWrapper options={nataruBarOptions} style={{ height: '360px', width: '100%' }} /></div>
           </>
         )}
       </div>
 
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
         <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
           <div>
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">Tabel Komparasi {directionFilter === 'ALL' ? 'Delapan Gerbang Tol' : directionFilter === 'KELUAR' ? 'Empat Gerbang Keluar' : 'Empat Gerbang Masuk'}</h4>
@@ -701,7 +701,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
             <Award className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -735,8 +735,8 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
             <span className="text-[10px] text-slate-500 mt-0.5 block">Evaluasi Ensemble Gabungan backtest (RMSE {formatNumber(performance.rmse)})</span>
           </div>
           <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-            <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block">MAE & Tingkat Akurasi ({scopeLabel})</span>
-            <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">{formatNumber(performance.mae)} <span className="text-xs font-normal text-slate-500">kend/hari ({formatDecimal(performance.accuracy, 2)}%)</span></div>
+            <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block">MAE ({scopeLabel})</span>
+            <div className="text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white mt-1">{formatNumber(performance.mae)} <span className="text-xs font-normal text-slate-500">kend/hari</span></div>
             <span className="text-[10px] text-slate-500 mt-0.5 block">{performance.note}</span>
           </div>
         </div>
@@ -776,7 +776,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
         )}
       </div>
 
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100 dark:border-slate-800">
           <div>
             <div className="flex items-center gap-2">
@@ -795,7 +795,7 @@ export const ForecastingTollGateWorkspace: React.FC<ForecastingTollGateWorkspace
                 key={option.id}
                 onClick={() => setTableRange(option.id as TableRange)}
                 className={`px-2.5 py-1 rounded-md font-medium border ${tableRange === option.id
-                  ? 'bg-violet-600 text-white border-violet-600 font-semibold shadow-2xs'
+                  ? 'bg-violet-600 text-white border-violet-600 font-semibold shadow-sm'
                   : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800'}`}
               >
                 {option.label}

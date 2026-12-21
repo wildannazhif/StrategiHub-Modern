@@ -48,14 +48,14 @@ const FormulaBlock: React.FC<FormulaBlockProps> = ({ title, math, explanation, e
   }, [math]);
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <h4 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-indigo-600" />
-          {title}
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-2.5">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <h4 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2 min-w-0">
+          <span className="w-2 h-2 rounded-full bg-indigo-600 shrink-0" />
+          <span>{title}</span>
         </h4>
         {badge && (
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 whitespace-nowrap shrink-0">
             {badge}
           </span>
         )}
@@ -258,7 +258,7 @@ export const GlossaryWorkspace: React.FC = () => {
   return (
     <div ref={rootRef} className="space-y-6">
       {/* 1. HEADER UTAMA */}
-      <div data-glossary-header className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 shadow-2xs space-y-3">
+      <div data-glossary-header className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
             <div className="flex items-center gap-2">
@@ -316,7 +316,7 @@ export const GlossaryWorkspace: React.FC = () => {
               onClick={() => handleSelectSection(sec.id)}
               className={`px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition-colors border ${
                 activeSection === sec.id
-                  ? 'bg-indigo-600 text-white border-indigo-600 font-semibold shadow-2xs'
+                  ? 'bg-indigo-600 text-white border-indigo-600 font-semibold shadow-sm'
                   : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'
               }`}
             >
@@ -423,7 +423,7 @@ export const GlossaryWorkspace: React.FC = () => {
 
             <FormulaBlock
               title="Rentang Pemantauan Posko 17 Hari Lebaran"
-              math="T_{\text{Lebaran}} = \{H-8, H-7, \dots, H-1, \text{Hari-H}, H+1, \dots, H+8\}"
+              math="T_{\text{Lebaran}} = \{H-8, \dots, \text{Hari-H}, \dots, H+8\} \;(17\text{ hari})"
               explanation="Periode evaluasi resmi posko Kemenhub selama 17 hari kalender (13 Maret s.d. 29 Maret 2026). Mencakup fase arus mudik, hari raya, dan fase arus balik."
               example="Puncak Mudik terjadi pada H-3 (18 Mar: 2.258.518 pnp) dan Rekor Arus Balik pada H+3 (24 Mar: 2.415.296 pnp)."
               badge="Posko 17 Hari"
@@ -435,14 +435,14 @@ export const GlossaryWorkspace: React.FC = () => {
       {/* SECTION 4: 12 MODEL PERAMALAN (+LIGHTGBM MODEL TERBAIK) */}
       {(activeSection === 'all' || activeSection === 'sec-forecasting-models') && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between border-l-4 border-indigo-600 pl-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-l-4 border-indigo-600 pl-3">
             <div className="flex items-center gap-2">
               <Cpu className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
               <h3 className="font-bold text-slate-900 dark:text-white text-sm uppercase tracking-wider">
                 4. Dokumentasi Lengkap 12 Model Peramalan Antarmoda
               </h3>
             </div>
-            <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
+            <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 whitespace-nowrap">
               🏆 Model Terbaik: LightGBM Regressor (MAPE 3,29% Nataru • 3,15% Lebaran)
             </span>
           </div>
@@ -562,19 +562,19 @@ export const GlossaryWorkspace: React.FC = () => {
       {/* SECTION 5: REKAYASA FITUR MACHINE LEARNING (13 FITUR TERSTANDARISASI) */}
       {(activeSection === 'all' || activeSection === 'sec-ml-features' || activeSection === 'sec-forecasting-models') && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between border-l-4 border-indigo-600 pl-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-l-4 border-indigo-600 pl-3">
             <div className="flex items-center gap-2">
               <Layers className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
               <h3 className="font-bold text-slate-900 dark:text-white text-sm uppercase tracking-wider">
                 5. Rekayasa Fitur Machine Learning (13 Fitur Terstandarisasi LightGBM)
               </h3>
             </div>
-            <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
-              100% Direct-Trained 38 Provinsi & 5 Moda (1.035H)
+            <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 whitespace-nowrap">
+              100% Direct-Trained 38 Provinsi &amp; 5 Moda (1.035H)
             </span>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 shadow-2xs space-y-5">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 shadow-sm space-y-5">
             {/* Overview & Key Insights */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
               <div className="p-3.5 rounded-lg bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/80 space-y-1.5">
@@ -800,7 +800,7 @@ export const GlossaryWorkspace: React.FC = () => {
             </span>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 shadow-2xs space-y-5">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 shadow-sm space-y-5">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="p-3 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
                 <div className="text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-bold">Data Asli Sensor</div>
@@ -1021,7 +1021,7 @@ export const GlossaryWorkspace: React.FC = () => {
           </div>
 
           {/* DOKUMENTASI PARTISI NASIONAL VS PROVINSI */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
             <h4 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               Mengapa Rentang Pengujian Train–Test Berbeda Antara Nasional dan Provinsi?
@@ -1114,7 +1114,7 @@ export const GlossaryWorkspace: React.FC = () => {
             </h3>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">
               Rekam Jejak Pembersihan & Audit Kualitas Data (Data Quality Audit)
             </h4>
@@ -1206,7 +1206,7 @@ export const GlossaryWorkspace: React.FC = () => {
             </h3>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
             <p className="text-xs text-slate-500 leading-relaxed">
               Dashboard analitik intelijen transportasi <strong>StrategiHub Analytics</strong> dikembangkan oleh:
             </p>
@@ -1214,7 +1214,7 @@ export const GlossaryWorkspace: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">
+                  <div className="w-9 h-9 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">
                     WN
                   </div>
                   <div>
@@ -1239,7 +1239,7 @@ export const GlossaryWorkspace: React.FC = () => {
 
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">
+                  <div className="w-9 h-9 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">
                     ND
                   </div>
                   <div>

@@ -69,7 +69,7 @@ export const TopHubsWorkspace: React.FC<TopHubsWorkspaceProps> = ({
   return (
     <div className="space-y-6">
       {/* HEADER & FILTERS */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
@@ -89,7 +89,7 @@ export const TopHubsWorkspace: React.FC<TopHubsWorkspaceProps> = ({
               onClick={() => setPeriod('peak')}
               className={`px-3 py-1.5 rounded-md font-semibold transition-colors ${
                 period === 'peak'
-                  ? 'bg-rose-600 text-white shadow-2xs'
+                  ? 'bg-rose-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
               }`}
             >
@@ -99,7 +99,7 @@ export const TopHubsWorkspace: React.FC<TopHubsWorkspaceProps> = ({
               onClick={() => setPeriod('ytd')}
               className={`px-3 py-1.5 rounded-md font-semibold transition-colors ${
                 period === 'ytd'
-                  ? 'bg-sky-900 text-white shadow-2xs'
+                  ? 'bg-sky-900 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
               }`}
             >
@@ -117,7 +117,7 @@ export const TopHubsWorkspace: React.FC<TopHubsWorkspaceProps> = ({
                 onClick={() => setSelectedModa(m)}
                 className={`px-2.5 py-1 rounded-md font-medium border ${
                   selectedModa === m
-                    ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white shadow-2xs font-semibold'
+                    ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white shadow-sm font-semibold'
                     : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:bg-slate-50'
                 }`}
               >
@@ -140,7 +140,7 @@ export const TopHubsWorkspace: React.FC<TopHubsWorkspaceProps> = ({
       </div>
 
       {/* TOP 30 TABLE */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-2xs">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
             <thead>
